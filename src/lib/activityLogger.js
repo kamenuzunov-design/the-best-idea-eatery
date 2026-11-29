@@ -9,19 +9,19 @@ export const invalidateUserRoleCache = (userId) => {
   }
 };
 
-export const logActivity = async (userId, userEmail, action, details) => {
+export const logActivity = async (userId, userEmail, action, details, forceLog = false) => {
   try {
     const cleanUserId = typeof userId === 'object' ? JSON.stringify(userId) : (userId || 'unknown');
     const cleanUserEmail = typeof userEmail === 'object' ? JSON.stringify(userEmail) : (userEmail || 'unknown');
     const cleanAction = typeof action === 'object' ? JSON.stringify(action) : (action || 'unknown');
     const cleanDetails = typeof details === 'object' ? JSON.stringify(details) : (details || '');
 
-    // Exception: Always log "Cleared all previous activity logs"
+    // Exception: Always log "Cleared all previous activity logs" or forced audit entries
     const isClearAllLogs = 
       cleanAction === 'clear_logs' && 
       cleanDetails.toLowerCase().includes('cleared all previous activity logs');
 
-    if (!isClearAllLogs && cleanUserId && cleanUserId !== 'unknown') {
+    if (!isClearAllLogs && !forceLog && cleanUserId && cleanUserId !== 'unknown') {
       let role = userRoleCache[cleanUserId];
       if (!role) {
         try {

@@ -928,7 +928,9 @@
     "ai_key_required_short": "Übersetzung erfordert Gemini API-Schlüssel",
     "ai_key_required_hint": "Geben Sie einen Gemini API-Schlüssel in den Einstellungen ein, um die automatische Übersetzung zu aktivieren",
     "seed_success": "Die Datenbank wurde erfolgreich aktualisiert und normalisiert!",
-    "seed_error": "Beim Aktualisieren der Datenbank ist ein Fehler aufgetreten."
+    "seed_error": "Beim Aktualisieren der Datenbank ist ein Fehler aufgetreten.",
+    "update_prices_btn": "Preise aktualisieren",
+    "update_prices_tooltip": "Durchschnittliche europäische Preise (EUR) mit KI aktualisieren"
   },
   "data_dashboard": {
     "title": "Datenverwaltung",
@@ -982,7 +984,9 @@
     "ads_title": "Werbung",
     "ads_desc": "Kampagnen und Aktionen",
     "ai_config_title": "KI-Konfiguration & Modelle",
-    "ai_config_desc": "Google Gemini-Modelle und API-Einstellungen verwalten"
+    "ai_config_desc": "Google Gemini-Modelle und API-Einstellungen verwalten",
+    "update_prices_title": "Preise aktualisieren",
+    "update_prices_desc": "Durchschnittliche europäische Zutatenpreise (EUR) mit KI aktualisieren."
   },
   "ai_config": {
     "title": "KI-Konfiguration & Modelle",
@@ -2355,5 +2359,29 @@
     "pantry_expiring_body": "Läuft bald ab: {{items}}. Tippen, um Rezepte damit zu finden.",
     "recipe_approved_title": "🎉 Dein Rezept wurde freigegeben!",
     "recipe_approved_body": "Das Rezept „{{title}}“ wurde von einem Moderator freigegeben und ist nun öffentlich."
+  },
+  "price_updater": {
+    "modal_title": "Europäische Preisaktualisierung (KI)",
+    "modal_subtitle": "Durchschnittliche Verbraucherpreise in EUR pro 100g / 100ml",
+    "mode_all": "Alle Zutaten",
+    "all_products_desc": "Durchschnittliche europäische Preise in EUR werden aktualisiert.",
+    "items_unit": "Produkte",
+    "no_api_key": "Erfordert einen konfigurierten Google (Gemini) API-Schlüssel.",
+    "load_error": "Fehler beim Laden der Zutaten.",
+    "error": "Bei der Preisaktualisierung ist ein Fehler aufgetreten.",
+    "processing": "Verarbeitung mit KI...",
+    "stopped": "Vom Benutzer gestoppt",
+    "completed": "Aktualisierung abgeschlossen",
+    "updated_count": "Aktualisiert",
+    "skipped_count": "Übersprungen",
+    "recent_updates": "Letzte Aktualisierungen",
+    "stop_and_close": "Stoppen & Schließen",
+    "stop_btn": "Stopp",
+    "start_btn": "Preise aktualisieren",
+    "mode_missing": "Nur fehlende",
+    "last_updated_label": "Zuletzt aktualisiert:",
+    "never_updated": "Noch nie aktualisiert",
+    "saved_in_db": "In Datenbank gespeichert",
+    "partial_error": "Einige Pakete fehlgeschlagen ({{error}}). Erfolgreich in Firestore gespeichert: {{count}}."
   }
 }

@@ -6,6 +6,8 @@ import { db } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { ROLES } from '../constants/roles';
 import { logActivity } from '../lib/activityLogger';
+import { hasConfiguredGoogleApiKey } from '../lib/priceUpdater';
+import PriceUpdateModal from '../components/admin/PriceUpdateModal';
 
 const AdminDashboard = () => {
   const { t } = useTranslation();
@@ -13,7 +15,17 @@ const AdminDashboard = () => {
   const { user } = useAuth();
   const [pendingRecipesCount, setPendingRecipesCount] = useState(0);
   const [pendingReportsCount, setPendingReportsCount] = useState(0);
+  const [hasApiKey, setHasApiKey] = useState(false);
+  const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
   const pendingCount = pendingRecipesCount + pendingReportsCount;
+
+  useEffect(() => {
+    let active = true;
+    hasConfiguredGoogleApiKey().then((ok) => {
+      if (active) setHasApiKey(ok);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const qRecipes = query(collection(db, 'recipes'), where('status', '==', 'pending'));
@@ -185,7 +197,40 @@ const AdminDashboard = () => {
           </Link>
         )}
 
+        {/* AI European Price Update (Owner & Admin; disabled if no Google API Key) */}
+        {(user.role === ROLES.OWNER || user.role === ROLES.ADMIN) && (
+          <button
+            type="button"
+            disabled={!hasApiKey}
+            onClick={() => hasApiKey && setIsPriceModalOpen(true)}
+            title={!hasApiKey ? t('price_updater.no_api_key', 'Изисква конфигуриран Google (Gemini) API ключ.') : undefined}
+            className={`w-full text-left bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.1)] transition-all group flex items-center gap-4 ${
+              hasApiKey
+                ? 'hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] cursor-pointer'
+                : 'opacity-50 cursor-not-allowed'
+            }`}
+          >
+            <div className="size-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
+              <span className="material-symbols-outlined text-2xl font-bold">euro</span>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.update_prices_title', 'Актуализирай цени')}</h3>
+              <p className="text-xs text-slate-400">
+                {hasApiKey
+                  ? t('admin_dashboard.update_prices_desc', 'Обнови средните европейски цени на продуктите (EUR) с AI.')
+                  : t('price_updater.no_api_key', 'Изисква конфигуриран Google (Gemini) API ключ.')}
+              </p>
+            </div>
+            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+          </button>
+        )}
+
       </div>
+
+      <PriceUpdateModal
+        isOpen={isPriceModalOpen}
+        onClose={() => setIsPriceModalOpen(false)}
+      />
     </div>
   );
 };

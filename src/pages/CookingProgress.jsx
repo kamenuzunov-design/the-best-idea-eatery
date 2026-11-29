@@ -72,11 +72,13 @@ const CookingProgress = () => {
 
         // 3. Fetch Chef's Shared Community Posts
         try {
-          const feedSnap = await getDoc(doc(db, 'campaigns', 'community_feed'));
-          if (feedSnap.exists() && Array.isArray(feedSnap.data()?.posts)) {
-            const cPosts = feedSnap.data().posts.filter(p => p.authorId === targetUid);
-            if (isMounted) setChefCommunityPosts(cPosts);
-          }
+          const qPosts = query(collection(db, 'community_posts'), where('authorId', '==', targetUid));
+          const postsSnap = await getDocs(qPosts);
+          const cPosts = postsSnap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(p => !p.is_deleted)
+            .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+          if (isMounted) setChefCommunityPosts(cPosts);
         } catch {
           // ignore
         }

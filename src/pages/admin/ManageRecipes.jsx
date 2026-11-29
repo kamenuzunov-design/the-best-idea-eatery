@@ -25,6 +25,8 @@ import {
 } from '../../lib/communityUtils';
 import { calculateNutritionFromIngredients, findDbIngredient } from '../../lib/recipeNutrition';
 import { getGeminiApiKey } from '../../lib/geminiClient';
+import { hasConfiguredGoogleApiKey } from '../../lib/priceUpdater';
+import PriceUpdateModal from '../../components/admin/PriceUpdateModal';
 
 const ManageRecipes = () => {
   const { t, i18n } = useTranslation();
@@ -67,7 +69,17 @@ const ManageRecipes = () => {
   const [isSavingRecipe, setIsSavingRecipe] = useState(false);
   const [isTranslatingAndSaving, setIsTranslatingAndSaving] = useState(false);
   const lastOpenedEditIdRef = useRef(null);
-  const hasApiKey = Boolean(getGeminiApiKey()?.trim());
+  const [hasRemoteApiKey, setHasRemoteApiKey] = useState(() => Boolean(getGeminiApiKey()?.trim()));
+  const hasApiKey = hasRemoteApiKey || Boolean(getGeminiApiKey()?.trim());
+  const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    hasConfiguredGoogleApiKey().then((ok) => {
+      if (active) setHasRemoteApiKey(ok);
+    });
+    return () => { active = false; };
+  }, []);
 
   // Basic Info - Reactive 6-language map
   const [titlesByLang, setTitlesByLang] = useState({ bg: '', en: '', es: '', it: '', fr: '', de: '' });
@@ -1689,16 +1701,24 @@ const ManageRecipes = () => {
   return (
     <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 h-screen">
       <div className="sticky top-0 z-10 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl space-y-3">
-        {/* Header Block: Row 1 (Back, Title, Buttons) & Row 2 (Spacer, Count) */}
-        <div className="flex flex-col space-y-0.5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors">
-                <span className="material-symbols-outlined">arrow_back</span>
-              </button>
-              <h1 className="text-xl font-bold text-slate-100">{t('recipes.title')}</h1>
+        {/* Header Block: Mobile 3 rows / Desktop 2 rows */}
+        <div className="flex flex-col space-y-2 lg:space-y-1">
+          {/* Row 1 (Mobile: Back + Title + Total Count; Desktop: Left Title + Right Actions) */}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+            <div className="flex items-center justify-between lg:justify-start gap-2 min-w-0">
+              <div className="flex items-center min-w-0">
+                <button onClick={() => navigate(-1)} className="p-2 mr-1.5 text-slate-400 hover:text-primary transition-colors shrink-0">
+                  <span className="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 className="text-xl font-bold text-slate-100 truncate">{t('recipes.title')}</h1>
+              </div>
+              <span className="text-xs font-medium text-primary/70 lg:hidden shrink-0">
+                {t('recipes.total_count', { count: recipes.length })}
+              </span>
             </div>
-            <div className="flex items-center gap-2">
+
+            {/* Row 2 on Mobile (right-aligned): CSV Export, CSV Import, View Mode Toggle */}
+            <div className="flex items-center justify-end gap-2">
               {(isAdmin || isOwner) && (
                 <>
                   <button
@@ -1749,11 +1769,11 @@ const ManageRecipes = () => {
             </div>
           </div>
 
-          {/* Row 2: Empty position for back button + Count text under title + Tags button */}
+          {/* Row 3 (Mobile) / Row 2 (Desktop): Total count (Desktop) + Tags, Missing Products, Update Prices */}
           <div className="flex items-center">
-            <div className="w-10 mr-2 flex-shrink-0" />
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-primary/70">
+            <div className="hidden lg:block w-10 mr-2 flex-shrink-0" />
+            <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+              <span className="hidden lg:inline text-xs font-medium text-primary/70">
                 {t('recipes.total_count', { count: recipes.length })}
               </span>
               {isPowerUser && (
@@ -1773,6 +1793,22 @@ const ManageRecipes = () => {
                   >
                     <span className="material-symbols-outlined text-[16px]">production_quantity_limits</span>
                     {t('recipes.missing_products_btn')}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!hasApiKey}
+                    onClick={() => hasApiKey && setIsPriceModalOpen(true)}
+                    title={
+                      hasApiKey
+                        ? t('recipes.update_prices_tooltip', 'Актуализирай средните европейски цени (EUR) с AI')
+                        : t('price_updater.no_api_key', 'Изисква конфигуриран Google (Gemini) API ключ.')
+                    }
+                    className={`flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 transition-colors text-xs font-bold border border-emerald-500/20 ${
+                      hasApiKey ? 'hover:bg-emerald-500/20 cursor-pointer' : 'opacity-45 cursor-not-allowed'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[16px]">euro</span>
+                    {t('recipes.update_prices_btn', 'Актуализирай цени')}
                   </button>
                 </>
               )}
@@ -2894,6 +2930,11 @@ const ManageRecipes = () => {
           </div>
         </div>
       )}
+      <PriceUpdateModal
+        isOpen={isPriceModalOpen}
+        onClose={() => setIsPriceModalOpen(false)}
+        initialIngredients={ingredientsList}
+      />
     </div>
   );
 };

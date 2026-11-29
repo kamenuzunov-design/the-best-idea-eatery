@@ -8,9 +8,17 @@ import { useAuth } from '../context/AuthContext';
 import { ROLES, canDeleteContentByRank, hasHigherRole } from '../constants/roles';
 import { resizeImage, getRecipeImageUrl } from '../lib/imageUtils';
 import { getLocalizedField } from '../lib/localeUtils';
-import { DEFAULT_COMMUNITY_POSTS, DEFAULT_COMMUNITY_OWNER_EMAIL } from '../data/defaultCommunityPosts';
+import { DEFAULT_COMMUNITY_OWNER_EMAIL } from '../data/defaultCommunityPosts';
 import {
-  saveCommunityPosts,
+  upsertCommunityPost,
+  updateCommunityPostFields,
+  toggleCommunityPostLike,
+  addCommunityComment,
+  updateCommunityPostComments,
+  softDeleteCommunityPost,
+  restoreCommunityPost,
+  permanentlyDeleteCommunityPost,
+  migrateLegacyCommunityFeedIfNeeded,
   translatePostTo5Languages,
   translateTextOnDemand,
   checkCommunityTextSafety,
@@ -97,7 +105,8 @@ const GourmetCommunity = () => {
   const currentLang = ['bg', 'en', 'es', 'it', 'fr', 'de'].includes(i18n.language) ? i18n.language : 'bg';
   const isGuest = !user || user.role === ROLES.GUEST;
   const currentUserId = user?.uid || '';
-  const isModeratorOrPower = isAdmin || isOwner || user?.role === ROLES.MODERATOR;
+  const isAdminOrOwner = isAdmin || isOwner;
+  const isModeratorOrPower = isAdminOrOwner || user?.role === ROLES.MODERATOR;
 
   const [posts, setPosts] = useState([]);
   const [recipes, setRecipes] = useState([]);
@@ -145,33 +154,27 @@ const GourmetCommunity = () => {
   const fileInputRef = useRef(null);
   const migratedSamplePostsRef = useRef(false);
   const feedLoadedFromFirestoreRef = useRef(false);
+  const migrationCheckedRef = useRef(false);
+  const adminMigrationCheckedRef = useRef(false);
 
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(''), 3000);
   };
 
-  // Load Community Feed from campaigns/community_feed
+  // Load Community Feed from community_posts/{postId} collection
   useEffect(() => {
     const unsubFeed = onSnapshot(
-      doc(db, 'campaigns', 'community_feed'),
-      async (snap) => {
-        if (snap.exists() && Array.isArray(snap.data()?.posts) && snap.data().posts.length > 0) {
+      collection(db, 'community_posts'),
+      { includeMetadataChanges: true },
+      (snap) => {
+        const list = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+
+        if (!snap.metadata.fromCache || list.length > 0) {
           feedLoadedFromFirestoreRef.current = true;
-          setPosts(snap.data().posts);
-          setLoading(false);
-        } else if (!snap.exists()) {
-          feedLoadedFromFirestoreRef.current = true;
-          setPosts(DEFAULT_COMMUNITY_POSTS);
-          setLoading(false);
-          try {
-            await saveCommunityPosts(DEFAULT_COMMUNITY_POSTS);
-          } catch {
-            // ignore initial seed error if offline
-          }
-        } else {
-          feedLoadedFromFirestoreRef.current = true;
-          setPosts(Array.isArray(snap.data()?.posts) ? snap.data().posts : []);
+          setPosts(list);
           setLoading(false);
         }
       },
@@ -204,9 +207,33 @@ const GourmetCommunity = () => {
     };
   }, []);
 
-  // Automatically attach sample posts to kamen.uzunov@gmail.com once usersList & posts are loaded from Firestore
+  // Safe one-time migration from legacy campaigns/community_feed or initial seeding when server confirms empty
   useEffect(() => {
-    if (migratedSamplePostsRef.current || !feedLoadedFromFirestoreRef.current || usersList.length === 0 || posts.length === 0) return;
+    if (loading || isGuest || !feedLoadedFromFirestoreRef.current) return;
+
+    if (isAdminOrOwner) {
+      if (adminMigrationCheckedRef.current) return;
+      adminMigrationCheckedRef.current = true;
+      migrateLegacyCommunityFeedIfNeeded({
+        isAdminOrOwner: true,
+        isAuthenticated: true
+      }).catch((err) => {
+        console.warn('Community migration skipped or failed:', err?.message);
+      });
+    } else if (posts.length === 0 && !migrationCheckedRef.current) {
+      migrationCheckedRef.current = true;
+      migrateLegacyCommunityFeedIfNeeded({
+        isAdminOrOwner: false,
+        isAuthenticated: true
+      }).catch((err) => {
+        console.warn('Community migration skipped or failed:', err?.message);
+      });
+    }
+  }, [loading, isAdminOrOwner, isGuest, posts.length]);
+
+  // Automatically attach sample posts to kamen.uzunov@gmail.com once usersList & posts are loaded (Admin/Owner only)
+  useEffect(() => {
+    if (!isAdminOrOwner || migratedSamplePostsRef.current || !feedLoadedFromFirestoreRef.current || usersList.length === 0 || posts.length === 0) return;
 
     const ownerDoc = usersList.find(
       u => (u.auth?.email || u.email || '').trim().toLowerCase() === DEFAULT_COMMUNITY_OWNER_EMAIL
@@ -214,9 +241,9 @@ const GourmetCommunity = () => {
     if (!ownerDoc) return;
 
     const ownerInfo = extractUserProfile(ownerDoc, currentLang);
-    let needsSave = false;
+    migratedSamplePostsRef.current = true;
 
-    const updatedPosts = posts.map(p => {
+    posts.forEach(p => {
       const isSamplePost =
         p.id === 'post_default_wagyu_steak' ||
         p.id === 'post_default_shopska_modern' ||
@@ -225,7 +252,7 @@ const GourmetCommunity = () => {
         p.authorId === DEFAULT_COMMUNITY_OWNER_EMAIL ||
         (p.authorEmail && p.authorEmail.toLowerCase() === DEFAULT_COMMUNITY_OWNER_EMAIL);
 
-      if (!isSamplePost) return p;
+      if (!isSamplePost) return;
 
       const cleanLikes = (Array.isArray(p.likes) ? p.likes : []).filter(
         uid => !String(uid).startsWith('chef_')
@@ -245,9 +272,7 @@ const GourmetCommunity = () => {
         cleanLikes.length !== (p.likes?.length || 0) ||
         cleanComments.length !== (p.comments?.length || 0)
       ) {
-        needsSave = true;
-        return {
-          ...p,
+        updateCommunityPostFields(p.id, {
           authorId: ownerInfo.id,
           authorEmail: ownerInfo.email,
           authorName: ownerInfo.name,
@@ -258,16 +283,10 @@ const GourmetCommunity = () => {
           caption: bgCaption,
           likes: cleanLikes,
           comments: cleanComments
-        };
+        }).catch(() => {});
       }
-      return p;
     });
-
-    migratedSamplePostsRef.current = true;
-    if (needsSave) {
-      saveCommunityPosts(updatedPosts).catch(() => {});
-    }
-  }, [usersList, posts, currentLang]);
+  }, [isAdminOrOwner, usersList, posts, currentLang]);
 
   // Load current user's saved_recipes
   useEffect(() => {
@@ -326,6 +345,7 @@ const GourmetCommunity = () => {
   const topChefs = useMemo(() => {
     const postCountByUser = {};
     posts.forEach(p => {
+      if (p.is_deleted) return;
       const matched =
         usersByIdOrEmail.get(p.authorId) ||
         (p.authorEmail && usersByIdOrEmail.get(p.authorEmail.toLowerCase()));
@@ -362,6 +382,8 @@ const GourmetCommunity = () => {
     const q = searchTerm.trim().toLowerCase();
 
     let list = posts.filter(post => {
+      if (post.is_deleted && !isAdminOrOwner) return false;
+
       const resolvedAuthor =
         usersByIdOrEmail.get(post.authorId) ||
         (post.authorEmail && usersByIdOrEmail.get(post.authorEmail.toLowerCase()));
@@ -397,7 +419,7 @@ const GourmetCommunity = () => {
     }
 
     return list;
-  }, [posts, searchTerm, activeFilter, selectedChefId, currentLang, currentUserId, usersByIdOrEmail]);
+  }, [posts, searchTerm, activeFilter, selectedChefId, currentLang, currentUserId, usersByIdOrEmail, isAdminOrOwner]);
 
   // Recipes matching modal search
   const filteredModalRecipes = useMemo(() => {
@@ -551,33 +573,25 @@ const GourmetCommunity = () => {
       const authorAvatar = myProfile?.avatar || user.profile?.avatar || user.photoURL || '';
       const authorRole = myProfile?.role || user.role || ROLES.USER;
 
-      let nextPosts;
-      let targetSavedPost;
-
       if (editingPostId) {
-        nextPosts = posts.map(p => {
-          if (p.id !== editingPostId) return p;
-          targetSavedPost = {
-            ...p,
-            title: formTitle.trim(),
-            caption: formCaption.trim(),
-            lang: currentLang,
-            translations: {
-              ...(p.translations || {}),
-              ...translations
-            },
-            recipeId: linkedRecipe ? (linkedRecipe.slug || linkedRecipe.id) : formRecipeId,
-            recipeTitle: recipeTitleMap || p.recipeTitle || null,
-            rating: Number(formRating) || 5,
-            badge: formBadge,
-            authorLocation: formLocation.trim(),
-            image: finalImageUrl,
-            updatedAt: new Date().toISOString()
-          };
-          return targetSavedPost;
+        const existingPost = posts.find(p => p.id === editingPostId);
+        await updateCommunityPostFields(editingPostId, {
+          title: formTitle.trim(),
+          caption: formCaption.trim(),
+          lang: currentLang,
+          translations: {
+            ...(existingPost?.translations || {}),
+            ...translations
+          },
+          recipeId: linkedRecipe ? (linkedRecipe.slug || linkedRecipe.id) : formRecipeId,
+          recipeTitle: recipeTitleMap || existingPost?.recipeTitle || null,
+          rating: Number(formRating) || 5,
+          badge: formBadge,
+          authorLocation: formLocation.trim(),
+          image: finalImageUrl
         });
       } else {
-        targetSavedPost = {
+        const newPost = {
           id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           postType: 'cooked_dish',
           authorId: user.uid,
@@ -597,13 +611,11 @@ const GourmetCommunity = () => {
           badge: formBadge,
           likes: [],
           comments: [],
+          is_deleted: false,
           createdAt: new Date().toISOString()
         };
-        nextPosts = [targetSavedPost, ...posts];
+        await upsertCommunityPost(newPost);
       }
-
-      setPosts(nextPosts);
-      await saveCommunityPosts(nextPosts, targetSavedPost);
 
       if (!editingPostId && awardPoints && user?.uid) {
         try {
@@ -628,30 +640,76 @@ const GourmetCommunity = () => {
   };
 
   const handleDeletePost = async (post) => {
+    if (isAdminOrOwner) {
+      if (!window.confirm(t('gourmet_community.confirm_permanent_delete_post', 'Сигурни ли сте, че искате да изтриете тази публикация ФИЗИЧЕСКИ и завинаги?'))) {
+        return;
+      }
+      try {
+        await permanentlyDeleteCommunityPost(post.id, {
+          actorId: currentUserId,
+          actorEmail: user?.email || '',
+          postTitle: post.title || ''
+        });
+        showToast(t('gourmet_community.post_permanently_deleted', 'Публикацията беше изтрита физически.'));
+      } catch (err) {
+        console.error('Error permanently deleting post:', err);
+        alert(t('gourmet_community.error_deleting', 'Възникна грешка при изтриване.'));
+      }
+      return;
+    }
+
     if (!window.confirm(t('gourmet_community.confirm_delete_post', 'Сигурни ли сте, че искате да изтриете тази публикация?'))) {
       return;
     }
-    const nextPosts = posts.filter(p => p.id !== post.id);
-    setPosts(nextPosts);
-    await saveCommunityPosts(nextPosts);
-    showToast(t('gourmet_community.post_deleted', 'Публикацията беше изтрита.'));
+    try {
+      const myProfile = usersByIdOrEmail.get(currentUserId);
+      const actorName =
+        myProfile?.name ||
+        user?.profile?.nickname ||
+        user?.displayName ||
+        (user?.email ? user.email.split('@')[0] : 'Chef');
+
+      await softDeleteCommunityPost(post.id, {
+        actorId: currentUserId,
+        actorEmail: user?.email || '',
+        actorName,
+        actorRole: user?.role || ROLES.USER,
+        postTitle: post.title || ''
+      });
+      showToast(t('gourmet_community.post_deleted', 'Публикацията беше изтрита.'));
+    } catch (err) {
+      console.error('Error soft-deleting post:', err);
+      alert(t('gourmet_community.error_deleting', 'Възникна грешка при изтриване.'));
+    }
+  };
+
+  const handleRestorePost = async (post) => {
+    if (!isAdminOrOwner) return;
+    try {
+      await restoreCommunityPost(post.id, {
+        actorId: currentUserId,
+        actorEmail: user?.email || '',
+        postTitle: post.title || ''
+      });
+      showToast(t('gourmet_community.post_restored', 'Публикацията беше възстановена.'));
+    } catch (err) {
+      console.error('Error restoring post:', err);
+      alert(t('gourmet_community.error_restoring', 'Възникна грешка при възстановяване.'));
+    }
   };
 
   const handleToggleLockComments = async (post) => {
     const nextLocked = !post.commentsLocked;
-    let updatedPost = null;
-    const nextPosts = posts.map(p => {
-      if (p.id !== post.id) return p;
-      updatedPost = { ...p, commentsLocked: nextLocked };
-      return updatedPost;
-    });
-    setPosts(nextPosts);
-    await saveCommunityPosts(nextPosts, updatedPost);
-    showToast(
-      nextLocked
-        ? t('gourmet_community.moderation.comments_locked_toast', 'Дискусията под публикацията беше заключена.')
-        : t('gourmet_community.moderation.comments_unlocked_toast', 'Дискусията под публикацията беше отключена.')
-    );
+    try {
+      await updateCommunityPostFields(post.id, { commentsLocked: nextLocked });
+      showToast(
+        nextLocked
+          ? t('gourmet_community.moderation.comments_locked_toast', 'Дискусията под публикацията беше заключена.')
+          : t('gourmet_community.moderation.comments_unlocked_toast', 'Дискусията под публикацията беше отключена.')
+      );
+    } catch (err) {
+      console.error('Error toggling lock:', err);
+    }
   };
 
   const handleToggleLike = async (post) => {
@@ -661,19 +719,11 @@ const GourmetCommunity = () => {
     }
     const currentLikes = Array.isArray(post.likes) ? post.likes : [];
     const hasLiked = currentLikes.includes(user.uid);
-    const updatedLikes = hasLiked
-      ? currentLikes.filter(id => id !== user.uid)
-      : [...currentLikes, user.uid];
-
-    let updatedPost = null;
-    const nextPosts = posts.map(p => {
-      if (p.id !== post.id) return p;
-      updatedPost = { ...p, likes: updatedLikes };
-      return updatedPost;
-    });
-
-    setPosts(nextPosts);
-    await saveCommunityPosts(nextPosts, updatedPost);
+    try {
+      await toggleCommunityPostLike(post.id, user.uid, hasLiked);
+    } catch (err) {
+      console.error('Error toggling like:', err);
+    }
   };
 
   const handleAddComment = async (postId) => {
@@ -723,19 +773,10 @@ const GourmetCommunity = () => {
         createdAt: new Date().toISOString()
       };
 
-      let updatedPost = null;
-      const nextPosts = posts.map(p => {
-        if (p.id !== postId) return p;
-        updatedPost = {
-          ...p,
-          comments: [...(Array.isArray(p.comments) ? p.comments : []), newComment]
-        };
-        return updatedPost;
-      });
-
       setCommentInputs(prev => ({ ...prev, [postId]: '' }));
-      setPosts(nextPosts);
-      await saveCommunityPosts(nextPosts, updatedPost);
+      await addCommunityComment(postId, newComment);
+    } catch (err) {
+      console.error('Error adding comment:', err);
     } finally {
       setCheckingCommentPostId(null);
     }
@@ -745,18 +786,16 @@ const GourmetCommunity = () => {
     if (!window.confirm(t('gourmet_community.moderation.confirm_delete_comment', 'Сигурни ли сте, че искате да изтриете този коментар?'))) {
       return;
     }
-    let updatedPost = null;
-    const nextPosts = posts.map(p => {
-      if (p.id !== postId) return p;
-      updatedPost = {
-        ...p,
-        comments: (p.comments || []).filter(c => c.id !== commentId)
-      };
-      return updatedPost;
-    });
-    setPosts(nextPosts);
-    await saveCommunityPosts(nextPosts, updatedPost);
-    showToast(t('gourmet_community.moderation.comment_deleted', 'Коментарът беше изтрит.'));
+    const resolvedId = typeof commentId === 'object' ? commentId?.id : commentId;
+    if (!resolvedId) return;
+    try {
+      await updateCommunityPostComments(postId, (comments) =>
+        comments.filter(c => c.id !== resolvedId)
+      );
+      showToast(t('gourmet_community.moderation.comment_deleted', 'Коментарът беше изтрит.'));
+    } catch (err) {
+      console.error('Error deleting comment:', err);
+    }
   };
 
   const handleDeleteCommentCascade = async (postId, commentId) => {
@@ -770,17 +809,15 @@ const GourmetCommunity = () => {
     ) {
       return;
     }
-    const res = await moderateCommunityItem({
+    await moderateCommunityItem({
       action: 'delete_cascade',
       postId,
       commentId,
       targetType: 'comment',
       moderatorId: currentUserId,
-      moderatorEmail: user?.email || ''
+      moderatorEmail: user?.email || '',
+      moderatorRole: user?.role || ROLES.USER
     });
-    if (res?.nextPosts) {
-      setPosts(res.nextPosts);
-    }
     showToast(t('gourmet_community.moderation.cascade_deleted', 'Коментарът и последващата дискусия бяха изчистени.'));
   };
 
@@ -822,10 +859,6 @@ const GourmetCommunity = () => {
         return;
       }
 
-      if (res.updatedPosts) {
-        setPosts(res.updatedPosts);
-      }
-
       setReportModalTarget(null);
       showToast(
         res.quarantined
@@ -858,25 +891,13 @@ const GourmetCommunity = () => {
         targetLang: currentLang
       });
 
-      let updatedPost = null;
-      const nextPosts = posts.map(p => {
-        if (p.id !== post.id) return p;
-        updatedPost = {
-          ...p,
-          translations: {
-            ...(p.translations || {}),
-            [currentLang]: {
-              title: result.title || p.title || '',
-              caption: result.text || p.caption || ''
-            }
-          }
-        };
-        return updatedPost;
-      });
-
       setShowOriginalPostMap(prev => ({ ...prev, [post.id]: false }));
-      setPosts(nextPosts);
-      await saveCommunityPosts(nextPosts, updatedPost);
+      await updateCommunityPostFields(post.id, {
+        [`translations.${currentLang}`]: {
+          title: result.title || post.title || '',
+          caption: result.text || post.caption || ''
+        }
+      });
     } catch (err) {
       console.error('On-demand post translation error:', err);
       showToast(t('gourmet_community.translation_failed', 'Неуспешен превод в момента.'));
@@ -901,10 +922,9 @@ const GourmetCommunity = () => {
         targetLang: currentLang
       });
 
-      let updatedPost = null;
-      const nextPosts = posts.map(p => {
-        if (p.id !== postId) return p;
-        const nextComments = (p.comments || []).map(c => {
+      setShowOriginalCommentMap(prev => ({ ...prev, [key]: false }));
+      await updateCommunityPostComments(postId, (comments) =>
+        comments.map(c => {
           if (c.id !== comment.id) return c;
           return {
             ...c,
@@ -913,14 +933,8 @@ const GourmetCommunity = () => {
               [currentLang]: result.text || c.text
             }
           };
-        });
-        updatedPost = { ...p, comments: nextComments };
-        return updatedPost;
-      });
-
-      setShowOriginalCommentMap(prev => ({ ...prev, [key]: false }));
-      setPosts(nextPosts);
-      await saveCommunityPosts(nextPosts, updatedPost);
+        })
+      );
     } catch (err) {
       console.error('On-demand comment translation error:', err);
       showToast(t('gourmet_community.translation_failed', 'Неуспешен превод в момента.'));
@@ -1257,15 +1271,16 @@ const GourmetCommunity = () => {
 
               const isPostAuthor = Boolean(currentUserId && effectiveAuthorId === currentUserId);
               const effectiveAuthorRole = resolvedAuthor?.role || post.authorRole || ROLES.USER;
-              const canEditPost = isPostAuthor || isOwner;
+              const isSoftDeleted = Boolean(post.is_deleted);
+              const canEditPost = !isSoftDeleted && (isPostAuthor || isOwner);
               const canDeletePost = canDeleteContentByRank({
                 actorId: currentUserId,
                 actorRole: user?.role,
                 targetAuthorId: effectiveAuthorId,
                 targetAuthorRole: effectiveAuthorRole
               });
-              const canLockComments = isPostAuthor || isModeratorOrPower;
-              const canReportPost = !isGuest && !isPostAuthor;
+              const canLockComments = !isSoftDeleted && (isPostAuthor || isModeratorOrPower);
+              const canReportPost = !isSoftDeleted && !isGuest && !isPostAuthor;
               const isPostQuarantinedOrHidden = Boolean(post.isQuarantined || post.isHiddenByModerator);
 
               const likesList = Array.isArray(post.likes) ? post.likes : [];
@@ -1326,9 +1341,49 @@ const GourmetCommunity = () => {
                 <article
                   key={post.id}
                   className={`flex flex-col gap-3 pb-5 border-b ${
-                    isNewRecipeAnnouncement ? 'border-amber-500/30 bg-amber-500/[0.03] pt-3' : 'border-primary/10'
+                    isSoftDeleted
+                      ? 'border-rose-500/40 bg-rose-500/[0.04] pt-3 opacity-85'
+                      : isNewRecipeAnnouncement
+                        ? 'border-amber-500/30 bg-amber-500/[0.03] pt-3'
+                        : 'border-primary/10'
                   }`}
                 >
+                  {/* Soft-Deleted Post Banner (Visible ONLY to Admin/Owner) */}
+                  {isSoftDeleted && isAdminOrOwner && (
+                    <div className="mx-4 px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-200">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="material-symbols-outlined text-rose-400 text-base shrink-0">delete_outline</span>
+                        <div className="min-w-0">
+                          <p className="font-extrabold uppercase tracking-wider text-rose-300 text-[11px]">
+                            {t('gourmet_community.soft_deleted_banner', 'Изтрита публикация (видима само за админ/собственик)')}
+                          </p>
+                          <p className="text-[11px] text-rose-200/80 truncate">
+                            {post.deletedByName || post.deletedByEmail || 'Потребител'}
+                            {post.deletedAt ? ` • ${formatDate(post.deletedAt)}` : ''}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleRestorePost(post)}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                        >
+                          <span className="material-symbols-outlined text-sm">restore_from_trash</span>
+                          <span>{t('gourmet_community.restore_post_btn', 'Възстанови')}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeletePost(post)}
+                          className="px-2.5 py-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 border border-rose-500/50 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                        >
+                          <span className="material-symbols-outlined text-sm">delete_forever</span>
+                          <span>{t('gourmet_community.permanent_delete_btn', 'Изтрий физически')}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Special News Banner when a new recipe is approved/published */}
                   {isNewRecipeAnnouncement && (
                     <div className="mx-4 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-primary/20 to-amber-500/10 border border-amber-400/40 flex items-center justify-between">
@@ -1450,11 +1505,15 @@ const GourmetCommunity = () => {
                         </button>
                       )}
 
-                      {canDeletePost && (
+                      {canDeletePost && !isSoftDeleted && (
                         <button
                           type="button"
                           onClick={() => handleDeletePost(post)}
-                          title={t('common.buttons.delete', 'Изтрий')}
+                          title={
+                            isAdminOrOwner
+                              ? t('gourmet_community.permanent_delete_btn', 'Изтрий физически')
+                              : t('common.buttons.delete', 'Изтрий')
+                          }
                           className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-lg">delete</span>
@@ -1832,7 +1891,7 @@ const GourmetCommunity = () => {
                                   {canDeleteCmt && (
                                     <button
                                       type="button"
-                                      onClick={() => handleDeleteComment(post.id, cmt)}
+                                      onClick={() => handleDeleteComment(post.id, cmt.id)}
                                       className="text-slate-500 hover:text-rose-400 p-1 rounded-lg hover:bg-rose-500/10 cursor-pointer"
                                       title={t('common.buttons.delete', 'Изтрий')}
                                     >

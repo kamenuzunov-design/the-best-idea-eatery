@@ -2,6 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
     // Helper to check if user is authenticated
     function isAuth() {
       return request.auth != null;
@@ -12,18 +16,96 @@ service cloud.firestore {
       return isAuth() && request.auth.uid == userId;
     }
 
-    // Helper to check if user has a specific role
+    // Helper to check if the authenticated user's profile document exists
+    function userDocExists() {
+      return isAuth() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Safely resolve role from user document data (status.level with fallback to legacy role)
+    function getUserRoleFromData(data) {
+      return ('status' in data && data.status is map && 'level' in data.status && data.status.level is string)
+        ? data.status.level
+        : (('role' in data && data.role is string) ? data.role : 'user');
+    }
+
+    // Helper to safely resolve the current user's role without crashing on missing docs/fields
     function getUserRole() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status.level;
+      return userDocExists()
+        ? getUserRoleFromData(get(/databases/$(database)/documents/users/$(request.auth.uid)).data)
+        : 'user';
     }
 
     function isAdminOrOwner() {
       let role = getUserRole();
-      return role == 'admin' || role == 'owner';
+      return isAuth() && (role == 'admin' || role == 'owner');
     }
 
     function isModerator() {
-      return getUserRole() == 'moderator';
+      return isAuth() && getUserRole() == 'moderator';
+    }
+
+    // ===============================================================
+    // Community Post Validators
+    // ===============================================================
+    //
+    // Collection: community_posts/{postId}
+    // Fields:
+    //   - id: string (optional, must match postId if present)
+    //   - authorId: string (required on create, immutable for non-admin/owner)
+    //   - title: string (optional, <= 500 chars)
+    //   - caption: string (optional, <= 10000 chars)
+    //   - likes: list (optional, <= 10000 items)
+    //   - comments: list (optional, <= 5000 items)
+    //   - translations: map (optional)
+    //   - reportedBy: list (optional, <= 5000 items)
+    //   - reportsCount: number (optional, >= 0)
+    //   - isQuarantined: bool (optional)
+    //   - isHiddenByModerator: bool (optional)
+    //   - commentsLocked: bool (optional)
+    //   - is_deleted: bool (optional; soft-delete archive flag)
+
+    function isNotRestoringDeletedPost() {
+      return !(resource.data.get('is_deleted', false) == true &&
+               request.resource.data.get('is_deleted', false) == false);
+    }
+
+    function isAuthorIdUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['authorId']);
+    }
+
+    function isValidCommunityPostFields(postId, data) {
+      return (!('id' in data) || (data.id is string && data.id == postId)) &&
+             (!('authorId' in data) || (data.authorId is string && data.authorId.size() > 0 && data.authorId.size() <= 128)) &&
+             (!('title' in data) || data.title == null || (data.title is string && data.title.size() <= 500)) &&
+             (!('caption' in data) || data.caption == null || (data.caption is string && data.caption.size() <= 10000)) &&
+             (!('likes' in data) || (data.likes is list && data.likes.size() <= 10000)) &&
+             (!('comments' in data) || (data.comments is list && data.comments.size() <= 5000)) &&
+             (!('reportedBy' in data) || (data.reportedBy is list && data.reportedBy.size() <= 5000)) &&
+             (!('reportsCount' in data) || (data.reportsCount is number && data.reportsCount >= 0)) &&
+             (!('isQuarantined' in data) || data.isQuarantined is bool) &&
+             (!('isHiddenByModerator' in data) || data.isHiddenByModerator is bool) &&
+             (!('commentsLocked' in data) || data.commentsLocked is bool) &&
+             (!('is_deleted' in data) || data.is_deleted is bool) &&
+             (!('translations' in data) || data.translations == null || data.translations is map);
+    }
+
+    function isValidCommunityPostCreate(postId, data) {
+      return isValidCommunityPostFields(postId, data) &&
+             ('authorId' in data && data.authorId is string && data.authorId.size() > 0 && data.authorId.size() <= 128) &&
+             data.get('is_deleted', false) == false;
+    }
+
+    function isValidCommunityPostInteractionUpdate(data) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+               'likes', 'comments', 'translations', 'reportedBy', 'reportsCount', 'isQuarantined', 'updatedAt'
+             ]) &&
+             resource.data.get('is_deleted', false) != true &&
+             (!('likes' in data) || (data.likes is list && data.likes.size() <= 10000)) &&
+             (!('comments' in data) || (data.comments is list && data.comments.size() <= 5000)) &&
+             (!('reportedBy' in data) || (data.reportedBy is list && data.reportedBy.size() <= 5000)) &&
+             (!('reportsCount' in data) || (data.reportsCount is number && data.reportsCount >= 0)) &&
+             (!('isQuarantined' in data) || data.isQuarantined is bool) &&
+             (!('translations' in data) || data.translations == null || data.translations is map);
     }
 
     // 1. Users collection
@@ -100,7 +182,13 @@ service cloud.firestore {
     // 10. Campaigns collection
     match /campaigns/{campaignId} {
       allow read: if true;
-      allow write: if true;
+      allow create, update: if
+        ((campaignId == 'community_feed' || campaignId == 'price_update_meta') && isAuth() && isAdminOrOwner()) ||
+        (campaignId == 'community_reports' && isAuth() && (!('reports' in request.resource.data) || (request.resource.data.reports is list && request.resource.data.reports.size() <= 5000))) ||
+        (campaignId != 'community_feed' && campaignId != 'price_update_meta' && campaignId != 'community_reports');
+      allow delete: if
+        ((campaignId == 'community_feed' || campaignId == 'price_update_meta' || campaignId == 'community_reports') && isAuth() && isAdminOrOwner()) ||
+        (campaignId != 'community_feed' && campaignId != 'price_update_meta' && campaignId != 'community_reports');
     }
 
     // 11. Settings collection
@@ -118,8 +206,30 @@ service cloud.firestore {
     // 13. Community posts collection
     match /community_posts/{postId} {
       allow read: if true;
-      allow create, update: if isAuth();
-      allow delete: if isAuth() && (isAdminOrOwner() || isModerator() || resource.data.authorId == request.auth.uid);
+      allow create: if isAuth() && (
+        isAdminOrOwner() ||
+        isValidCommunityPostCreate(postId, request.resource.data)
+      );
+      allow update: if isAuth() && (
+        isAdminOrOwner() ||
+        (
+          isModerator() &&
+          isAuthorIdUnchanged() &&
+          isNotRestoringDeletedPost() &&
+          isValidCommunityPostFields(postId, request.resource.data)
+        ) ||
+        (
+          'authorId' in resource.data &&
+          resource.data.authorId == request.auth.uid &&
+          resource.data.get('is_deleted', false) != true &&
+          isAuthorIdUnchanged() &&
+          isNotRestoringDeletedPost() &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isHiddenByModerator', 'restoredAt', 'restoredBy']) &&
+          isValidCommunityPostFields(postId, request.resource.data)
+        ) ||
+        isValidCommunityPostInteractionUpdate(request.resource.data)
+      );
+      allow delete: if isAuth() && isAdminOrOwner();
     }
   }
 }

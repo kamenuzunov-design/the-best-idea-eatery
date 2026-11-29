@@ -928,7 +928,9 @@
     "ai_key_required_short": "La traduzione richiede la chiave API Gemini",
     "ai_key_required_hint": "Inserisci una chiave API Gemini nelle Impostazioni per abilitare la traduzione automatica",
     "seed_success": "Il database è stato aggiornato e normalizzato con successo!",
-    "seed_error": "Si è verificato un errore durante l'aggiornamento del database."
+    "seed_error": "Si è verificato un errore durante l'aggiornamento del database.",
+    "update_prices_btn": "Aggiorna prezzi",
+    "update_prices_tooltip": "Aggiorna i prezzi medi europei (EUR) con l’IA"
   },
   "data_dashboard": {
     "title": "Gestione Dati",
@@ -982,7 +984,9 @@
     "ads_title": "Pubblicità",
     "ads_desc": "Campagne e promozioni",
     "ai_config_title": "Configurazione AI e Modelli",
-    "ai_config_desc": "Gestione dei modelli Google Gemini e impostazioni API"
+    "ai_config_desc": "Gestione dei modelli Google Gemini e impostazioni API",
+    "update_prices_title": "Aggiorna prezzi",
+    "update_prices_desc": "Aggiorna i prezzi medi europei degli ingredienti (EUR) con l’IA."
   },
   "ai_config": {
     "title": "Configurazione AI e Modelli",
@@ -2355,5 +2359,29 @@
     "pantry_expiring_body": "In scadenza: {{items}}. Tocca per trovare ricette con questi ingredienti.",
     "recipe_approved_title": "🎉 La tua ricetta è stata approvata!",
     "recipe_approved_body": "La ricetta \"{{title}}\" è stata approvata da un moderatore ed è ora pubblica."
+  },
+  "price_updater": {
+    "modal_title": "Aggiornamento prezzi europei (IA)",
+    "modal_subtitle": "Prezzi medi al consumo in EUR per 100g / 100ml",
+    "mode_all": "Tutti gli ingredienti",
+    "all_products_desc": "I prezzi medi europei in EUR verranno aggiornati.",
+    "items_unit": "prodotti",
+    "no_api_key": "Richiede una chiave API Google (Gemini) configurata.",
+    "load_error": "Errore nel caricamento degli ingredienti.",
+    "error": "Si è verificato un errore durante l’aggiornamento dei prezzi.",
+    "processing": "Elaborazione con IA...",
+    "stopped": "Interrotto dall’utente",
+    "completed": "Aggiornamento completato",
+    "updated_count": "Aggiornati",
+    "skipped_count": "Saltati",
+    "recent_updates": "Ultimi aggiornamenti",
+    "stop_and_close": "Ferma e chiudi",
+    "stop_btn": "Ferma",
+    "start_btn": "Aggiorna prezzi",
+    "mode_missing": "Solo mancanti",
+    "last_updated_label": "Ultimo aggiornamento:",
+    "never_updated": "Non ancora aggiornato",
+    "saved_in_db": "Salvati nel database",
+    "partial_error": "Alcuni lotti non riusciti ({{error}}). Salvati su Firestore: {{count}}."
   }
 }

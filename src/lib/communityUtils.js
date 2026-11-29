@@ -1,8 +1,22 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  runTransaction,
+  arrayUnion,
+  arrayRemove
+} from 'firebase/firestore';
 import { db } from './firebase';
 import { callGemini, getGeminiApiKey, getRemoteAIConfig } from './geminiClient';
 import { DEFAULT_COMMUNITY_POSTS } from '../data/defaultCommunityPosts';
 import { getRecipeImageUrl } from './imageUtils';
+import { logActivity } from './activityLogger';
 
 export const SUPPORTED_COMMUNITY_LANGS = ['bg', 'en', 'es', 'it', 'fr', 'de'];
 
@@ -16,22 +30,247 @@ export const LANG_NAMES = {
 };
 
 /**
- * Saves the full list of community posts to campaigns/community_feed
- * and mirrors the updated post to community_posts/{id} if provided.
+ * Creates or updates a single community post document in community_posts/{id}.
  */
-export async function saveCommunityPosts(nextPosts, singleUpdatedPost = null) {
-  await setDoc(doc(db, 'campaigns', 'community_feed'), {
-    posts: nextPosts,
-    updatedAt: new Date().toISOString()
-  }, { merge: true });
-
-  if (singleUpdatedPost && singleUpdatedPost.id) {
-    try {
-      await setDoc(doc(db, 'community_posts', singleUpdatedPost.id), singleUpdatedPost, { merge: true });
-    } catch {
-      // Ignore if firestore.rules for community_posts haven't been deployed yet
-    }
+export async function upsertCommunityPost(post) {
+  if (!post?.id) {
+    throw new Error('upsertCommunityPost requires a post with a valid id.');
   }
+  await setDoc(doc(db, 'community_posts', post.id), post, { merge: true });
+}
+
+/**
+ * Updates specific fields on a single community post document in community_posts/{postId}.
+ */
+export async function updateCommunityPostFields(postId, patch) {
+  if (!postId || !patch || typeof patch !== 'object') return;
+  await updateDoc(doc(db, 'community_posts', postId), {
+    ...patch,
+    updatedAt: new Date().toISOString()
+  });
+}
+
+/**
+ * Atomically toggles a user's like on a community post without overwriting concurrent likes or fields.
+ */
+export async function toggleCommunityPostLike(postId, userId, currentlyLiked) {
+  if (!postId || !userId) return;
+  await updateDoc(doc(db, 'community_posts', postId), {
+    likes: currentlyLiked ? arrayRemove(userId) : arrayUnion(userId),
+    updatedAt: new Date().toISOString()
+  });
+}
+
+/**
+ * Atomically appends a new comment to a post document via Firestore transaction.
+ */
+export async function addCommunityComment(postId, newComment) {
+  if (!postId || !newComment) return null;
+  const postRef = doc(db, 'community_posts', postId);
+  return runTransaction(db, async (tx) => {
+    const snap = await tx.get(postRef);
+    if (!snap.exists()) {
+      throw new Error('Community post not found.');
+    }
+    const data = snap.data() || {};
+    const existingComments = Array.isArray(data.comments) ? data.comments : [];
+    const updatedComments = [...existingComments, newComment];
+    tx.update(postRef, {
+      comments: updatedComments,
+      updatedAt: new Date().toISOString()
+    });
+    return { id: snap.id, ...data, comments: updatedComments };
+  });
+}
+
+/**
+ * Atomically transforms comments on a single post document (delete, cascade-delete, or add translation).
+ */
+export async function updateCommunityPostComments(postId, transformCommentsFn) {
+  if (!postId || typeof transformCommentsFn !== 'function') return null;
+  const postRef = doc(db, 'community_posts', postId);
+  return runTransaction(db, async (tx) => {
+    const snap = await tx.get(postRef);
+    if (!snap.exists()) return null;
+    const data = snap.data() || {};
+    const existingComments = Array.isArray(data.comments) ? data.comments : [];
+    const nextComments = transformCommentsFn(existingComments, data);
+    if (!Array.isArray(nextComments)) return null;
+    tx.update(postRef, {
+      comments: nextComments,
+      updatedAt: new Date().toISOString()
+    });
+    return { id: snap.id, ...data, comments: nextComments };
+  });
+}
+
+/**
+ * Soft-deletes a community post so it stays archived in Firestore for Admin/Owner inspection
+ * and records an audit entry in activity_logs.
+ */
+export async function softDeleteCommunityPost(
+  postId,
+  { actorId = '', actorEmail = '', actorName = '', actorRole = 'user', postTitle = '' } = {}
+) {
+  if (!postId) return;
+  const now = new Date().toISOString();
+  await updateDoc(doc(db, 'community_posts', postId), {
+    is_deleted: true,
+    deletedAt: now,
+    deletedBy: actorId || '',
+    deletedByEmail: actorEmail || '',
+    deletedByName: actorName || actorEmail || '',
+    deletedByRole: actorRole || 'user',
+    updatedAt: now
+  });
+
+  await logActivity(
+    actorId,
+    actorEmail,
+    'soft_delete_community_post',
+    `Soft-deleted community post "${postTitle || postId}" (ID: ${postId})`,
+    true
+  );
+}
+
+/**
+ * Restores a previously soft-deleted community post (Admin/Owner only) and records it in activity_logs.
+ */
+export async function restoreCommunityPost(
+  postId,
+  { actorId = '', actorEmail = '', postTitle = '' } = {}
+) {
+  if (!postId) return;
+  const now = new Date().toISOString();
+  await updateDoc(doc(db, 'community_posts', postId), {
+    is_deleted: false,
+    deletedAt: null,
+    deletedBy: null,
+    deletedByEmail: null,
+    deletedByName: null,
+    deletedByRole: null,
+    restoredAt: now,
+    restoredBy: actorEmail || actorId || '',
+    updatedAt: now
+  });
+
+  await logActivity(
+    actorId,
+    actorEmail,
+    'restore_community_post',
+    `Restored community post "${postTitle || postId}" (ID: ${postId})`,
+    true
+  );
+}
+
+/**
+ * Permanently deletes a community post document from Firestore (Admin/Owner only)
+ * and records an audit entry in activity_logs.
+ */
+export async function permanentlyDeleteCommunityPost(
+  postId,
+  { actorId = '', actorEmail = '', postTitle = '' } = {}
+) {
+  if (!postId) return;
+  await deleteDoc(doc(db, 'community_posts', postId));
+
+  await logActivity(
+    actorId,
+    actorEmail,
+    'permanent_delete_community_post',
+    `Permanently deleted community post "${postTitle || postId}" (ID: ${postId})`,
+    true
+  );
+}
+
+/**
+ * Safely performs a one-time migration from the legacy campaigns/community_feed array document
+ * to individual documents in community_posts/{postId}, or seeds DEFAULT_COMMUNITY_POSTS once
+ * when both sources are genuinely empty on the server. Never overwrites existing documents
+ * and never resurrects posts once migratedToCollection is marked true.
+ */
+export async function migrateLegacyCommunityFeedIfNeeded({
+  isAdminOrOwner = false,
+  isAuthenticated = false
+} = {}) {
+  if (!isAuthenticated) return { status: 'skipped_guest' };
+
+  const feedRef = doc(db, 'campaigns', 'community_feed');
+  const [legacySnap, postsSnap] = await Promise.all([
+    getDoc(feedRef),
+    getDocs(collection(db, 'community_posts'))
+  ]);
+
+  const existingIds = new Set(postsSnap.docs.map(d => d.id));
+  const legacyData = legacySnap.exists() ? (legacySnap.data() || {}) : {};
+  const alreadyMigrated = legacyData.migratedToCollection === true;
+  const legacyPosts = Array.isArray(legacyData.posts) ? legacyData.posts : [];
+
+  if (alreadyMigrated) {
+    return { status: 'already_migrated' };
+  }
+
+  // Case A: Legacy array exists and hasn't been marked migrated yet
+  if (legacySnap.exists() && legacyPosts.length > 0) {
+    let migratedCount = 0;
+    if (isAdminOrOwner || existingIds.size === 0) {
+      for (const p of legacyPosts) {
+        if (p && p.id && !existingIds.has(p.id)) {
+          await setDoc(doc(db, 'community_posts', p.id), p, { merge: true });
+          existingIds.add(p.id);
+          migratedCount += 1;
+        }
+      }
+    }
+
+    if (isAdminOrOwner) {
+      await setDoc(
+        feedRef,
+        {
+          migratedToCollection: true,
+          migratedAt: new Date().toISOString()
+        },
+        { merge: true }
+      );
+    }
+
+    return { status: 'migrated_legacy', migratedCount };
+  }
+
+  // Case B: Both community_posts and legacy feed are genuinely empty -> seed defaults once
+  if (existingIds.size === 0 && legacyPosts.length === 0) {
+    for (const p of DEFAULT_COMMUNITY_POSTS) {
+      if (p && p.id) {
+        await setDoc(doc(db, 'community_posts', p.id), p, { merge: true });
+      }
+    }
+
+    if (isAdminOrOwner) {
+      await setDoc(
+        feedRef,
+        {
+          migratedToCollection: true,
+          migratedAt: new Date().toISOString()
+        },
+        { merge: true }
+      );
+    }
+
+    return { status: 'seeded_defaults', migratedCount: DEFAULT_COMMUNITY_POSTS.length };
+  }
+
+  if (isAdminOrOwner) {
+    await setDoc(
+      feedRef,
+      {
+        migratedToCollection: true,
+        migratedAt: new Date().toISOString()
+      },
+      { merge: true }
+    );
+  }
+
+  return { status: 'noop' };
 }
 
 /**
@@ -440,17 +679,19 @@ export async function publishNewRecipeAnnouncement(recipeData, recipeId, fallbac
   if (!recipeData || !recipeId) return null;
 
   try {
-    const feedRef = doc(db, 'campaigns', 'community_feed');
-    const snap = await getDoc(feedRef);
-    const existingPosts = (snap.exists() && Array.isArray(snap.data()?.posts))
-      ? snap.data().posts
-      : DEFAULT_COMMUNITY_POSTS;
-
-    // Avoid duplicate news post if this recipe was already announced
-    const alreadyAnnounced = existingPosts.some(
-      p => p.postType === 'new_recipe' && (p.recipeId === recipeId || p.recipeId === recipeData.slug)
-    );
-    if (alreadyAnnounced) return null;
+    const candidateIds = Array.from(new Set([recipeId, recipeData.slug].filter(Boolean))).slice(0, 10);
+    if (candidateIds.length > 0) {
+      const qExisting = query(
+        collection(db, 'community_posts'),
+        where('recipeId', 'in', candidateIds)
+      );
+      const existingSnap = await getDocs(qExisting);
+      const alreadyAnnounced = existingSnap.docs.some(d => {
+        const data = d.data() || {};
+        return !data.is_deleted && data.postType === 'new_recipe';
+      });
+      if (alreadyAnnounced) return null;
+    }
 
     const titleObj = {
       bg: recipeData.title?.bg || recipeData.title_bg || recipeData.title?.en || recipeData.title_en || '',
@@ -501,11 +742,11 @@ export async function publishNewRecipeAnnouncement(recipeData, recipeId, fallbac
       badge: 'new_recipe',
       likes: [],
       comments: [],
+      is_deleted: false,
       createdAt: new Date().toISOString()
     };
 
-    const nextPosts = [newPost, ...existingPosts];
-    await saveCommunityPosts(nextPosts, newPost);
+    await upsertCommunityPost(newPost);
     return newPost;
   } catch (err) {
     console.warn('Could not publish new recipe announcement to community feed:', err.message);
@@ -515,20 +756,23 @@ export async function publishNewRecipeAnnouncement(recipeData, recipeId, fallbac
 
 /**
  * Synchronizes any linked Gourmet Community feed post(s) when a recipe is edited or its photo is updated.
- * Updates the post's image, titles, caption/description and translations.
+ * Updates only the affected post documents in community_posts/{id}.
  */
 export async function syncRecipeCommunityPost(recipeData, recipeId) {
   if (!recipeData || !recipeId) return null;
 
   try {
-    const feedRef = doc(db, 'campaigns', 'community_feed');
-    const snap = await getDoc(feedRef);
-    if (!snap.exists()) return null;
-
-    const existingPosts = Array.isArray(snap.data()?.posts) ? snap.data().posts : [];
-    if (!existingPosts.length) return null;
-
     const targetSlug = recipeData.slug || recipeId;
+    const candidateIds = Array.from(new Set([recipeId, targetSlug, recipeData.id].filter(Boolean))).slice(0, 10);
+    if (candidateIds.length === 0) return false;
+
+    const qLinked = query(
+      collection(db, 'community_posts'),
+      where('recipeId', 'in', candidateIds)
+    );
+    const snap = await getDocs(qLinked);
+    if (snap.empty) return false;
+
     const currentImg = getRecipeImageUrl(recipeData);
 
     const titleObj = {
@@ -550,43 +794,33 @@ export async function syncRecipeCommunityPost(recipeData, recipeId) {
     };
 
     let hasChanges = false;
-    let singleUpdatedPost = null;
 
-    const updatedPosts = existingPosts.map(post => {
-      const isLinked = post.recipeId && (
-        post.recipeId === recipeId ||
-        post.recipeId === targetSlug ||
-        (recipeData.id && post.recipeId === recipeData.id)
-      );
-
-      if (!isLinked) return post;
-
+    for (const postDoc of snap.docs) {
+      const post = postDoc.data() || {};
       hasChanges = true;
       const isAnnouncement = post.postType === 'new_recipe' || post.badge === 'new_recipe';
-      const updated = { ...post };
 
-      // Update image if it's an announcement or if post.image was empty or placeholder
+      const patch = {
+        recipeTitle: {
+          ...(post.recipeTitle || {}),
+          ...titleObj
+        }
+      };
+
       if (currentImg && currentImg !== '/images/recipe-placeholder.png') {
-        if (isAnnouncement || !updated.image || updated.image === '/images/recipe-placeholder.png') {
-          updated.image = currentImg;
+        if (isAnnouncement || !post.image || post.image === '/images/recipe-placeholder.png') {
+          patch.image = currentImg;
         }
       }
 
-      // Update recipeTitle
-      updated.recipeTitle = {
-        ...(post.recipeTitle || {}),
-        ...titleObj
-      };
-
-      // For official announcements, synchronize headline titles & captions
       if (isAnnouncement) {
         if (titleObj.bg || titleObj.en) {
-          updated.title = titleObj.bg || titleObj.en;
+          patch.title = titleObj.bg || titleObj.en;
         }
         if (descObj.bg || descObj.en) {
-          updated.caption = descObj.bg || descObj.en;
+          patch.caption = descObj.bg || descObj.en;
         }
-        updated.translations = {
+        patch.translations = {
           ...(post.translations || {}),
           bg: {
             title: titleObj.bg || post.translations?.bg?.title || '',
@@ -615,12 +849,7 @@ export async function syncRecipeCommunityPost(recipeData, recipeId) {
         };
       }
 
-      singleUpdatedPost = updated;
-      return updated;
-    });
-
-    if (hasChanges) {
-      await saveCommunityPosts(updatedPosts, singleUpdatedPost);
+      await updateCommunityPostFields(postDoc.id, patch);
     }
 
     return hasChanges;
@@ -730,13 +959,10 @@ export async function submitCommunityReport({
 }) {
   if (!postId || !reporterId) return { ok: false, reason: 'missing_params' };
 
-  const feedRef = doc(db, 'campaigns', 'community_feed');
+  const postRef = doc(db, 'community_posts', postId);
   const reportsRef = doc(db, 'campaigns', 'community_reports');
 
-  const [feedSnap, reportsSnap] = await Promise.all([
-    getDoc(feedRef),
-    getDoc(reportsRef)
-  ]);
+  const reportsSnap = await getDoc(reportsRef);
 
   const existingReports = (reportsSnap.exists() && Array.isArray(reportsSnap.data()?.reports))
     ? reportsSnap.data().reports
@@ -779,170 +1005,200 @@ export async function submitCommunityReport({
   const nextReports = [newReport, ...existingReports];
   await saveCommunityReports(nextReports);
 
-  // Update the feed item with report metadata and auto-quarantine if threshold reached
-  let updatedPosts = null;
+  // Atomically update the targeted post document with report metadata and auto-quarantine if threshold reached
   let quarantined = false;
+  const updatedPost = await runTransaction(db, async (tx) => {
+    const snap = await tx.get(postRef);
+    if (!snap.exists()) return null;
+    const post = { id: snap.id, ...snap.data() };
+    const now = new Date().toISOString();
 
-  if (feedSnap.exists() && Array.isArray(feedSnap.data()?.posts)) {
-    const posts = feedSnap.data().posts;
-    let targetUpdatedPost = null;
+    if (targetType === 'post') {
+      const reportedBy = Array.from(new Set([...(Array.isArray(post.reportedBy) ? post.reportedBy : []), reporterId]));
+      const reportsCount = reportedBy.length;
+      const shouldQuarantine = reportsCount >= AUTO_QUARANTINE_THRESHOLD;
+      if (shouldQuarantine) quarantined = true;
+      const nextIsQuarantined = Boolean(post.isQuarantined || shouldQuarantine);
 
-    updatedPosts = posts.map(post => {
-      if (post.id !== postId) return post;
-
-      if (targetType === 'post') {
-        const reportedBy = Array.from(new Set([...(Array.isArray(post.reportedBy) ? post.reportedBy : []), reporterId]));
-        const reportsCount = reportedBy.length;
-        const shouldQuarantine = reportsCount >= AUTO_QUARANTINE_THRESHOLD;
-        if (shouldQuarantine) quarantined = true;
-
-        targetUpdatedPost = {
-          ...post,
-          reportedBy,
-          reportsCount,
-          isQuarantined: post.isQuarantined || shouldQuarantine
-        };
-        return targetUpdatedPost;
-      }
-
-      // Target is a comment
-      const updatedComments = (Array.isArray(post.comments) ? post.comments : []).map(cmt => {
-        if (cmt.id !== commentId) return cmt;
-        const reportedBy = Array.from(new Set([...(Array.isArray(cmt.reportedBy) ? cmt.reportedBy : []), reporterId]));
-        const reportsCount = reportedBy.length;
-        const shouldQuarantine = reportsCount >= AUTO_QUARANTINE_THRESHOLD;
-        if (shouldQuarantine) quarantined = true;
-
-        return {
-          ...cmt,
-          reportedBy,
-          reportsCount,
-          isQuarantined: cmt.isQuarantined || shouldQuarantine
-        };
+      tx.update(postRef, {
+        reportedBy,
+        reportsCount,
+        isQuarantined: nextIsQuarantined,
+        updatedAt: now
       });
 
-      targetUpdatedPost = {
+      return {
         ...post,
-        comments: updatedComments
+        reportedBy,
+        reportsCount,
+        isQuarantined: nextIsQuarantined,
+        updatedAt: now
       };
-      return targetUpdatedPost;
+    }
+
+    const updatedComments = (Array.isArray(post.comments) ? post.comments : []).map(cmt => {
+      if (cmt.id !== commentId) return cmt;
+      const reportedBy = Array.from(new Set([...(Array.isArray(cmt.reportedBy) ? cmt.reportedBy : []), reporterId]));
+      const reportsCount = reportedBy.length;
+      const shouldQuarantine = reportsCount >= AUTO_QUARANTINE_THRESHOLD;
+      if (shouldQuarantine) quarantined = true;
+
+      return {
+        ...cmt,
+        reportedBy,
+        reportsCount,
+        isQuarantined: Boolean(cmt.isQuarantined || shouldQuarantine)
+      };
     });
 
-    await saveCommunityPosts(updatedPosts, targetUpdatedPost);
-  }
+    tx.update(postRef, {
+      comments: updatedComments,
+      updatedAt: now
+    });
+
+    return {
+      ...post,
+      comments: updatedComments,
+      updatedAt: now
+    };
+  });
 
   return {
     ok: true,
     report: newReport,
-    updatedPosts,
+    updatedPost,
     quarantined
   };
 }
 
 /**
- * Executes a moderation action on a reported post or comment:
- * - 'delete': Removes the post or comment
- * - 'delete_cascade': Removes the reported comment AND all subsequent comments after it in that post (cleans up hate chains)
+ * Executes a moderation action on a reported post or comment in community_posts/{postId}:
+ * - 'delete': Removes a comment, or soft-deletes a post (or permanently deletes if actor is admin/owner)
+ * - 'soft_delete': Soft-deletes a post (keeps it archived for Admin/Owner)
+ * - 'permanent_delete': Physically removes a post document (Admin/Owner only)
+ * - 'restore': Restores a soft-deleted post (Admin/Owner only)
+ * - 'delete_cascade': Removes the reported comment AND all subsequent comments after it in that post
  * - 'hide': Masks/hides the post or comment
  * - 'dismiss': Clears reports/quarantine and dismisses the report
  */
 export async function moderateCommunityItem({
-  action, // 'delete' | 'delete_cascade' | 'hide' | 'dismiss'
+  action, // 'delete' | 'soft_delete' | 'permanent_delete' | 'restore' | 'delete_cascade' | 'hide' | 'dismiss'
   postId,
   commentId = null,
   targetType = 'comment',
   moderatorId = '',
-  moderatorEmail = ''
+  moderatorEmail = '',
+  moderatorRole = 'moderator',
+  moderatorName = '',
+  postTitle = ''
 }) {
-  const feedRef = doc(db, 'campaigns', 'community_feed');
+  const postRef = doc(db, 'community_posts', postId);
   const reportsRef = doc(db, 'campaigns', 'community_reports');
+  const isAdminOrOwner = moderatorRole === 'admin' || moderatorRole === 'owner';
 
-  const [feedSnap, reportsSnap] = await Promise.all([
-    getDoc(feedRef),
-    getDoc(reportsRef)
-  ]);
+  let updatedPost = null;
 
-  const existingPosts = (feedSnap.exists() && Array.isArray(feedSnap.data()?.posts))
-    ? feedSnap.data().posts
-    : [];
+  if (targetType === 'post' && !commentId && action === 'permanent_delete') {
+    await permanentlyDeleteCommunityPost(postId, {
+      actorId: moderatorId,
+      actorEmail: moderatorEmail,
+      postTitle
+    });
+  } else if (targetType === 'post' && !commentId && action === 'soft_delete') {
+    await softDeleteCommunityPost(postId, {
+      actorId: moderatorId,
+      actorEmail: moderatorEmail,
+      actorName: moderatorName,
+      actorRole: moderatorRole,
+      postTitle
+    });
+  } else if (targetType === 'post' && !commentId && action === 'restore') {
+    await restoreCommunityPost(postId, {
+      actorId: moderatorId,
+      actorEmail: moderatorEmail,
+      postTitle
+    });
+  } else if (targetType === 'post' && !commentId && action === 'delete') {
+    if (isAdminOrOwner) {
+      await permanentlyDeleteCommunityPost(postId, {
+        actorId: moderatorId,
+        actorEmail: moderatorEmail,
+        postTitle
+      });
+    } else {
+      await softDeleteCommunityPost(postId, {
+        actorId: moderatorId,
+        actorEmail: moderatorEmail,
+        actorName: moderatorName,
+        actorRole: moderatorRole,
+        postTitle
+      });
+    }
+  } else {
+    updatedPost = await runTransaction(db, async (tx) => {
+      const snap = await tx.get(postRef);
+      if (!snap.exists()) return null;
+      const post = { id: snap.id, ...snap.data() };
+      const now = new Date().toISOString();
+      const existingComments = Array.isArray(post.comments) ? post.comments : [];
+
+      if (action === 'delete') {
+        const nextComments = existingComments.filter(c => c.id !== commentId);
+        tx.update(postRef, { comments: nextComments, updatedAt: now });
+        return { ...post, comments: nextComments, updatedAt: now };
+      }
+
+      if (action === 'delete_cascade' && commentId) {
+        const targetIndex = existingComments.findIndex(c => c.id === commentId);
+        const filteredComments = targetIndex >= 0 ? existingComments.slice(0, targetIndex) : existingComments;
+        tx.update(postRef, { comments: filteredComments, updatedAt: now });
+        return { ...post, comments: filteredComments, updatedAt: now };
+      }
+
+      if (action === 'hide') {
+        if (targetType === 'post' && !commentId) {
+          const nextHidden = !post.isHiddenByModerator;
+          tx.update(postRef, { isHiddenByModerator: nextHidden, updatedAt: now });
+          return { ...post, isHiddenByModerator: nextHidden, updatedAt: now };
+        }
+        const nextComments = existingComments.map(c =>
+          c.id === commentId ? { ...c, isHiddenByModerator: !c.isHiddenByModerator } : c
+        );
+        tx.update(postRef, { comments: nextComments, updatedAt: now });
+        return { ...post, comments: nextComments, updatedAt: now };
+      }
+
+      if (action === 'dismiss') {
+        if (targetType === 'post' && !commentId) {
+          const patch = {
+            isQuarantined: false,
+            isHiddenByModerator: false,
+            reportsCount: 0,
+            reportedBy: [],
+            updatedAt: now
+          };
+          tx.update(postRef, patch);
+          return { ...post, ...patch };
+        }
+        const nextComments = existingComments.map(c =>
+          c.id === commentId
+            ? { ...c, isQuarantined: false, isHiddenByModerator: false, reportsCount: 0, reportedBy: [] }
+            : c
+        );
+        tx.update(postRef, { comments: nextComments, updatedAt: now });
+        return { ...post, comments: nextComments, updatedAt: now };
+      }
+
+      return post;
+    });
+  }
+
+  // Update matching reports in community_reports
+  const reportsSnap = await getDoc(reportsRef);
   const existingReports = (reportsSnap.exists() && Array.isArray(reportsSnap.data()?.reports))
     ? reportsSnap.data().reports
     : [];
 
-  let nextPosts = [...existingPosts];
-  let singleUpdatedPost = null;
-
-  if (action === 'delete') {
-    if (targetType === 'post' && !commentId) {
-      nextPosts = existingPosts.filter(p => p.id !== postId);
-    } else {
-      nextPosts = existingPosts.map(p => {
-        if (p.id !== postId) return p;
-        singleUpdatedPost = {
-          ...p,
-          comments: (p.comments || []).filter(c => c.id !== commentId)
-        };
-        return singleUpdatedPost;
-      });
-    }
-  } else if (action === 'delete_cascade' && commentId) {
-    nextPosts = existingPosts.map(p => {
-      if (p.id !== postId) return p;
-      const cmts = Array.isArray(p.comments) ? p.comments : [];
-      const targetIndex = cmts.findIndex(c => c.id === commentId);
-      const filteredComments = targetIndex >= 0 ? cmts.slice(0, targetIndex) : cmts;
-      singleUpdatedPost = {
-        ...p,
-        comments: filteredComments
-      };
-      return singleUpdatedPost;
-    });
-  } else if (action === 'hide') {
-    nextPosts = existingPosts.map(p => {
-      if (p.id !== postId) return p;
-      if (targetType === 'post' && !commentId) {
-        singleUpdatedPost = {
-          ...p,
-          isHiddenByModerator: !p.isHiddenByModerator
-        };
-        return singleUpdatedPost;
-      }
-      singleUpdatedPost = {
-        ...p,
-        comments: (p.comments || []).map(c =>
-          c.id === commentId ? { ...c, isHiddenByModerator: !c.isHiddenByModerator } : c
-        )
-      };
-      return singleUpdatedPost;
-    });
-  } else if (action === 'dismiss') {
-    nextPosts = existingPosts.map(p => {
-      if (p.id !== postId) return p;
-      if (targetType === 'post' && !commentId) {
-        singleUpdatedPost = {
-          ...p,
-          isQuarantined: false,
-          isHiddenByModerator: false,
-          reportsCount: 0,
-          reportedBy: []
-        };
-        return singleUpdatedPost;
-      }
-      singleUpdatedPost = {
-        ...p,
-        comments: (p.comments || []).map(c =>
-          c.id === commentId
-            ? { ...c, isQuarantined: false, isHiddenByModerator: false, reportsCount: 0, reportedBy: [] }
-            : c
-        )
-      };
-      return singleUpdatedPost;
-    });
-  }
-
-  await saveCommunityPosts(nextPosts, singleUpdatedPost);
-
-  // Update matching reports in community_reports
   const newStatus = action === 'dismiss' ? 'dismissed' : 'resolved';
   const nextReports = existingReports.map(r => {
     const matchesPost = r.postId === postId;
@@ -964,6 +1220,6 @@ export async function moderateCommunityItem({
 
   await saveCommunityReports(nextReports);
 
-  return { nextPosts, nextReports };
+  return { updatedPost, nextReports };
 }
 

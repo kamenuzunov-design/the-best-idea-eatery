@@ -928,7 +928,9 @@
     "ai_key_required_short": "Translation requires Gemini API key",
     "ai_key_required_hint": "Enter a Gemini API key in Settings to enable automatic translation",
     "seed_success": "Database was successfully updated and normalized!",
-    "seed_error": "An error occurred while updating the database."
+    "seed_error": "An error occurred while updating the database.",
+    "update_prices_btn": "Update Prices",
+    "update_prices_tooltip": "Update average European prices (EUR) with AI"
   },
   "data_dashboard": {
     "title": "Manage Data",
@@ -982,7 +984,9 @@
     "ads_title": "Advertising",
     "ads_desc": "Campaigns and promotions",
     "ai_config_title": "AI Configuration & Models",
-    "ai_config_desc": "Manage Google Gemini models and API settings"
+    "ai_config_desc": "Manage Google Gemini models and API settings",
+    "update_prices_title": "Update Prices",
+    "update_prices_desc": "Update average European ingredient prices (EUR) with AI."
   },
   "ai_config": {
     "title": "AI Configuration & Models",
@@ -2355,5 +2359,29 @@
     "pantry_expiring_body": "Expiring soon: {{items}}. Tap to find recipes with them.",
     "recipe_approved_title": "🎉 Your recipe has been approved!",
     "recipe_approved_body": "The recipe \"{{title}}\" has been approved by a moderator and is now live."
+  },
+  "price_updater": {
+    "modal_title": "European Price Update (AI)",
+    "modal_subtitle": "Average consumer retail prices in EUR per 100g / 100ml",
+    "mode_all": "All ingredients",
+    "all_products_desc": "Average European retail prices in EUR will be updated.",
+    "items_unit": "items",
+    "no_api_key": "Requires a configured Google (Gemini) API key.",
+    "load_error": "Error loading ingredients.",
+    "error": "An error occurred while updating prices.",
+    "processing": "Processing with AI...",
+    "stopped": "Stopped by user",
+    "completed": "Update completed",
+    "updated_count": "Updated",
+    "skipped_count": "Skipped",
+    "recent_updates": "Recent updates",
+    "stop_and_close": "Stop & Close",
+    "stop_btn": "Stop",
+    "start_btn": "Update Prices",
+    "mode_missing": "Missing only",
+    "last_updated_label": "Last updated:",
+    "never_updated": "Never updated yet",
+    "saved_in_db": "Saved to database",
+    "partial_error": "Some batches failed ({{error}}). Successfully saved to Firestore: {{count}}."
   }
 }

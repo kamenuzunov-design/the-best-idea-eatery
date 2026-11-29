@@ -928,7 +928,9 @@
     "ai_key_required_short": "La traducción requiere clave API de Gemini",
     "ai_key_required_hint": "Introduzca una clave API de Gemini en Configuración para activar la traducción automática",
     "seed_success": "¡La base de datos se ha actualizado y normalizado con éxito!",
-    "seed_error": "Se ha producido un error al actualizar la base de datos."
+    "seed_error": "Se ha producido un error al actualizar la base de datos.",
+    "update_prices_btn": "Actualizar precios",
+    "update_prices_tooltip": "Actualizar precios medios europeos (EUR) con IA"
   },
   "data_dashboard": {
     "title": "Gestión de Datos",
@@ -982,7 +984,9 @@
     "ads_title": "Publicidad",
     "ads_desc": "Campañas y promociones",
     "ai_config_title": "Configuración y Modelos de IA",
-    "ai_config_desc": "Gestionar modelos Google Gemini y ajustes de API"
+    "ai_config_desc": "Gestionar modelos Google Gemini y ajustes de API",
+    "update_prices_title": "Actualizar precios",
+    "update_prices_desc": "Actualizar los precios medios europeos de ingredientes (EUR) con IA."
   },
   "ai_config": {
     "title": "Configuración y Modelos de IA",
@@ -2355,5 +2359,29 @@
     "pantry_expiring_body": "Vencen pronto: {{items}}. Toca para buscar recetas con ellos.",
     "recipe_approved_title": "🎉 ¡Tu receta ha sido aprobada!",
     "recipe_approved_body": "La receta \"{{title}}\" ha sido aprobada por un moderador y ya es pública."
+  },
+  "price_updater": {
+    "modal_title": "Actualización de precios europeos (IA)",
+    "modal_subtitle": "Precios medios al consumidor en EUR por 100g / 100ml",
+    "mode_all": "Todos los ingredientes",
+    "all_products_desc": "Se actualizarán los precios medios europeos en EUR.",
+    "items_unit": "productos",
+    "no_api_key": "Requiere una clave API de Google (Gemini) configurada.",
+    "load_error": "Error al cargar los ingredientes.",
+    "error": "Ocurrió un error al actualizar los precios.",
+    "processing": "Procesando con IA...",
+    "stopped": "Detenido por el usuario",
+    "completed": "Actualización completada",
+    "updated_count": "Actualizados",
+    "skipped_count": "Omitidos",
+    "recent_updates": "Últimas actualizaciones",
+    "stop_and_close": "Detener y cerrar",
+    "stop_btn": "Detener",
+    "start_btn": "Actualizar precios",
+    "mode_missing": "Solo faltantes",
+    "last_updated_label": "Última actualización:",
+    "never_updated": "Aún no actualizado",
+    "saved_in_db": "Guardados en base de datos",
+    "partial_error": "Algunos lotes fallaron ({{error}}). Guardados en Firestore: {{count}}."
   }
 }

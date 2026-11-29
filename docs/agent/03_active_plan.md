@@ -30,36 +30,23 @@
    - **Достъпен наръчник на човешки език за качване в Google Play**: [`docs/plan-google-play.md`](file:///c:/Users/KAMEH%20Y3YHOB/Documents/GitHub/the-best-idea-eatery/docs/plan-google-play.md) (такси, документи, въпросници, линкове, тестване).
 
 ## Следващи стратегически приоритети
-- **[АКТИВНО В ЗАТВОРЕНО ТЕСТВАНЕ 🟢] Google Play Console 14-дневен Затворен Тест (Live & Published)**:
-  - Версия 3 (3) и обявата в магазина са официално одобрени и публикувани от Google!
-  - Започва събирането на поне 12 активни тестера през Google групата `the-best-idea-eatery-testers@googlegroups.com`.
-  - Връзка за присъединяване: `https://play.google.com/apps/testing/app.bestideaeatery.twa`.
-  - Директен линк в Google Play: `https://play.google.com/store/apps/details?id=app.bestideaeatery.twa`.
-  - Продължителност: 14 последователни дни, след което се отключва кандидатстването за стандартен публичен канал (Production).
-- **[В ПРОЦЕС НА РАЗРАБОТКА 💻] Адаптивен Десктоп Портал (Responsive Desktop Gourmet Portal)**:
-  - Пълен план в [`docs/plan-desktop-web.md`](file:///c:/Users/KAMEH%20Y3YHOB/Documents/GitHub/the-best-idea-eatery/docs/plan-desktop-web.md) и артефакт [`plan_desktop_portal_stage_1.md`](file:///C:/Users/KAMEH%20Y3YHOB/.gemini/antigravity/brain/c31d2a89-a1f2-43a4-a2a2-bbb5aa3d96f7/plan_desktop_portal_stage_1.md).
-  - **Етап 1: Десктоп Рамка, Хедър с разширено меню, Футър и Реклами [ЗАВЪРШЕН ✅ 2026-11-14]**:
-    - Интегрирана бранд палитра *Artisan Epice* от `store-assets/web/dark_theme/`.
-    - Адаптивен двустепенен десктоп хедър `DesktopHeader.jsx` (търсачка с ⌘K, Android Google Play бутон, известия, тема, 6-езиков селектор, профил, 10 pills таба с преместените *Седмично меню*, *Сезонно меню*, *Световни кухни* и статус на Килера в реално време).
-    - Адаптивен десктоп футър `DesktopFooter.jsx` с правни връзки и Google Play препратка.
-    - Адаптивен банер `AdBanner.jsx` за Image, Video (YouTube/MP4) и HTML реклами за гости и регистрирани потребители над футъра.
-    - 100% запазване на мобилния формат (`< 1024px`) за телефони и инсталирани Google Play TWA устройства.
-  - **Етап 2: Начална Десктоп Витрина (Home Feed & Recipes Showcase) [ЗАВЪРШЕН ✅ 2026-11-14]**:
-    - Разширяване на началната страница: Водещ акцент на деня (2-колонен Compact Featured Hero Ribbon 50%/50%), банер за Килера („Какво да сготвя сега?“), бързи кулинарни категории и сортиране с `rounded-xl`.
-    - Фиксирани точно **12 рецепти на страница** за десктоп и мобилна версия.
-    - 4-колонен решетъчен каталог за рецепти (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6`), формиращ точно **3 реда по 4 рецепти** на широки екрани.
-    - Интелигентна десктоп и мобилна пагинация в долния край: `< 1 2 3 ... 16 >` с плавен скрол до началото на каталога.
-    - 100% запазване на класическия хоризонтален мобилен изглед на картите за смартфони и TWA инсталации.
-  - **Етап 3: Десктоп Адаптация на Потребителските Страници (Тъмна Тема) [В ПРОЦЕС 💻 2026-11-15]**:
-    - **Завършени (12 модула/страници):** `DesktopHeader.jsx`, `Home.jsx` (1000px), `RecipeDetail.jsx` (1000px + Hero 1:1), `Pantry.jsx` (1000px + „Моя Килер“), `IngredientScanner.jsx` (800px), `SavedRecipes.jsx` (1000px), `GourmetEvents.jsx` (1000px + Hero 1:1), `GourmetCommunity.jsx` (800px), `WeeklyMenuPlanner.jsx` (`max-w-3xl` + `lg:pt-5`), `SeasonalMenu.jsx` (1000px + Hero 1:1 + 12/стр.), `CuisinesExplorer.jsx` (1000px + `lg:pt-5`), `AIAssistant.jsx` (`Chef AI` + 1000px + Gemini-стил поле + 12/стр. на случаен принцип в „Бързи идеи“ + обръщение на „ти“).
-    - **Оставащи потребителски страници за преглед (Тъмна тема):** `AIIngredientsSearch.jsx` (`/ai-search`), `ProfileSettings.jsx` (`/profile`), `EditProfile.jsx` (`/profile/edit`), `CookingProgress.jsx` (`/profile/progress`), `DietaryProfileEdit.jsx` (`/pantry/diet`), `OrderHistory.jsx` (`/orders`), `RecipeSearchResults.jsx` (`/search`), `CookingMode.jsx` (`/recipe/:id/cooking`), `WinePairing.jsx` (`/recipe/:id/wine`), `RecipeCustomization.jsx` (`/recipe/:id/customize`), `Login.jsx` (`/login`), `AdvertiseInfo.jsx` (`/advertise`), `TermsOfService.jsx` (`/terms`), `PrivacyPolicy.jsx` (`/privacy`).
-    - **След тъмната тема:** Преглед на административните страници (`/admin/*`) и пълен преглед/поправки на **Светлата тема (Light Theme)**.
-- **Генерация на официален Android App Bundle (`.aab`)**: Изпълнение на Bubblewrap инициализацията от ръководството при готовност за качване в Google Play Console.
+- **[КАНДИДАТУРА ЗА PRODUCTION 🟡] Google Play Стандартен канал (Production)**:
+  - 14-дневният затворен тест приключи успешно с над 25 активни тестера; подготвена и подадена кандидатура за стандартен канал.
+  - Digital Asset Links (`public/.well-known/assetlinks.json` и `firebase.json`) са обновени и активни.
+- **[ЗАВЪРШЕНО ✅ 2026-11-21] Адаптивен Десктоп Портал (Тъмна & Светла тема)**:
+  - Завършени Етап 1, Етап 2, Етап 3 (Тъмна тема) и пълният визуален одит на Светлата тема (`src/index.css` `brand-*` токени и адаптивни контрасти).
 - **Умен Седмичен Планьор 2.0 (`WeeklyMenuPlanner.jsx`)**: Дневен калориен и макро-баланс (kcal, протеини, мазнини, въглехидрати) за всеки ден от седмицата + автоматично запълване според Килера.
 - **Лични Кулинарни Колекции (Cookbooks) & Меню Карта за Гости**: Папки в „Запазени рецепти“, форматирано споделяне на пазарския списък във Viber/WhatsApp.
 - **Интеграция Събития ➔ Общност (`ManageEvents.jsx` / `GourmetCommunity.jsx`)**: При добавяне на ново събитие то автоматично да се публикува и показва като част от нюзфийда в „Общност“.
 
 ## Наскоро завършени задачи
+-5. **[ЗАВЪРШЕНО ✅ 2026-11-29] Надеждно съхранение в „Общност“ (`community_posts`), Soft-Delete одит и Firestore правила**:
+   - Изнесени публикациите от общия масив `campaigns/community_feed` в индивидуални документи `community_posts/{postId}` с атомарни харесвания и транзакции за коментари/доклади (`src/lib/communityUtils.js`, `GourmetCommunity.jsx`, `Moderation.jsx`, `CookingProgress.jsx`).
+   - Въведен soft-delete (`is_deleted: true`) за автори/модератори със задължително одит логване в `activity_logs` (`forceLog = true` в `activityLogger.js`), видимост + „Възстанови“ / „Изтрий физически“ за Администратор и Собственик, и обновени + деплойнати `firestore.rules`.
+
+-4. **[ЗАВЪРШЕНО ✅ 2026-11-29] AI Актуализация на средните европейски цени („Актуализирай цени“)**:
+   - Споделен двигател `src/lib/priceUpdater.js` и контролен модал `src/components/admin/PriceUpdateModal.jsx` (партидно обновяване на `ingredients/{id}.price_per_100` в EUR, избор „Всички продукти“ / „Само липсващите“, дата на последна актуализация в `campaigns/price_update_meta`, 6-езикови преводи).
+   - Интегриран в `AdminDashboard.jsx` и `ManageRecipes.jsx` (плюс 3-реден мобилен хедър в `ManageRecipes.jsx`).
 -3. **[ЗАВЪРШЕНО ✅ 2026-11-14] Одит на липсващи продукти в рецептите и генериране към Модерация**:
    - **Бутон „Липсващи продукти“ в Рецепти (`ManageRecipes.jsx`)**: Добавен бутон до „Тагове“ за бърз цялостен одит на съставките в рецептите спрямо номенклатурата в базата.
    - **Интерактивен одит модал (`missingAuditModal`)**: Показва обобщение на засегнатите рецепти и точните имена на несвързаните продукти с бутон за пакетно генериране в Модерация (`writeBatch` във Firestore с `needs_product_review: true`).

@@ -3,6 +3,19 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-11-29] - Надеждно съхранение в „Общност“ (`community_posts`), Soft-Delete одит и Firestore правила
+### Поправено / Подобрено (Fixed / Enhanced)
+- **Индивидуални документи в `community_posts/{postId}` вместо общ масив (`src/lib/communityUtils.js`, `src/pages/GourmetCommunity.jsx`, `src/pages/admin/Moderation.jsx`, `src/pages/CookingProgress.jsx`)**: Премахнато е презаписването на целия масив в `campaigns/community_feed` (и автоматичното връщане към 2-та демо записа при кеш/офлайн празен snapshot). Всяка операция вече променя само конкретния документ `community_posts/{postId}` чрез атомарни операции (`setDoc`, `updateDoc`, `arrayUnion`/`arrayRemove` за харесвания и `runTransaction` за коментари/модерация/доклади). Добавена е безопасна еднократна миграция `migrateLegacyCommunityFeedIfNeeded` (маркираща `migratedToCollection: true`).
+- **Soft-Delete за автори/модератори + физическо изтриване само за Админ/Собственик (`src/lib/activityLogger.js`, `src/lib/communityUtils.js`, `src/pages/GourmetCommunity.jsx`, `src/pages/admin/Moderation.jsx`)**: При изтриване от автор или модератор постът се маркира с `is_deleted: true` (остава видим само за Администратор/Собственик с бутони **„Възстанови“** и **„Изтрий физически“**). Всички операции за маркиране като изтрит, възстановяване и физическо изтриване се записват задължително в `activity_logs` (`forceLog = true`).
+- **Защитени Firestore правила (`firestore.rules`)**: Физическото изтриване (`delete`) в `community_posts/{postId}` е ограничено строго до `isAdminOrOwner()`, защитени са `campaigns/community_feed` и `campaigns/price_update_meta`, а авторите/потребителите могат да актуализират само позволените полета на активни (неизтрити) публикации.
+
+## [2026-11-29] - AI Актуализация на средните европейски цени („Актуализирай цени“)
+### Добавено (Added)
+- **Споделен AI двигател за европейски цени (`src/lib/priceUpdater.js`)**: Изчислява на по-малки партиди (по 15 продукта, `400ms` пауза, повторен опит и `25s` timeout) актуалните средни потребителски цени в Европа (EUR за 100g / 100ml) чрез Gemini AI (`callGemini`), валидира стойностите, записва успешно завършените партиди във Firestore (`ingredients/{id}.price_per_100`) без да губи вече записаното при частична грешка, и пази дата/час + брой обновени в `campaigns/price_update_meta` и `localStorage`.
+- **Споделен модал за контрол и преглед (`src/components/admin/PriceUpdateModal.jsx`)**: Показва датата на последната актуализация („Последна актуализация: ...“), предлага избор **„Всички продукти“** / **„Само липсващите“**, жив прогрес бар (ясно отчитащ „Записани в базата“), бутон за спиране и преглед на промените (стара ➔ нова цена в EUR).
+- **Интеграция в Администрация и Редактиране на рецепти (`src/pages/AdminDashboard.jsx`, `src/pages/admin/ManageRecipes.jsx`)**: Добавен е бутон „Актуализирай цени“ (видим само за `OWNER` и `ADMIN`; неактивен с ясна подсказка, ако няма конфигуриран Google API key), а в мобилната версия на `ManageRecipes.jsx` хедърът е преподреден в 3 чисти реда (Ред 1: „Рецепти“ + общ брой; Ред 2: `CSV` експорт/импорт и изглед вдясно; Ред 3: „Тагове“, „Липсващи продукти“ и „Актуализирай цени“).
+- **6-езикови преводи (`src/locales/{bg,en,de,es,fr,it}.json`)**: Добавени са ключовете `admin_dashboard.update_prices_*`, `recipes.update_prices_*` и `price_updater.*` на всички 6 езика.
+
 ## [2026-11-23] - Digital Asset Links (Google Play / `bestideaeatery.app`)
 ### Поправено (Fixed)
 - **Обновен `public/.well-known/assetlinks.json`**: Добавени са всички 4 SHA-256 отпечатъка за `app.bestideaeatery.twa` (вкл. `08:86:...`, `F2:09:...` и `4D:E9:...` от Google Play Console) и са запазени двата отпечатъка за `com.thebestideaeatery.app`.

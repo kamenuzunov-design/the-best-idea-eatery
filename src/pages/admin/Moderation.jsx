@@ -13,7 +13,7 @@ import {
   translateRecipeTo5Languages,
   translatePostTo5Languages,
   moderateCommunityItem,
-  saveCommunityPosts
+  updateCommunityPostFields
 } from '../../lib/communityUtils';
 import { notifyRecipeApproved } from '../../lib/notificationService';
 
@@ -78,14 +78,12 @@ const Moderation = () => {
       }
     });
 
-    // 6. Community Feed (for direct inspection & moderation)
-    const feedRef = doc(db, 'campaigns', 'community_feed');
-    const unsubFeed = onSnapshot(feedRef, (snap) => {
-      if (snap.exists() && Array.isArray(snap.data().posts)) {
-        setCommunityPosts(snap.data().posts);
-      } else {
-        setCommunityPosts([]);
-      }
+    // 6. Community Feed (for direct inspection & moderation from community_posts)
+    const unsubFeed = onSnapshot(collection(db, 'community_posts'), (snap) => {
+      const list = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+      setCommunityPosts(list);
     });
 
     // 7. Users collection for live role resolution
@@ -93,7 +91,7 @@ const Moderation = () => {
       const map = new Map();
       snap.forEach((docSnap) => {
         const d = docSnap.data() || {};
-        const r = d.role || ROLES.USER;
+        const r = d.status?.level || d.role || ROLES.USER;
         map.set(docSnap.id, r);
         if (d.email) {
           map.set(String(d.email).toLowerCase(), r);
@@ -199,10 +197,25 @@ const Moderation = () => {
     }
   };
 
-  const handleModerateCommunity = async ({ action, postId, commentId, targetType, targetAuthorId, targetAuthorEmail, targetAuthorRole }) => {
+  const isAdminOrOwner = user?.role === ROLES.ADMIN || user?.role === ROLES.OWNER;
+  const visibleCommunityPosts = React.useMemo(
+    () => (isAdminOrOwner ? communityPosts : communityPosts.filter(p => !p.is_deleted)),
+    [communityPosts, isAdminOrOwner]
+  );
+
+  const handleModerateCommunity = async ({
+    action,
+    postId,
+    commentId,
+    targetType,
+    targetAuthorId,
+    targetAuthorEmail,
+    targetAuthorRole,
+    postTitle = ''
+  }) => {
     const effectiveTargetRole = resolveEffectiveRole(targetAuthorId, targetAuthorEmail, targetAuthorRole);
 
-    if (action !== 'dismiss') {
+    if (action !== 'dismiss' && action !== 'restore') {
       const allowed = canDeleteContentByRank({
         actorId: user?.uid,
         actorRole: user?.role,
@@ -220,27 +233,60 @@ const Moderation = () => {
       }
     }
 
-    if (action === 'delete' || action === 'delete_cascade') {
+    if (action === 'permanent_delete' && !isAdminOrOwner) {
+      alert(
+        t(
+          'moderation.community.admin_owner_only_permanent',
+          'Само администратор или собственик може да изтрива публикации физически.'
+        )
+      );
+      return;
+    }
+
+    if (action === 'delete' || action === 'delete_cascade' || action === 'permanent_delete') {
+      const isPermanentPostDelete =
+        targetType === 'post' && !commentId && (action === 'permanent_delete' || (action === 'delete' && isAdminOrOwner));
+      const isSoftPostDelete =
+        targetType === 'post' && !commentId && action === 'delete' && !isAdminOrOwner;
+
       const confirmMsg =
         action === 'delete_cascade'
           ? t(
               'gourmet_community.moderation.confirm_delete_cascade',
               'Сигурни ли сте, че искате да изтриете този коментар и всички последващи отговори/спорове след него?'
             )
-          : t('moderation.community.confirm_delete', 'Сигурни ли сте, че искате да изтриете това съдържание завинаги?');
+          : isPermanentPostDelete
+            ? t(
+                'gourmet_community.confirm_permanent_delete_post',
+                'Сигурни ли сте, че искате да изтриете тази публикация ФИЗИЧЕСКИ и завинаги?'
+              )
+            : isSoftPostDelete
+              ? t(
+                  'moderation.community.confirm_soft_delete_post',
+                  'Сигурни ли сте, че искате да маркирате тази публикация като изтрита?'
+                )
+              : t('moderation.community.confirm_delete', 'Сигурни ли сте, че искате да изтриете това съдържание завинаги?');
       if (!window.confirm(confirmMsg)) return;
     }
 
     const busyKey = `${postId}_${commentId || 'post'}_${action}`;
     setProcessingReportId(busyKey);
     try {
+      const moderatorName =
+        user?.profile?.nickname ||
+        user?.displayName ||
+        (user?.email ? user.email.split('@')[0] : '');
+
       await moderateCommunityItem({
         action,
         postId,
         commentId,
         targetType,
         moderatorId: user?.uid || '',
-        moderatorEmail: user?.email || ''
+        moderatorEmail: user?.email || '',
+        moderatorRole: user?.role || ROLES.USER,
+        moderatorName,
+        postTitle
       });
 
       await logActivity(
@@ -258,15 +304,12 @@ const Moderation = () => {
   };
 
   const handleToggleLockPostFromAdmin = async (post) => {
-    let updatedPost = null;
     const nextLocked = !post.commentsLocked;
-    const nextPosts = communityPosts.map(p => {
-      if (p.id !== post.id) return p;
-      updatedPost = { ...p, commentsLocked: nextLocked };
-      return updatedPost;
-    });
-    setCommunityPosts(nextPosts);
-    await saveCommunityPosts(nextPosts, updatedPost);
+    try {
+      await updateCommunityPostFields(post.id, { commentsLocked: nextLocked });
+    } catch (err) {
+      console.error('Error toggling post lock:', err);
+    }
   };
 
   const handleAutoTranslateItem = async (item, silent = false) => {
@@ -799,7 +842,7 @@ const Moderation = () => {
                 >
                   <span className="material-symbols-outlined text-sm">forum</span>
                   <span>
-                    {t('moderation.community.subtab_feed', 'Всички публикации и коментари')} ({communityPosts.length})
+                    {t('moderation.community.subtab_feed', 'Всички публикации и коментари')} ({visibleCommunityPosts.length})
                   </span>
                 </button>
               </div>
@@ -1012,12 +1055,13 @@ const Moderation = () => {
             ) : (
               /* Direct Feed Inspection & Control View */
               <div className="space-y-4">
-                {communityPosts.map((post) => {
+                {visibleCommunityPosts.map((post) => {
                   const postAuthorRole = resolveEffectiveRole(
                     post.authorId,
                     post.authorEmail,
                     post.authorRole
                   );
+                  const isSoftDeleted = Boolean(post.is_deleted);
                   const canDeleteThisPost = canDeleteContentByRank({
                     actorId: user?.uid,
                     actorRole: user?.role,
@@ -1029,7 +1073,11 @@ const Moderation = () => {
                   return (
                     <div
                       key={post.id}
-                      className="bg-surface-dark/80 border border-primary/20 rounded-2xl p-4 shadow-md space-y-3"
+                      className={`rounded-2xl p-4 shadow-md space-y-3 border ${
+                        isSoftDeleted
+                          ? 'bg-rose-500/[0.06] border-rose-500/40'
+                          : 'bg-surface-dark/80 border-primary/20'
+                      }`}
                     >
                       <div className="flex items-start justify-between gap-3 flex-wrap">
                         <div>
@@ -1040,6 +1088,15 @@ const Moderation = () => {
                             <span className="text-[10px] px-2 py-0.5 rounded bg-background-dark text-primary border border-primary/20 font-bold">
                               {post.authorName} ({getRoleBadgeLabel(postAuthorRole)})
                             </span>
+                            {isSoftDeleted && (
+                              <span className="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-extrabold uppercase tracking-wider flex items-center gap-1">
+                                <span className="material-symbols-outlined text-[12px]">delete_outline</span>
+                                {t('moderation.community.soft_deleted_badge', 'Изтрит')}
+                                {post.deletedByName || post.deletedByEmail
+                                  ? ` (${post.deletedByName || post.deletedByEmail})`
+                                  : ''}
+                              </span>
+                            )}
                             {(post.isQuarantined || post.isHiddenByModerator) && (
                               <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
                                 {t('gourmet_community.moderation.quarantined_badge', 'Докладван / Скрит')}
@@ -1049,45 +1106,100 @@ const Moderation = () => {
                           <p className="text-xs text-slate-400 mt-1 line-clamp-2">{post.caption}</p>
                         </div>
 
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleLockPostFromAdmin(post)}
-                            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1 cursor-pointer ${
-                              post.commentsLocked
-                                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                                : 'bg-background-dark text-slate-300 border-primary/20 hover:border-primary/40'
-                            }`}
-                          >
-                            <span className="material-symbols-outlined text-sm">
-                              {post.commentsLocked ? 'lock' : 'lock_open'}
-                            </span>
-                            <span>
-                              {post.commentsLocked
-                                ? t('gourmet_community.moderation.unlock_comments', 'Отключи')
-                                : t('gourmet_community.moderation.lock_comments', 'Заключи')}
-                            </span>
-                          </button>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          {isSoftDeleted && isAdminOrOwner ? (
+                            <>
+                              <button
+                                type="button"
+                                disabled={!!processingReportId}
+                                onClick={() =>
+                                  handleModerateCommunity({
+                                    action: 'restore',
+                                    postId: post.id,
+                                    commentId: null,
+                                    targetType: 'post',
+                                    targetAuthorId: post.authorId,
+                                    targetAuthorEmail: post.authorEmail,
+                                    targetAuthorRole: postAuthorRole,
+                                    postTitle: post.title || ''
+                                  })
+                                }
+                                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                              >
+                                <span className="material-symbols-outlined text-sm">restore_from_trash</span>
+                                <span>{t('gourmet_community.restore_post_btn', 'Възстанови')}</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!!processingReportId}
+                                onClick={() =>
+                                  handleModerateCommunity({
+                                    action: 'permanent_delete',
+                                    postId: post.id,
+                                    commentId: null,
+                                    targetType: 'post',
+                                    targetAuthorId: post.authorId,
+                                    targetAuthorEmail: post.authorEmail,
+                                    targetAuthorRole: postAuthorRole,
+                                    postTitle: post.title || ''
+                                  })
+                                }
+                                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-500/50 hover:bg-rose-500/40 flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                              >
+                                <span className="material-symbols-outlined text-sm">delete_forever</span>
+                                <span>{t('gourmet_community.permanent_delete_btn', 'Изтрий физически')}</span>
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleToggleLockPostFromAdmin(post)}
+                                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1 cursor-pointer ${
+                                  post.commentsLocked
+                                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                                    : 'bg-background-dark text-slate-300 border-primary/20 hover:border-primary/40'
+                                }`}
+                              >
+                                <span className="material-symbols-outlined text-sm">
+                                  {post.commentsLocked ? 'lock' : 'lock_open'}
+                                </span>
+                                <span>
+                                  {post.commentsLocked
+                                    ? t('gourmet_community.moderation.unlock_comments', 'Отключи')
+                                    : t('gourmet_community.moderation.lock_comments', 'Заключи')}
+                                </span>
+                              </button>
 
-                          {canDeleteThisPost && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleModerateCommunity({
-                                  action: 'delete',
-                                  postId: post.id,
-                                  commentId: null,
-                                  targetType: 'post',
-                                  targetAuthorId: post.authorId,
-                                  targetAuthorEmail: post.authorEmail,
-                                  targetAuthorRole: postAuthorRole
-                                })
-                              }
-                              className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:bg-rose-500/30 flex items-center gap-1 cursor-pointer"
-                            >
-                              <span className="material-symbols-outlined text-sm">delete</span>
-                              <span>{t('common.buttons.delete', 'Изтрий')}</span>
-                            </button>
+                              {canDeleteThisPost && (
+                                <button
+                                  type="button"
+                                  disabled={!!processingReportId}
+                                  onClick={() =>
+                                    handleModerateCommunity({
+                                      action: isAdminOrOwner ? 'permanent_delete' : 'soft_delete',
+                                      postId: post.id,
+                                      commentId: null,
+                                      targetType: 'post',
+                                      targetAuthorId: post.authorId,
+                                      targetAuthorEmail: post.authorEmail,
+                                      targetAuthorRole: postAuthorRole,
+                                      postTitle: post.title || ''
+                                    })
+                                  }
+                                  className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:bg-rose-500/30 flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                                >
+                                  <span className="material-symbols-outlined text-sm">
+                                    {isAdminOrOwner ? 'delete_forever' : 'delete'}
+                                  </span>
+                                  <span>
+                                    {isAdminOrOwner
+                                      ? t('gourmet_community.permanent_delete_btn', 'Изтрий физически')
+                                      : t('common.buttons.delete', 'Изтрий')}
+                                  </span>
+                                </button>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>

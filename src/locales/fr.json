@@ -928,7 +928,9 @@
     "ai_key_required_short": "La traduction nécessite une clé API Gemini",
     "ai_key_required_hint": "Entrez une clé API Gemini dans les Paramètres pour activer la traduction automatique",
     "seed_success": "La base de données a été mise à jour et normalisée avec succès !",
-    "seed_error": "Une erreur est survenue lors de la mise à jour de la base de données."
+    "seed_error": "Une erreur est survenue lors de la mise à jour de la base de données.",
+    "update_prices_btn": "Mettre à jour les prix",
+    "update_prices_tooltip": "Mettre à jour les prix moyens européens (EUR) avec l’IA"
   },
   "data_dashboard": {
     "title": "Gestion des Données",
@@ -982,7 +984,9 @@
     "ads_title": "Publicités",
     "ads_desc": "Campagnes et promotions",
     "ai_config_title": "Configuration IA et Modèles",
-    "ai_config_desc": "Gestion des modèles Google Gemini et paramètres API"
+    "ai_config_desc": "Gestion des modèles Google Gemini et paramètres API",
+    "update_prices_title": "Mettre à jour les prix",
+    "update_prices_desc": "Mettre à jour les prix moyens européens des ingrédients (EUR) avec l’IA."
   },
   "ai_config": {
     "title": "Configuration IA et Modèles",
@@ -2355,5 +2359,29 @@
     "pantry_expiring_body": "Expire bientôt : {{items}}. Appuyez pour trouver des recettes.",
     "recipe_approved_title": "🎉 Votre recette a été approuvée !",
     "recipe_approved_body": "La recette « {{title}} » a été approuvée par un modérateur et est maintenant publique."
+  },
+  "price_updater": {
+    "modal_title": "Mise à jour des prix européens (IA)",
+    "modal_subtitle": "Prix moyens à la consommation en EUR pour 100g / 100ml",
+    "mode_all": "Tous les ingrédients",
+    "all_products_desc": "Les prix moyens européens en EUR seront mis à jour.",
+    "items_unit": "produits",
+    "no_api_key": "Nécessite une clé API Google (Gemini) configurée.",
+    "load_error": "Erreur lors du chargement des ingrédients.",
+    "error": "Une erreur est survenue lors de la mise à jour des prix.",
+    "processing": "Traitement avec l’IA...",
+    "stopped": "Arrêté par l’utilisateur",
+    "completed": "Mise à jour terminée",
+    "updated_count": "Mis à jour",
+    "skipped_count": "Ignorés",
+    "recent_updates": "Dernières mises à jour",
+    "stop_and_close": "Arrêter et fermer",
+    "stop_btn": "Arrêter",
+    "start_btn": "Mettre à jour les prix",
+    "mode_missing": "Manquants uniquement",
+    "last_updated_label": "Dernière mise à jour :",
+    "never_updated": "Pas encore mis à jour",
+    "saved_in_db": "Enregistrés dans la base",
+    "partial_error": "Certains lots ont échoué ({{error}}). Enregistrés dans Firestore : {{count}}."
   }
 }
