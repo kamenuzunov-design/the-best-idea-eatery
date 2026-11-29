@@ -28,6 +28,11 @@
 
 ---
 
+### Част III: Социални и Общностни Модули (Community & Social Persistence)
+13. **[13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md](./13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md)** — Устойчива социална общност (`/community` & `communityUtils.js`): индивидуални документи в `community_posts/{postId}` без споделени презаписвани масиви, атомарни харесвания (`arrayUnion`/`arrayRemove`), транзакции за коментари и доклади, защита от празен офлайн кеш, безопасна еднократна миграция, Soft-Delete (`is_deleted: true`) със задължителен одит лог, възстановяване и физическо изтриване само за `ADMIN`/`OWNER`, и производствени `firestore.rules`.
+
+---
+
 ## Карта на Колекциите в Базата Данни (Firestore)
 
 | Колекция / Документ | Отговорен Модул | Предназначение |
@@ -37,7 +42,7 @@
 | `archived_versions/{verId}` | `05_BACKUP_RECOVERY` | Копие на документ преди редакция (`UPDATE`) или изтриване (`DELETE`). |
 | `system_backups/{backupId}` | `05_BACKUP_RECOVERY` | Метаданни и път към пълен облачен JSON архив във Firebase Storage. |
 | `campaigns/{campaignId}` | `06_ADS_CAMPAIGNS` | Рекламни кампании, ротация и лимити. |
-| `campaigns/community_feed` | `02_MODERATION` | Публикации, коментари, харесвания и карантинен статус в общността. |
+| `community_posts/{postId}` | `13_COMMUNITY_SOCIAL_FEED`, `02_MODERATION` | Индивидуални публикации в общността, коментари, харесвания, преводи, карантинен статус и soft-delete метаданни. |
 | `campaigns/community_reports` | `02_MODERATION` | Докладвани сигнали за нередности от потребители. |
 | `ads/{adId}` | `06_ADS_CAMPAIGNS` | Индивидуални реклами (графични, текстови, видео, нативни) и броячи. |
 | `settings/advertising_page` | `06_ADS_CAMPAIGNS` | Многоезично HTML съдържание на публичната страница „Рекламирай при нас“. |

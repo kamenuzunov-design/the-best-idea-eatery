@@ -3,6 +3,11 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-11-29] - Универсален Blueprint 13 за Социална Общност и обновяване на `docs/blueprints/`
+### Добавено / Обновено (Added / Updated)
+- **Нов домейн-независим архитектурен шаблон (`docs/blueprints/13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md`)**: Документиран универсален, преизползваем модел за социална общност (индивидуални документи `community_posts/{postId}`, анти-патерни, атомарни `arrayUnion`/`arrayRemove`/`runTransaction` операции, защита от празен кеш `!snap.metadata.fromCache`, еднократна миграция с `migratedToCollection: true`, Soft-Delete с одит лог и възстановяване/физическо изтриване само за `ADMIN`/`OWNER`, `firestore.rules` и готов AI промпт).
+- **Синхронизирани блупринти (`00_INDEX_AND_INTEGRATION_GUIDE.md`, `02_MODERATION_AND_COMMUNITY_SAFETY.md`, `04_ACTIVITY_AUDIT_LOG.md`)**: Картата на колекциите и модерацията са прехвърлени от остарелия единичен документ `campaigns/community_feed` към `community_posts/{postId}`, а в `04_ACTIVITY_AUDIT_LOG.md` са добавени `forceLog` и ключовете за одит на общността.
+
 ## [2026-11-29] - Надеждно съхранение в „Общност“ (`community_posts`), Soft-Delete одит и Firestore правила
 ### Поправено / Подобрено (Fixed / Enhanced)
 - **Индивидуални документи в `community_posts/{postId}` вместо общ масив (`src/lib/communityUtils.js`, `src/pages/GourmetCommunity.jsx`, `src/pages/admin/Moderation.jsx`, `src/pages/CookingProgress.jsx`)**: Премахнато е презаписването на целия масив в `campaigns/community_feed` (и автоматичното връщане към 2-та демо записа при кеш/офлайн празен snapshot). Всяка операция вече променя само конкретния документ `community_posts/{postId}` чрез атомарни операции (`setDoc`, `updateDoc`, `arrayUnion`/`arrayRemove` за харесвания и `runTransaction` за коментари/модерация/доклади). Добавена е безопасна еднократна миграция `migrateLegacyCommunityFeedIfNeeded` (маркираща `migratedToCollection: true`).

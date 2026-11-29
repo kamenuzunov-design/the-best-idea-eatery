@@ -26,13 +26,17 @@
 import { collection, addDoc } from 'firebase/firestore';
 import { db } from './firebase';
 
-export const logActivity = async (userId, userEmail, action, details = '') => {
+export const logActivity = async (userId, userEmail, action, details = '', forceLog = false) => {
   try {
+    // Опционално: ако ролята owner обикновено се пропуска за рутинни действия,
+    // forceLog = true гарантира задължителен запис за критични одит събития
+    // (напр. soft-delete, възстановяване или физическо изтриване на публикация).
     await addDoc(collection(db, 'activity_logs'), {
       userId: userId || 'unknown',
       userEmail: userEmail || 'unknown',
       action,
       details,
+      forced: Boolean(forceLog),
       timestamp: new Date().toISOString()
     });
   } catch (error) {
@@ -51,7 +55,7 @@ export const logActivity = async (userId, userEmail, action, details = '') => {
 - **Масови операции и CSV**: `export_<entity>_csv`, `import_<entity>_csv`.
 - **AI Операции**: `ai_translate_<entity>`, `update_ai_config`.
 - **Бекъп и Възстановяване**: `cloud_backup_create`, `cloud_backup_restore`, `cloud_backup_delete`, `database_export`, `database_restore`.
-- **Модерация и Реклами**: `approve_<entity>`, `reject_<entity>`, `moderate_community`, `create_ad`, `edit_ad`, `delete_ad`, `create_campaign`, `edit_campaign`, `delete_campaign`, `update_ad_settings`.
+- **Модерация, Общност и Реклами**: `approve_<entity>`, `reject_<entity>`, `moderate_community`, `soft_delete_community_post`, `restore_community_post`, `permanent_delete_community_post`, `create_ad`, `edit_ad`, `delete_ad`, `create_campaign`, `edit_campaign`, `delete_campaign`, `update_ad_settings`.
 
 ---
 

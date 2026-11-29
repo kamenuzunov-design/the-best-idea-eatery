@@ -17,6 +17,8 @@
    - Актуализирани и деплойнати `firestore.rules` (физическото изтриване в `community_posts/{postId}` и записът в `campaigns/community_feed` / `price_update_meta` са ограничени до `isAdminOrOwner()`).
 3. **Google Play Production & Комуникация**:
    - Подготвени отговорите за кандидатурата за стандартен канал и обръщението към тестерите.
+4. **Библиотека архитектурни шаблони (`docs/blueprints/`)**:
+   - Създаден домейн-независим [13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md](./../blueprints/13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md) (per-document `community_posts/{postId}`, атомарни операции, защита от празен кеш, Soft-Delete одит и `firestore.rules`) и синхронизирани блупринти `00`, `02` и `04`.
 
 ### Текущ статус:
 - Преминали проверки с `eslint` и `vite build`.
