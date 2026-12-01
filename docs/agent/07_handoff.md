@@ -2,7 +2,19 @@
 
 Този документ обобщава текущото състояние на проекта и дефинира приоритетите за следващата сесия.
 
-## Последна сесия: 29 Ноември 2026 (AI Актуализатор на цени + Надеждно съхранение в „Общност“ и Firestore правила)
+## Последна сесия: 1 Декември 2026 (Вграждане на Google Analytics 4)
+
+### Извършена работа (2026-12-01):
+1. **Google Analytics 4 (`G-756QH284JD`) & Consent Mode v2**:
+   - Вграден `gtag.js` (`G-756QH284JD`) в `index.html` с начален Consent Mode v2 статус според `localStorage.getItem('gdpr_consent_v1')`.
+   - Създаден `src/lib/analytics.js` (`trackPageView`, `updateAnalyticsConsent`), свързан със SPA навигацията в `src/components/ScrollToTop.jsx` и банера `src/components/GDPRConsent.jsx`.
+   - Потвърдено съответствието на `twa-build/google-services.json` за Android TWA (`app.bestideaeatery.twa`).
+2. **Публикуване**:
+   - Преминали проверки с `eslint` и `vite build`; промените са качени в GitHub и деплойнати към Firebase Hosting.
+
+---
+
+## Предишна сесия: 29 Ноември 2026 (AI Актуализатор на цени + Надеждно съхранение в „Общност“ и Firestore правила)
 
 ### Извършена работа (2026-11-29):
 1. **AI Актуализация на средните европейски цени („Актуализирай цени“)**:

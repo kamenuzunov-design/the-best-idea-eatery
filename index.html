@@ -15,6 +15,26 @@
     <meta name="description" content="Интелигентна кулинарна платформа с AI асистент, многоезични рецепти, нулев отпадък в килера и съчетаване на вина." />
     
     <title>The Best Idea Eatery</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-756QH284JD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      var hasGdprConsent = false;
+      try {
+        hasGdprConsent = localStorage.getItem('gdpr_consent_v1') === 'agreed';
+      } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: hasGdprConsent ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-756QH284JD');
+    </script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

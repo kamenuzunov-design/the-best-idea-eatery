@@ -3,6 +3,10 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-12-01] - Вграждане на Google Analytics 4 (`G-756QH284JD`) и Consent Mode v2
+### Добавено (Added)
+- **Google Analytics 4 (`index.html`, `src/lib/analytics.js`)**: Добавен е `gtag.js` (`G-756QH284JD`) в `index.html` с Consent Mode v2 (`analytics_storage` според `gdpr_consent_v1`) и модул `src/lib/analytics.js` за автоматично отчитане на SPA навигацията (`trackPageView` в `ScrollToTop.jsx`) и синхронизация на съгласието от `GDPRConsent.jsx`. Потвърдено е, че `twa-build/google-services.json` вече съвпада с предоставения `google-services.json` за Android TWA (`app.bestideaeatery.twa`).
+
 ## [2026-11-29] - Универсален Blueprint 13 за Социална Общност и обновяване на `docs/blueprints/`
 ### Добавено / Обновено (Added / Updated)
 - **Нов домейн-независим архитектурен шаблон (`docs/blueprints/13_COMMUNITY_SOCIAL_FEED_AND_PERSISTENCE.md`)**: Документиран универсален, преизползваем модел за социална общност (индивидуални документи `community_posts/{postId}`, анти-патерни, атомарни `arrayUnion`/`arrayRemove`/`runTransaction` операции, защита от празен кеш `!snap.metadata.fromCache`, еднократна миграция с `migratedToCollection: true`, Soft-Delete с одит лог и възстановяване/физическо изтриване само за `ADMIN`/`OWNER`, `firestore.rules` и готов AI промпт).

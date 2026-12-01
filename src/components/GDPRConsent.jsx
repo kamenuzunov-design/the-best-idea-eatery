@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
+import { updateAnalyticsConsent } from '../lib/analytics';
 
 const GDPR_CONSENT_KEY = 'gdpr_consent_v1';
 
@@ -26,11 +27,13 @@ const GDPRConsent = () => {
 
   const handleAgree = () => {
     localStorage.setItem(GDPR_CONSENT_KEY, 'agreed');
+    updateAnalyticsConsent(true);
     setShow(false);
   };
 
   const handleDisagree = () => {
     sessionStorage.setItem(GDPR_CONSENT_KEY, 'declined');
+    updateAnalyticsConsent(false);
     setShow(false);
   };
 

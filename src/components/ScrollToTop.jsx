@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { trackPageView } from '../lib/analytics';
 
 /**
  * ScrollToTop Component
@@ -9,8 +10,14 @@ import { useLocation } from 'react-router-dom';
  */
 const ScrollToTop = () => {
   const { pathname, search, hash } = useLocation();
+  const isFirstRenderRef = useRef(true);
 
   useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+    } else {
+      trackPageView(`${pathname}${search}`);
+    }
     // 1. If URL has a specific hash (e.g., #section-id), attempt smooth scroll to that element
     if (hash) {
       const element = document.getElementById(hash.replace('#', ''));
