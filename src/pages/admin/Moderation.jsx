@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { collection, query, where, onSnapshot, doc, updateDoc } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, doc, updateDoc, setDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { logActivity } from '../../lib/activityLogger';
@@ -16,6 +16,7 @@ import {
   updateCommunityPostFields
 } from '../../lib/communityUtils';
 import { notifyRecipeApproved } from '../../lib/notificationService';
+import { convertRecipeDraftWithAI } from '../../lib/recipeDraftConverter';
 
 const Moderation = () => {
   const { t, i18n } = useTranslation();
@@ -25,6 +26,11 @@ const Moderation = () => {
   const currentLang = i18n.language || 'bg';
 
   const [pendingApprovalItems, setPendingApprovalItems] = useState([]);
+  const [pendingDrafts, setPendingDrafts] = useState([]);
+  const [ingredientsList, setIngredientsList] = useState([]);
+  const [measurementsList, setMeasurementsList] = useState([]);
+  const [draftTextEdits, setDraftTextEdits] = useState({});
+  const [convertingDraftId, setConvertingDraftId] = useState(null);
   const [translationRecipes, setTranslationRecipes] = useState([]);
   const [translationIngs, setTranslationIngs] = useState([]);
   const [missingProductRecipes, setMissingProductRecipes] = useState([]);
@@ -100,8 +106,28 @@ const Moderation = () => {
       setUsersRoleMap(map);
     });
 
+    // 1B. Quick text recipe drafts pending conversion
+    const qDrafts = query(collection(db, 'recipe_drafts'), where('status', '==', 'pending'));
+    const unsubDrafts = onSnapshot(qDrafts, (snapshot) => {
+      const data = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data(), type: 'recipe_draft' }))
+        .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+      setPendingDrafts(data);
+    });
+
+    // 1C. Ingredients & Measurements for AI draft conversion
+    const unsubAllIngs = onSnapshot(collection(db, 'ingredients'), (snapshot) => {
+      setIngredientsList(snapshot.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+    const unsubAllMeas = onSnapshot(collection(db, 'measurements'), (snapshot) => {
+      setMeasurementsList(snapshot.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+
     return () => {
       unsubPending();
+      unsubDrafts();
+      unsubAllIngs();
+      unsubAllMeas();
       unsubTransRecipes();
       unsubTransIngs();
       unsubMissing();
@@ -113,6 +139,9 @@ const Moderation = () => {
 
   const allItems = React.useMemo(() => {
     const map = new Map();
+    pendingDrafts.forEach(draft => {
+      map.set(`recipe_draft_${draft.id}`, { ...draft, isPendingApproval: true, isQuickDraft: true });
+    });
     pendingApprovalItems.forEach(item => {
       map.set(`${item.type}_${item.id}`, { ...item, isPendingApproval: true });
     });
@@ -138,7 +167,9 @@ const Moderation = () => {
       }
     });
     return Array.from(map.values());
-  }, [pendingApprovalItems, translationRecipes, translationIngs, missingProductRecipes]);
+  }, [pendingDrafts, pendingApprovalItems, translationRecipes, translationIngs, missingProductRecipes]);
+
+  const approvalCount = pendingApprovalItems.length + pendingDrafts.length;
 
   const translationCount = translationRecipes.length + translationIngs.length;
   const missingProductsCount = missingProductRecipes.length;
@@ -309,6 +340,84 @@ const Moderation = () => {
       await updateCommunityPostFields(post.id, { commentsLocked: nextLocked });
     } catch (err) {
       console.error('Error toggling post lock:', err);
+    }
+  };
+
+  const handleConvertDraft = async (draft) => {
+    if (!draft?.id || convertingDraftId) return;
+    setConvertingDraftId(draft.id);
+    try {
+      const { recipeData, slug } = await convertRecipeDraftWithAI({
+        draft: {
+          ...draft,
+          editedText: draftTextEdits[draft.id]
+        },
+        ingredientsList,
+        measurementsList
+      });
+
+      const authorRole = resolveEffectiveRole(draft.authorId, draft.authorEmail, draft.authorRole);
+      const isAuthorPrivileged = [ROLES.MODERATOR, ROLES.ADMIN, ROLES.OWNER].includes(
+        String(authorRole || '').toLowerCase()
+      );
+
+      const finalPayload = {
+        ...recipeData,
+        status: isAuthorPrivileged ? 'approved' : 'pending',
+        is_active: isAuthorPrivileged
+      };
+
+      await setDoc(doc(db, 'recipes', slug), finalPayload);
+      await updateDoc(doc(db, 'recipe_drafts', draft.id), {
+        status: 'converted',
+        convertedRecipeId: slug,
+        convertedBy: user?.email || user?.uid || '',
+        convertedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+
+      if (isAuthorPrivileged) {
+        await publishNewRecipeAnnouncement(finalPayload, slug);
+      }
+
+      await logActivity(
+        user?.uid,
+        user?.email,
+        'convert_recipe_draft',
+        `AI converted draft ${draft.id} (${draft.sourceLang || 'bg'}) -> recipes/${slug} (status: ${finalPayload.status})`
+      );
+
+      alert(
+        isAuthorPrivileged
+          ? t('moderation.draft_converted_approved', 'Рецептата беше успешно конвертирана и одобрена!')
+          : t('moderation.draft_converted_pending', 'Рецептата беше конвертирана и изпратена в опашката за финално одобрение и преглед!')
+      );
+    } catch (err) {
+      console.error('Error converting recipe draft:', err);
+      if (err?.message === 'MISSING_GEMINI_API_KEY') {
+        alert(t('moderation.draft_missing_api_key', 'Необходим е конфигуриран Gemini API ключ, за да конвертирате рецептата с AI.'));
+      } else {
+        alert(t('moderation.draft_convert_error', 'Възникна грешка при AI проверката и конвертирането на рецептата.'));
+      }
+    } finally {
+      setConvertingDraftId(null);
+    }
+  };
+
+  const handleRejectDraft = async (draft) => {
+    if (!draft?.id) return;
+    if (!window.confirm(t('moderation.confirm_reject', 'Сигурни ли сте, че искате да отхвърлите тази рецепта?'))) return;
+    try {
+      await updateDoc(doc(db, 'recipe_drafts', draft.id), {
+        status: 'rejected',
+        rejectedBy: user?.email || user?.uid || '',
+        rejectedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+      await logActivity(user?.uid, user?.email, 'reject_recipe_draft', `Rejected quick recipe draft ${draft.id}`);
+    } catch (err) {
+      console.error('Error rejecting draft:', err);
+      alert(t('moderation.error_action'));
     }
   };
 
@@ -771,9 +880,9 @@ const Moderation = () => {
           >
             <span className="material-symbols-outlined text-[16px]">hourglass_top</span>
             {t('moderation.tabs.approval')}
-            {pendingApprovalItems.length > 0 && (
+            {approvalCount > 0 && (
               <span className={`px-1.5 py-0.2 text-[10px] rounded-full font-bold ${activeTab === 'approval' ? 'bg-white text-blue-600' : 'bg-blue-500/20 text-blue-300'}`}>
-                {pendingApprovalItems.length}
+                {approvalCount}
               </span>
             )}
           </button>
@@ -1318,6 +1427,85 @@ const Moderation = () => {
             </div>
           ) : (
             filteredItems.map(item => {
+              if (item.type === 'recipe_draft') {
+                const draftLang = (item.sourceLang || 'bg').toUpperCase();
+                const draftAuthor = item.authorName || item.authorEmail || t('moderation.unknown_author');
+                const draftImages = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+                const isConvertingThis = convertingDraftId === item.id;
+                const currentTextValue = draftTextEdits[item.id] ?? item.rawText ?? '';
+
+                return (
+                  <div key={`recipe_draft_${item.id}`} className="bg-surface-dark/80 backdrop-blur-md border border-primary/35 rounded-2xl p-4 shadow-lg space-y-3">
+                    <div className="flex justify-between items-start gap-2 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/15 px-2 py-0.5 rounded border border-primary/30 flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[12px]">edit_note</span>
+                          {t('moderation.type_quick_draft', 'Бърза рецепта (текст)')}
+                        </span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-background-dark text-amber-300 border border-amber-500/30">
+                          {draftLang}
+                        </span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                          {t('moderation.pending_approval_badge')}
+                        </span>
+                      </div>
+                      <span className="text-xs text-slate-400">{t('moderation.by_author', { author: draftAuthor })}</span>
+                    </div>
+
+                    <textarea
+                      rows={8}
+                      value={currentTextValue}
+                      onChange={(e) => setDraftTextEdits(prev => ({ ...prev, [item.id]: e.target.value }))}
+                      disabled={isConvertingThis}
+                      className="w-full bg-background-dark border border-primary/20 rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-primary"
+                    />
+
+                    {draftImages.length > 0 && (
+                      <div className="grid grid-cols-3 gap-2">
+                        {draftImages.map((imgUrl, imgIdx) => (
+                          <a
+                            key={imgIdx}
+                            href={imgUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="aspect-square rounded-xl overflow-hidden border border-primary/25 bg-background-dark block"
+                          >
+                            <img src={imgUrl} alt={`Draft ${imgIdx + 1}`} className="w-full h-full object-cover" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-primary/10 pt-3">
+                      <button
+                        type="button"
+                        disabled={Boolean(convertingDraftId)}
+                        onClick={() => handleConvertDraft(item)}
+                        className="sm:col-span-2 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold py-2.5 px-3 rounded-lg transition-all hover:brightness-110 flex items-center justify-center gap-1.5 text-xs cursor-pointer disabled:opacity-50 shadow-sm"
+                      >
+                        <span className={`material-symbols-outlined text-[16px] ${isConvertingThis ? 'animate-spin' : ''}`}>
+                          {isConvertingThis ? 'sync' : 'auto_awesome'}
+                        </span>
+                        <span>
+                          {isConvertingThis
+                            ? t('moderation.converting_draft_btn', 'AI проверка и конвертиране...')
+                            : t('moderation.convert_and_save_draft_btn', 'Запази и конвертирай рецептата')}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={Boolean(convertingDraftId)}
+                        onClick={() => handleRejectDraft(item)}
+                        className="bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 font-bold py-2.5 px-3 rounded-lg transition-colors border border-rose-500/30 flex items-center justify-center gap-1 text-xs cursor-pointer disabled:opacity-50"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">close</span>
+                        <span>{t('moderation.buttons.reject')}</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              }
+
               const titleEn = item.title?.en || item.name?.en || item.title_en || item.name_en || item.title || item.id;
               const titleLocal = getLocalizedField(item, item.type === 'recipe' ? 'title' : 'name', currentLang);
               const showLocalTitle = currentLang !== 'en' && titleLocal && titleLocal !== titleEn;

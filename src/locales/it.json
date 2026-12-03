@@ -930,7 +930,19 @@
     "seed_success": "Il database è stato aggiornato e normalizzato con successo!",
     "seed_error": "Si è verificato un errore durante l'aggiornamento del database.",
     "update_prices_btn": "Aggiorna prezzi",
-    "update_prices_tooltip": "Aggiorna i prezzi medi europei (EUR) con l’IA"
+    "update_prices_tooltip": "Aggiorna i prezzi medi europei (EUR) con l’IA",
+    "switch_to_detailed": "Inserimento dettagliato",
+    "switch_to_quick": "Inserimento rapido",
+    "quick_editor_hint": "Compila il modello nella tua lingua. Un moderatore/amministratore esaminerà e convertirà la ricetta in tutte le 6 lingue.",
+    "quick_images_label": "Immagini della ricetta (massimo 3)",
+    "quick_upload_images_btn": "Carica immagini",
+    "quick_max_images_alert": "Puoi caricare al massimo 3 immagini.",
+    "quick_missing_required": "Compila tutti i campi obbligatori del modello (Nome, Porzioni, Ingredienti e Istruzioni).",
+    "quick_saved_success": "Ricetta inviata con successo! Un moderatore o amministratore la esaminerà e la convertirà.",
+    "quick_confirm_delete_draft": "Sei sicuro di voler eliminare questa bozza?",
+    "quick_my_drafts_title": "Le mie ricette testuali in attesa",
+    "quick_status_pending": "In attesa di conversione / approvazione",
+    "quick_status_rejected": "Rifiutata"
   },
   "data_dashboard": {
     "title": "Gestione Dati",
@@ -1110,7 +1122,15 @@
       "btn_hide": "Nascondi",
       "btn_dismiss": "Ignora segnalazione",
       "comments_header": "Commenti al post"
-    }
+    },
+    "type_quick_draft": "Ricetta rapida (testo)",
+    "converting_draft_btn": "Verifica e conversione AI...",
+    "convert_and_save_draft_btn": "Salva e converti ricetta",
+    "draft_converted_approved": "La ricetta è stata convertita e approvata con successo!",
+    "draft_converted_pending": "La ricetta è stata convertita e inviata alla coda di approvazione finale!",
+    "draft_missing_api_key": "È necessaria una chiave API Gemini configurata per convertire la ricetta con AI.",
+    "draft_convert_error": "Si è verificato un errore durante la verifica e la conversione AI.",
+    "confirm_reject": "Sei sicuro di voler rifiutare questa ricetta?"
   },
   "manage_users": {
     "title": "Gestione Utenti",

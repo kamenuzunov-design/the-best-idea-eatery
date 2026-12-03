@@ -930,7 +930,19 @@
     "seed_success": "¡La base de datos se ha actualizado y normalizado con éxito!",
     "seed_error": "Se ha producido un error al actualizar la base de datos.",
     "update_prices_btn": "Actualizar precios",
-    "update_prices_tooltip": "Actualizar precios medios europeos (EUR) con IA"
+    "update_prices_tooltip": "Actualizar precios medios europeos (EUR) con IA",
+    "switch_to_detailed": "Entrada detallada",
+    "switch_to_quick": "Entrada rápida",
+    "quick_editor_hint": "Completa la plantilla en tu idioma. Un moderador/administrador revisará y convertirá la receta a los 6 idiomas.",
+    "quick_images_label": "Imágenes de la receta (máximo 3)",
+    "quick_upload_images_btn": "Subir imágenes",
+    "quick_max_images_alert": "Puedes subir un máximo de 3 imágenes.",
+    "quick_missing_required": "Por favor, completa todos los campos obligatorios de la plantilla (Nombre, Porciones, Ingredientes e Instrucciones).",
+    "quick_saved_success": "¡Receta enviada con éxito! Un moderador o administrador la revisará y convertirá.",
+    "quick_confirm_delete_draft": "¿Estás seguro de que quieres eliminar este borrador?",
+    "quick_my_drafts_title": "Mis recetas de texto pendientes",
+    "quick_status_pending": "Pendiente de conversión / aprobación",
+    "quick_status_rejected": "Rechazada"
   },
   "data_dashboard": {
     "title": "Gestión de Datos",
@@ -1110,7 +1122,15 @@
       "btn_hide": "Ocultar de la comunidad",
       "btn_dismiss": "Descartar reporte (Limpio)",
       "comments_header": "Comentarios de la Publicación"
-    }
+    },
+    "type_quick_draft": "Receta rápida (texto)",
+    "converting_draft_btn": "Verificando y convirtiendo con IA...",
+    "convert_and_save_draft_btn": "Guardar y convertir receta",
+    "draft_converted_approved": "¡La receta se ha convertido y aprobado correctamente!",
+    "draft_converted_pending": "¡La receta se ha convertido y enviado a la cola de aprobación final!",
+    "draft_missing_api_key": "Se requiere una clave API de Gemini configurada para convertir la receta con IA.",
+    "draft_convert_error": "Ocurrió un error durante la verificación y conversión con IA.",
+    "confirm_reject": "¿Estás seguro de que quieres rechazar esta receta?"
   },
   "manage_users": {
     "title": "Gestionar Usuarios",

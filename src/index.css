@@ -630,3 +630,57 @@ html.dark .cuisine-glass-scrim {
     font-size: 1.65rem !important;
   }
 }
+
+/* SunEditor Dark & Light Theme Integration */
+.suneditor-app-wrapper .sun-editor {
+  border: none !important;
+  background-color: #12151e !important;
+  color: #f1f5f9 !important;
+  font-family: inherit !important;
+}
+.suneditor-app-wrapper .sun-editor .se-toolbar {
+  background-color: #191d28 !important;
+  outline: 1px solid rgba(212, 175, 53, 0.2) !important;
+}
+.suneditor-app-wrapper .sun-editor .se-btn {
+  color: #cbd5e1 !important;
+}
+.suneditor-app-wrapper .sun-editor .se-btn:hover,
+.suneditor-app-wrapper .sun-editor .se-btn.active {
+  background-color: rgba(212, 175, 53, 0.18) !important;
+  color: #d4af35 !important;
+}
+.suneditor-app-wrapper .sun-editor .se-wrapper .se-wrapper-inner,
+.suneditor-app-wrapper .sun-editor .sun-editor-editable {
+  background-color: #0e1118 !important;
+  color: #f1f5f9 !important;
+}
+.suneditor-app-wrapper .sun-editor .se-resizing-bar {
+  background-color: #191d28 !important;
+  border-top: 1px solid rgba(212, 175, 53, 0.15) !important;
+}
+
+html.light .suneditor-app-wrapper .sun-editor {
+  background-color: #ffffff !important;
+  color: #1c1917 !important;
+}
+html.light .suneditor-app-wrapper .sun-editor .se-toolbar {
+  background-color: #f3efe6 !important;
+  outline: 1px solid rgba(150, 115, 22, 0.2) !important;
+}
+html.light .suneditor-app-wrapper .sun-editor .se-btn {
+  color: #44403c !important;
+}
+html.light .suneditor-app-wrapper .sun-editor .se-btn:hover,
+html.light .suneditor-app-wrapper .sun-editor .se-btn.active {
+  background-color: rgba(150, 115, 22, 0.14) !important;
+  color: #967316 !important;
+}
+html.light .suneditor-app-wrapper .sun-editor .se-wrapper .se-wrapper-inner,
+html.light .suneditor-app-wrapper .sun-editor .sun-editor-editable {
+  background-color: #faf8f3 !important;
+  color: #1c1917 !important;
+}
+html.light .suneditor-app-wrapper .sun-editor .se-resizing-bar {
+  background-color: #f3efe6 !important;
+}

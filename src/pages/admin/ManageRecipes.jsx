@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { collection, query, onSnapshot, setDoc, updateDoc, doc, writeBatch, deleteDoc } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, setDoc, updateDoc, doc, writeBatch, deleteDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../../lib/firebase';
 import { useAuth } from '../../context/AuthContext';
@@ -27,6 +27,12 @@ import { calculateNutritionFromIngredients, findDbIngredient } from '../../lib/r
 import { getGeminiApiKey } from '../../lib/geminiClient';
 import { hasConfiguredGoogleApiKey } from '../../lib/priceUpdater';
 import PriceUpdateModal from '../../components/admin/PriceUpdateModal';
+import SunEditorField from '../../components/SunEditorField';
+import {
+  buildQuickRecipeTemplateHtml,
+  htmlToPlainText,
+  validateQuickRecipeContent
+} from '../../lib/recipeDraftConverter';
 
 const ManageRecipes = () => {
   const { t, i18n } = useTranslation();
@@ -72,6 +78,18 @@ const ManageRecipes = () => {
   const [hasRemoteApiKey, setHasRemoteApiKey] = useState(() => Boolean(getGeminiApiKey()?.trim()));
   const hasApiKey = hasRemoteApiKey || Boolean(getGeminiApiKey()?.trim());
   const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
+
+  // Quick Editor (SunEditor) State
+  const isRegularUser = user?.role === ROLES.USER;
+  const [editorModeOverride, setEditorModeOverride] = useState(null);
+  const editorMode = editorModeOverride ?? (isRegularUser ? 'quick' : 'detailed');
+  const [quickDraftHtml, setQuickDraftHtml] = useState(() => buildQuickRecipeTemplateHtml(currentLang));
+  const [quickDraftText, setQuickDraftText] = useState(() => htmlToPlainText(buildQuickRecipeTemplateHtml(currentLang)));
+  const [quickDraftImages, setQuickDraftImages] = useState([]);
+  const [editingDraftId, setEditingDraftId] = useState(null);
+  const [userDrafts, setUserDrafts] = useState([]);
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
+  const quickImageInputRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -149,6 +167,23 @@ const ManageRecipes = () => {
 
     return () => { unsubRecipes(); unsubIng(); unsubMeas(); };
   }, []);
+
+  useEffect(() => {
+    if (!user?.uid) {
+      return undefined;
+    }
+    const qDrafts = query(collection(db, 'recipe_drafts'), where('authorId', '==', user.uid));
+    const unsubDrafts = onSnapshot(qDrafts, (snapshot) => {
+      const list = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(d => d.status !== 'converted')
+        .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+      setUserDrafts(list);
+    }, () => {});
+    return () => unsubDrafts();
+  }, [user?.uid]);
+
+  const visibleUserDrafts = user?.uid ? userDrafts : [];
 
   const calculatedNutrition = React.useMemo(() => {
     return calculateNutritionFromIngredients({
@@ -458,6 +493,152 @@ const ManageRecipes = () => {
       reader.onload = () => resolve(reader.result.split(',')[1]);
       reader.onerror = error => reject(error);
     });
+  };
+
+  const handleQuickImageSelect = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const remainingSlots = Math.max(0, 3 - quickDraftImages.length);
+    if (remainingSlots === 0) {
+      alert(t('recipes.quick_max_images_alert', 'Можете да качите максимум 3 изображения.'));
+      e.target.value = '';
+      return;
+    }
+    const accepted = files.slice(0, remainingSlots).map((file, idx) => ({
+      id: `qimg_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+      file,
+      previewUrl: URL.createObjectURL(file)
+    }));
+    setQuickDraftImages(prev => [...prev, ...accepted]);
+    e.target.value = '';
+  };
+
+  const handleRemoveQuickImage = (imgId) => {
+    setQuickDraftImages(prev => {
+      const target = prev.find(item => item.id === imgId);
+      if (target?.file && target?.previewUrl) {
+        try {
+          URL.revokeObjectURL(target.previewUrl);
+        } catch {
+          // ignore
+        }
+      }
+      return prev.filter(item => item.id !== imgId);
+    });
+  };
+
+  const handleSaveQuickDraft = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!user?.uid) return;
+
+    const plainText = (quickDraftText || htmlToPlainText(quickDraftHtml)).trim();
+    const validation = validateQuickRecipeContent(plainText, currentLang);
+    if (!validation.valid) {
+      alert(
+        t('recipes.quick_missing_required', {
+          field: validation.missingField,
+          defaultValue: 'Моля, попълнете всички задължителни полета от шаблона (Име, Брой порции, Необходими съставки и Инструкции).'
+        })
+      );
+      return;
+    }
+
+    setIsSavingDraft(true);
+    try {
+      const now = Date.now();
+      if (!isPowerUser) {
+        const newFiles = quickDraftImages.filter(item => item.file);
+        for (const item of newFiles) {
+          const b64 = await fileToBase64(item.file);
+          const safety = await checkImageSafety(b64);
+          if (!safety.safe) {
+            alert(t('recipes.ai_safety_rejected', { label: t('recipes.tab_media'), reason: safety.reason }));
+            setIsSavingDraft(false);
+            return;
+          }
+        }
+      }
+
+      const uploadedUrls = [];
+      for (let i = 0; i < quickDraftImages.slice(0, 3).length; i += 1) {
+        const item = quickDraftImages[i];
+        if (item.existingUrl) {
+          uploadedUrls.push(item.existingUrl);
+        } else if (item.file) {
+          const url = await uploadImage(item.file, `recipe_drafts/${user.uid}_${now}_${i}`);
+          if (url) uploadedUrls.push(url);
+        }
+      }
+
+      const draftId = editingDraftId || `draft_${user.uid}_${now}`;
+      const existingDraft = editingDraftId ? userDrafts.find(d => d.id === editingDraftId) : null;
+      const authorName =
+        user.profile?.nickname ||
+        user.displayName ||
+        (user.email ? user.email.split('@')[0] : 'Chef');
+
+      const draftPayload = {
+        id: draftId,
+        authorId: user.uid,
+        authorEmail: user.email || '',
+        authorName,
+        authorRole: user.role || ROLES.USER,
+        sourceLang: currentLang,
+        rawHtml: quickDraftHtml,
+        rawText: plainText,
+        images: uploadedUrls.slice(0, 3),
+        status: 'pending',
+        convertedRecipeId: null,
+        createdAt: existingDraft?.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      await setDoc(doc(db, 'recipe_drafts', draftId), draftPayload, { merge: true });
+      await logActivity(
+        user.uid,
+        user.email,
+        editingDraftId ? 'edit_quick_recipe_draft' : 'submit_quick_recipe_draft',
+        `Saved quick recipe draft (${currentLang}): ${draftId}`
+      );
+
+      const freshHtml = buildQuickRecipeTemplateHtml(currentLang);
+      setQuickDraftHtml(freshHtml);
+      setQuickDraftText(htmlToPlainText(freshHtml));
+      setQuickDraftImages([]);
+      setEditingDraftId(null);
+      setShowForm(false);
+      alert(t('recipes.quick_saved_success', 'Рецептата е изпратена успешно! Модератор или администратор ще я прегледа и конвертира.'));
+    } catch (err) {
+      console.error('Error saving quick recipe draft:', err);
+      alert(t('recipes.save_error'));
+    } finally {
+      setIsSavingDraft(false);
+    }
+  };
+
+  const handleEditDraft = (draft) => {
+    setEditingId(null);
+    setEditingDraftId(draft.id);
+    setEditorModeOverride('quick');
+    setQuickDraftHtml(draft.rawHtml || buildQuickRecipeTemplateHtml(draft.sourceLang || currentLang));
+    setQuickDraftText(draft.rawText || htmlToPlainText(draft.rawHtml || ''));
+    setQuickDraftImages(
+      (Array.isArray(draft.images) ? draft.images : []).slice(0, 3).map((url, idx) => ({
+        id: `existing_${idx}_${Date.now()}`,
+        existingUrl: url,
+        previewUrl: url
+      }))
+    );
+    setShowForm(true);
+  };
+
+  const handleDeleteDraft = async (draft) => {
+    if (!window.confirm(t('recipes.quick_confirm_delete_draft', 'Сигурни ли сте, че искате да изтриете тази чернова?'))) return;
+    try {
+      await deleteDoc(doc(db, 'recipe_drafts', draft.id));
+    } catch (err) {
+      console.error('Error deleting draft:', err);
+    }
   };
 
   const handleSaveRecipe = async (e, shouldTranslate = false) => {
@@ -1438,6 +1619,12 @@ const ManageRecipes = () => {
     setMainImageFile(null); setExtra1File(null); setExtra2File(null);
     setRecipeIngredients([]); setRecipeSteps([]);
     setActiveTab('basic');
+    setEditingDraftId(null);
+    const freshHtml = buildQuickRecipeTemplateHtml(currentLang);
+    setQuickDraftHtml(freshHtml);
+    setQuickDraftText(htmlToPlainText(freshHtml));
+    setQuickDraftImages([]);
+    setEditorModeOverride(null);
     setShowForm(false);
   };
 
@@ -1907,17 +2094,143 @@ const ManageRecipes = () => {
           </div>
         )}
 
-        {!showForm && !editingId ? (
-          <button onClick={() => setShowForm(true)} className="w-full border-2 border-dashed border-primary/30 text-primary hover:bg-primary/5 p-4 rounded-xl font-bold flex justify-center items-center gap-2 transition-colors mb-6">
+        {!showForm && !editingId && !editingDraftId ? (
+          <button
+            onClick={() => {
+              const freshHtml = buildQuickRecipeTemplateHtml(currentLang);
+              setQuickDraftHtml(freshHtml);
+              setQuickDraftText(htmlToPlainText(freshHtml));
+              setQuickDraftImages([]);
+              setEditingDraftId(null);
+              setEditorModeOverride(null);
+              setShowForm(true);
+            }}
+            className="w-full border-2 border-dashed border-primary/30 text-primary hover:bg-primary/5 p-4 rounded-xl font-bold flex justify-center items-center gap-2 transition-colors mb-6 cursor-pointer"
+          >
             <span className="material-symbols-outlined">add</span>
             {t('recipes.add_recipe')}
           </button>
+        ) : editorMode === 'quick' && !editingId ? (
+          <form onSubmit={handleSaveQuickDraft} className="backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 transition-colors bg-surface-dark/80 border-primary/20 space-y-4">
+            <div className="flex flex-wrap justify-between items-center gap-2 border-b border-primary/10 pb-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-bold text-sm uppercase tracking-widest text-[#b8860b]">
+                  {editingDraftId ? t('recipes.edit_recipe') : t('recipes.new_recipe')}
+                </h3>
+                {!editingDraftId && (
+                  <button
+                    type="button"
+                    onClick={() => setEditorModeOverride('detailed')}
+                    className="text-xs font-bold px-2.5 py-1 rounded-lg bg-primary/15 text-primary border border-primary/30 hover:bg-primary/25 transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">tune</span>
+                    <span>{t('recipes.switch_to_detailed', 'Детайлно въвеждане')}</span>
+                  </button>
+                )}
+              </div>
+              <button type="button" onClick={handleCancelEdit} className="text-xs text-slate-400 hover:text-slate-200 uppercase font-bold bg-background-dark px-3 py-1 rounded cursor-pointer">
+                {t('common.buttons.cancel')}
+              </button>
+            </div>
+
+            <div className="text-xs text-slate-400 flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-primary text-base">edit_note</span>
+              <span>{t('recipes.quick_editor_hint', 'Попълнете шаблона на вашия език. Модератор/Администратор ще прегледа и конвертира рецептата на всички 6 езика.')}</span>
+            </div>
+
+            <SunEditorField
+              value={quickDraftHtml}
+              onChange={(html, text) => {
+                setQuickDraftHtml(html);
+                setQuickDraftText(text);
+              }}
+              minHeight="340px"
+              disabled={isSavingDraft}
+            />
+
+            {/* Upload up to 3 images below editor */}
+            <div className="space-y-3 pt-2 border-t border-primary/10">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-primary text-base">add_photo_alternate</span>
+                  <span>{t('recipes.quick_images_label', 'Снимки към рецептата (максимум 3)')}</span>
+                  <span className="text-primary/80">({quickDraftImages.length}/3)</span>
+                </label>
+
+                {quickDraftImages.length < 3 && (
+                  <button
+                    type="button"
+                    disabled={isSavingDraft}
+                    onClick={() => quickImageInputRef.current?.click()}
+                    className="px-3 py-1.5 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary border border-primary/30 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">upload</span>
+                    <span>{t('recipes.quick_upload_images_btn', 'Качи снимки')}</span>
+                  </button>
+                )}
+                <input
+                  ref={quickImageInputRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  onChange={handleQuickImageSelect}
+                />
+              </div>
+
+              {quickDraftImages.length > 0 && (
+                <div className="grid grid-cols-3 gap-3">
+                  {quickDraftImages.map((img) => (
+                    <div key={img.id} className="relative aspect-square rounded-xl overflow-hidden border border-primary/25 bg-background-dark group">
+                      <img src={img.previewUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        disabled={isSavingDraft}
+                        onClick={() => handleRemoveQuickImage(img.id)}
+                        title={t('common.buttons.delete', 'Изтрий')}
+                        className="absolute top-1.5 right-1.5 size-7 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white flex items-center justify-center shadow-md cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSavingDraft}
+              className="w-full font-extrabold py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-[0_0_20px_rgba(212,175,53,0.25)] hover:brightness-110 active:scale-[0.99] transition-all flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              <span className={`material-symbols-outlined text-[20px] ${isSavingDraft ? 'animate-spin' : ''}`}>
+                {isSavingDraft ? 'sync' : 'send'}
+              </span>
+              <span>
+                {isSavingDraft
+                  ? t('recipes.saving_btn', 'Запазване...')
+                  : t('recipes.save_recipe', 'Запази рецептата')}
+              </span>
+            </button>
+          </form>
         ) : (
         <form onSubmit={handleSaveRecipe} className={`backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 transition-colors ${editingId ? 'bg-[#b8860b]/10 border-[#b8860b]/40' : 'bg-surface-dark/80 border-primary/20'}`}>
-          <div className="flex justify-between items-center border-b border-primary/10 pb-2 mb-3">
-            <h3 className="font-bold text-slate-100 text-sm uppercase tracking-widest text-[#b8860b]">
-              {editingId ? t('recipes.edit_recipe') : t('recipes.new_recipe')}
-            </h3>
+          <div className="flex flex-wrap justify-between items-center gap-2 border-b border-primary/10 pb-2 mb-3">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="font-bold text-slate-100 text-sm uppercase tracking-widest text-[#b8860b]">
+                {editingId ? t('recipes.edit_recipe') : t('recipes.new_recipe')}
+              </h3>
+              {!editingId && (
+                <button
+                  type="button"
+                  onClick={() => setEditorModeOverride('quick')}
+                  className="text-xs font-bold px-2.5 py-1 rounded-lg bg-primary/15 text-primary border border-primary/30 hover:bg-primary/25 transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[15px]">edit_note</span>
+                  <span>{t('recipes.switch_to_quick', 'Бързо въвеждане')}</span>
+                </button>
+              )}
+            </div>
             <button type="button" onClick={handleCancelEdit} className="text-xs text-slate-400 hover:text-slate-200 uppercase font-bold bg-background-dark px-3 py-1 rounded">
               {t('common.buttons.cancel')}
             </button>
@@ -2570,6 +2883,60 @@ const ManageRecipes = () => {
             </button>
           )}
         </div>
+
+        {visibleUserDrafts.length > 0 && (
+          <div className="mb-5 space-y-2.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-base">hourglass_top</span>
+              <span>{t('recipes.quick_my_drafts_title', 'Моите текстови рецепти за одобрение')} ({visibleUserDrafts.length})</span>
+            </h4>
+            <div className="grid grid-cols-1 gap-2.5">
+              {visibleUserDrafts.map(draft => (
+                <div key={draft.id} className="bg-surface-dark/85 border border-amber-500/30 rounded-xl p-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        {draft.status === 'rejected'
+                          ? t('recipes.quick_status_rejected', 'Отхвърлена')
+                          : t('recipes.quick_status_pending', 'Чака конвертиране / одобрение')}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-background-dark text-slate-300 border border-primary/20">
+                        {(draft.sourceLang || 'bg').toUpperCase()}
+                      </span>
+                      {Array.isArray(draft.images) && draft.images.length > 0 && (
+                        <span className="text-[10px] text-slate-400 flex items-center gap-0.5">
+                          <span className="material-symbols-outlined text-xs">photo_library</span>
+                          {draft.images.length}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-300 line-clamp-2 whitespace-pre-line">{draft.rawText}</p>
+                  </div>
+                  {draft.status === 'pending' && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleEditDraft(draft)}
+                        className="size-7 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 flex items-center justify-center cursor-pointer"
+                        title={t('recipes.edit')}
+                      >
+                        <span className="material-symbols-outlined text-[16px]">edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteDraft(draft)}
+                        className="size-7 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center cursor-pointer"
+                        title={t('recipes.delete')}
+                      >
+                        <span className="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="space-y-3">
           {loading ? (

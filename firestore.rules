@@ -231,5 +231,13 @@ service cloud.firestore {
       );
       allow delete: if isAuth() && isAdminOrOwner();
     }
+
+    // 14. Recipe drafts collection
+    match /recipe_drafts/{draftId} {
+      allow read: if isAuth() && (resource.data.authorId == request.auth.uid || isAdminOrOwner() || isModerator());
+      allow create: if isAuth() && request.resource.data.authorId == request.auth.uid && request.resource.data.status == 'pending';
+      allow update: if isAuth() && (isAdminOrOwner() || isModerator() || (resource.data.authorId == request.auth.uid && resource.data.status == 'pending' && request.resource.data.authorId == resource.data.authorId && request.resource.data.status == 'pending'));
+      allow delete: if isAuth() && (isAdminOrOwner() || (resource.data.authorId == request.auth.uid && resource.data.status == 'pending'));
+    }
   }
 }

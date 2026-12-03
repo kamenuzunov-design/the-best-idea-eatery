@@ -930,7 +930,19 @@
     "seed_success": "Database was successfully updated and normalized!",
     "seed_error": "An error occurred while updating the database.",
     "update_prices_btn": "Update Prices",
-    "update_prices_tooltip": "Update average European prices (EUR) with AI"
+    "update_prices_tooltip": "Update average European prices (EUR) with AI",
+    "switch_to_detailed": "Detailed entry",
+    "switch_to_quick": "Quick entry",
+    "quick_editor_hint": "Fill out the template in your own language. A Moderator/Admin will review and convert the recipe into all 6 languages.",
+    "quick_images_label": "Recipe images (maximum 3)",
+    "quick_upload_images_btn": "Upload images",
+    "quick_max_images_alert": "You can upload up to 3 images.",
+    "quick_missing_required": "Please fill in all required template sections (Name, Servings, Required ingredients, and Preparation instructions).",
+    "quick_saved_success": "Recipe submitted successfully! A moderator or admin will review and convert it.",
+    "quick_confirm_delete_draft": "Are you sure you want to delete this draft?",
+    "quick_my_drafts_title": "My text recipes pending approval",
+    "quick_status_pending": "Pending conversion / approval",
+    "quick_status_rejected": "Rejected"
   },
   "data_dashboard": {
     "title": "Manage Data",
@@ -1110,7 +1122,15 @@
       "btn_hide": "Hide from community",
       "btn_dismiss": "Dismiss report (Clean)",
       "comments_header": "Post Comments"
-    }
+    },
+    "type_quick_draft": "Quick recipe (text)",
+    "converting_draft_btn": "AI checking & converting...",
+    "convert_and_save_draft_btn": "Save and convert recipe",
+    "draft_converted_approved": "The recipe was successfully converted and approved!",
+    "draft_converted_pending": "The recipe was converted and sent to the approval queue for final review!",
+    "draft_missing_api_key": "A configured Gemini API key is required to convert the recipe with AI.",
+    "draft_convert_error": "An error occurred during AI verification and recipe conversion.",
+    "confirm_reject": "Are you sure you want to reject this recipe?"
   },
   "manage_users": {
     "title": "Manage Users",

@@ -930,7 +930,19 @@
     "seed_success": "La base de données a été mise à jour et normalisée avec succès !",
     "seed_error": "Une erreur est survenue lors de la mise à jour de la base de données.",
     "update_prices_btn": "Mettre à jour les prix",
-    "update_prices_tooltip": "Mettre à jour les prix moyens européens (EUR) avec l’IA"
+    "update_prices_tooltip": "Mettre à jour les prix moyens européens (EUR) avec l’IA",
+    "switch_to_detailed": "Saisie détaillée",
+    "switch_to_quick": "Saisie rapide",
+    "quick_editor_hint": "Remplissez le modèle dans votre langue. Un modérateur/administrateur vérifiera et convertira la recette dans les 6 langues.",
+    "quick_images_label": "Photos de la recette (maximum 3)",
+    "quick_upload_images_btn": "Télécharger des photos",
+    "quick_max_images_alert": "Vous pouvez télécharger au maximum 3 images.",
+    "quick_missing_required": "Veuillez remplir tous les champs obligatoires du modèle (Nom, Portions, Ingrédients et Instructions).",
+    "quick_saved_success": "Recette envoyée avec succès ! Un modérateur ou administrateur va la vérifier et la convertir.",
+    "quick_confirm_delete_draft": "Voulez-vous vraiment supprimer ce brouillon ?",
+    "quick_my_drafts_title": "Mes recettes texte en attente",
+    "quick_status_pending": "En attente de conversion / approbation",
+    "quick_status_rejected": "Rejetée"
   },
   "data_dashboard": {
     "title": "Gestion des Données",
@@ -1110,7 +1122,15 @@
       "btn_hide": "Masquer",
       "btn_dismiss": "Rejeter le signalement",
       "comments_header": "Commentaires de la publication"
-    }
+    },
+    "type_quick_draft": "Recette rapide (texte)",
+    "converting_draft_btn": "Vérification et conversion IA...",
+    "convert_and_save_draft_btn": "Enregistrer et convertir la recette",
+    "draft_converted_approved": "La recette a été convertie et approuvée avec succès !",
+    "draft_converted_pending": "La recette a été convertie et envoyée dans la file d’approbation finale !",
+    "draft_missing_api_key": "Une clé API Gemini configurée est requise pour convertir la recette avec l’IA.",
+    "draft_convert_error": "Une erreur est survenue lors de la vérification et de la conversion IA.",
+    "confirm_reject": "Voulez-vous vraiment rejeter cette recette ?"
   },
   "manage_users": {
     "title": "Gestion des Utilisateurs",

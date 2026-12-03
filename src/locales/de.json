@@ -930,7 +930,19 @@
     "seed_success": "Die Datenbank wurde erfolgreich aktualisiert und normalisiert!",
     "seed_error": "Beim Aktualisieren der Datenbank ist ein Fehler aufgetreten.",
     "update_prices_btn": "Preise aktualisieren",
-    "update_prices_tooltip": "Durchschnittliche europäische Preise (EUR) mit KI aktualisieren"
+    "update_prices_tooltip": "Durchschnittliche europäische Preise (EUR) mit KI aktualisieren",
+    "switch_to_detailed": "Detaillierte Eingabe",
+    "switch_to_quick": "Schnelleingabe",
+    "quick_editor_hint": "Füllen Sie die Vorlage in Ihrer Sprache aus. Ein Moderator/Admin prüft das Rezept und konvertiert es in alle 6 Sprachen.",
+    "quick_images_label": "Rezeptbilder (maximal 3)",
+    "quick_upload_images_btn": "Bilder hochladen",
+    "quick_max_images_alert": "Sie können maximal 3 Bilder hochladen.",
+    "quick_missing_required": "Bitte füllen Sie alle Pflichtfelder der Vorlage aus (Name, Portionen, Zutaten und Zubereitung).",
+    "quick_saved_success": "Rezept erfolgreich eingereicht! Ein Moderator oder Admin wird es prüfen und konvertieren.",
+    "quick_confirm_delete_draft": "Möchten Sie diesen Entwurf wirklich löschen?",
+    "quick_my_drafts_title": "Meine Textrezepte zur Freigabe",
+    "quick_status_pending": "Wartet auf Konvertierung / Freigabe",
+    "quick_status_rejected": "Abgelehnt"
   },
   "data_dashboard": {
     "title": "Datenverwaltung",
@@ -1110,7 +1122,15 @@
       "btn_hide": "Ausblenden",
       "btn_dismiss": "Meldung verwerfen",
       "comments_header": "Kommentare zum Beitrag"
-    }
+    },
+    "type_quick_draft": "Schnellrezept (Text)",
+    "converting_draft_btn": "KI-Prüfung & Konvertierung...",
+    "convert_and_save_draft_btn": "Rezept speichern und konvertieren",
+    "draft_converted_approved": "Das Rezept wurde erfolgreich konvertiert und freigegeben!",
+    "draft_converted_pending": "Das Rezept wurde konvertiert und zur abschließenden Freigabe eingereicht!",
+    "draft_missing_api_key": "Ein konfigurierter Gemini-API-Schlüssel ist erforderlich, um das Rezept mit KI zu konvertieren.",
+    "draft_convert_error": "Bei der KI-Prüfung und Konvertierung ist ein Fehler aufgetreten.",
+    "confirm_reject": "Möchten Sie dieses Rezept wirklich ablehnen?"
   },
   "manage_users": {
     "title": "Benutzerverwaltung",
