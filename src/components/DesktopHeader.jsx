@@ -80,13 +80,9 @@ const DesktopHeader = () => {
     scrollToTop();
   }, [scrollToTop]);
 
-  // Primary 1-click links in the 1-row desktop bar
+  // Primary 1-click link in the 1-row desktop bar (only Recipes; all other sections live in the Drawer)
   const primaryNavLinks = [
-    { path: '/', label: t('nav.recipes', 'Рецепти'), icon: 'restaurant_menu', exact: true },
-    { path: '/pantry', label: t('nav.pantry', 'Килер'), icon: 'kitchen' },
-    { path: '/ai-assistant', label: t('nav.ai', 'Chef AI'), icon: 'smart_toy' },
-    { path: '/community', label: t('nav.community', 'Общност'), icon: 'groups' },
-    { path: '/admin/recipes?new=true', matchPath: '/admin/recipes', label: t('recipes.add_recipe', 'Добави рецепта'), icon: 'add_circle', accent: true }
+    { path: '/', label: t('nav.recipes', 'Рецепти'), icon: 'restaurant_menu', exact: true }
   ];
 
   // Full list of all sections inside the Drawer
