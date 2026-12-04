@@ -991,6 +991,11 @@ const ManageRecipes = () => {
         if (user.role === ROLES.USER) {
           recipeData.is_active = false;
           recipeData.status = 'pending';
+        } else {
+          recipeData.is_active = true;
+          recipeData.status = 'approved';
+          recipeData.is_draft = false;
+          recipeData.is_deleted = false;
         }
         
         await updateDoc(doc(db, 'recipes', editingId), recipeData);
