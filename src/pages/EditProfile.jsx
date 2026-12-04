@@ -76,6 +76,10 @@ const EditProfile = () => {
   const [unitSystem, setUnitSystem] = useState(user?.preferences?.unit_system || 'metric');
   const [servings, setServings] = useState(user?.preferences?.servings_default || 2);
   const [pantryActive, setPantryActive] = useState(user?.preferences?.pantry_active ?? true);
+  const [recipeEntryMode, setRecipeEntryMode] = useState(
+    user?.preferences?.recipe_entry_mode ||
+    ((user?.role || ROLES.USER) === ROLES.USER ? 'quick' : 'detailed')
+  );
 
   useEffect(() => {
     if (!isEditingOther || !queryUid) return;
@@ -136,6 +140,10 @@ const EditProfile = () => {
           setUnitSystem(data.preferences?.unit_system || 'metric');
           setServings(data.preferences?.servings_default || 2);
           setPantryActive(data.preferences?.pantry_active ?? true);
+          setRecipeEntryMode(
+            data.preferences?.recipe_entry_mode ||
+            ((data.status?.level || ROLES.USER) === ROLES.USER ? 'quick' : 'detailed')
+          );
         } else if (isMounted) {
           alert('Потребителят не съществува.');
           navigate('/admin/users');
@@ -304,6 +312,7 @@ const EditProfile = () => {
         'preferences.unit_system': unitSystem,
         'preferences.servings_default': Number(servings) || 2,
         'preferences.pantry_active': pantryActive,
+        'preferences.recipe_entry_mode': recipeEntryMode,
         'preferences.language': preferredLanguage,
         'name': name // keep legacy name field synced
       };
@@ -788,6 +797,39 @@ const EditProfile = () => {
                     className="w-full h-12 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all text-slate-100 shadow-inner text-sm" 
                     type="number"
                   />
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-primary/10 space-y-2.5">
+                <label className="text-[10px] font-bold px-1 text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-sm text-primary">edit_note</span>
+                  {t('profile.edit.recipe_entry_mode', 'Начин на въвеждане на рецепти')}
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setRecipeEntryMode('quick')}
+                    className={`py-3 px-3 rounded-xl border text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      recipeEntryMode === 'quick'
+                        ? 'bg-primary text-background-dark border-primary shadow-md'
+                        : 'bg-surface-dark/60 text-slate-300 border-primary/20 hover:border-primary/45'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-base">edit_note</span>
+                    <span>{t('recipes.switch_to_quick', 'Бързо въвеждане')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRecipeEntryMode('detailed')}
+                    className={`py-3 px-3 rounded-xl border text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      recipeEntryMode === 'detailed'
+                        ? 'bg-primary text-background-dark border-primary shadow-md'
+                        : 'bg-surface-dark/60 text-slate-300 border-primary/20 hover:border-primary/45'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-base">tune</span>
+                    <span>{t('recipes.switch_to_detailed', 'Детайлно въвеждане')}</span>
+                  </button>
                 </div>
               </div>
 

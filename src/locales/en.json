@@ -524,7 +524,8 @@
       "save_changes": "Save Changes",
       "save_error": "Error saving profile.",
       "delete_error": "Error deleting account. You might need to re-login first.",
-      "ai_rejected": "Image was rejected by AI filter (Reason: {{reason}}). Please upload another one."
+      "ai_rejected": "Image was rejected by AI filter (Reason: {{reason}}). Please upload another one.",
+      "recipe_entry_mode": "Recipe entry mode"
     },
     "buttons": {
       "edit_profile": "Edit Profile",
@@ -942,7 +943,10 @@
     "quick_confirm_delete_draft": "Are you sure you want to delete this draft?",
     "quick_my_drafts_title": "My text recipes pending approval",
     "quick_status_pending": "Pending conversion / approval",
-    "quick_status_rejected": "Rejected"
+    "quick_status_rejected": "Rejected",
+    "draft_inactive_notice": "This recipe is a draft / inactive and is not visible on the Hero home page.",
+    "remove_draft_publish_btn": "Remove Draft & Publish",
+    "draft_removed_published_alert": "The recipe has been activated and is now visible on the Hero home page!"
   },
   "data_dashboard": {
     "title": "Manage Data",

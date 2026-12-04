@@ -524,7 +524,8 @@
       "save_changes": "Änderungen Speichern",
       "save_error": "Fehler beim Speichern des Profils.",
       "delete_error": "Fehler beim Löschen des Kontos. Möglicherweise müssen Sie sich zuerst erneut anmelden.",
-      "ai_rejected": "Das Bild wurde vom KI-Filter abgelehnt (Grund: {{reason}}). Bitte laden Sie ein anderes hoch."
+      "ai_rejected": "Das Bild wurde vom KI-Filter abgelehnt (Grund: {{reason}}). Bitte laden Sie ein anderes hoch.",
+      "recipe_entry_mode": "Rezept-Eingabemodus"
     },
     "buttons": {
       "edit_profile": "Profil bearbeiten",
@@ -942,7 +943,10 @@
     "quick_confirm_delete_draft": "Möchten Sie diesen Entwurf wirklich löschen?",
     "quick_my_drafts_title": "Meine Textrezepte zur Freigabe",
     "quick_status_pending": "Wartet auf Konvertierung / Freigabe",
-    "quick_status_rejected": "Abgelehnt"
+    "quick_status_rejected": "Abgelehnt",
+    "draft_inactive_notice": "Dieses Rezept ist ein Entwurf / inaktiv und auf der Startseite (Hero) nicht sichtbar.",
+    "remove_draft_publish_btn": "Entwurf entfernen & veröffentlichen",
+    "draft_removed_published_alert": "Das Rezept wurde aktiviert und ist jetzt auf der Startseite (Hero) sichtbar!"
   },
   "data_dashboard": {
     "title": "Datenverwaltung",

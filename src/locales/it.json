@@ -524,7 +524,8 @@
       "save_changes": "Salva Modifiche",
       "save_error": "Errore durante il salvataggio del profilo.",
       "delete_error": "Errore durante l'eliminazione dell'account. Potrebbe essere necessario effettuare nuovamente l'accesso.",
-      "ai_rejected": "L'immagine è stata rifiutata dal filtro AI (Motivo: {{reason}}). Carica un'altra foto."
+      "ai_rejected": "L'immagine è stata rifiutata dal filtro AI (Motivo: {{reason}}). Carica un'altra foto.",
+      "recipe_entry_mode": "Modalità inserimento ricette"
     },
     "buttons": {
       "edit_profile": "Modifica profilo",
@@ -942,7 +943,10 @@
     "quick_confirm_delete_draft": "Sei sicuro di voler eliminare questa bozza?",
     "quick_my_drafts_title": "Le mie ricette testuali in attesa",
     "quick_status_pending": "In attesa di conversione / approvazione",
-    "quick_status_rejected": "Rifiutata"
+    "quick_status_rejected": "Rifiutata",
+    "draft_inactive_notice": "Questa ricetta è una bozza / inattiva e non è visibile nella home page (Hero).",
+    "remove_draft_publish_btn": "Rimuovi bozza e pubblica",
+    "draft_removed_published_alert": "La ricetta è stata attivata ed è ora visibile nella home page (Hero)!"
   },
   "data_dashboard": {
     "title": "Gestione Dati",

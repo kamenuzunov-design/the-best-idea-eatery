@@ -37,8 +37,9 @@ import {
 const ManageRecipes = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const editIdFromUrl = searchParams.get('edit');
+  const isNewFromUrl = searchParams.get('new') === 'true';
   const { user, isAdmin, isOwner, awardPoints } = useAuth();
   const currentLang = ['bg', 'en', 'es', 'it', 'fr', 'de'].includes(i18n.language) ? i18n.language : 'bg';
   const isEn = currentLang === 'en';
@@ -69,7 +70,7 @@ const ManageRecipes = () => {
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   // Form State
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(() => isNewFromUrl && !editIdFromUrl);
   const [editingId, setEditingId] = useState(null);
   const [activeTab, setActiveTab] = useState('basic'); // basic, media, ingredients, steps
   const [isSavingRecipe, setIsSavingRecipe] = useState(false);
@@ -81,8 +82,13 @@ const ManageRecipes = () => {
 
   // Quick Editor (SunEditor) State
   const isRegularUser = user?.role === ROLES.USER;
+  const preferredEntryMode = user?.preferences?.recipe_entry_mode;
+  const defaultEditorMode =
+    preferredEntryMode === 'quick' || preferredEntryMode === 'detailed'
+      ? preferredEntryMode
+      : (isRegularUser ? 'quick' : 'detailed');
   const [editorModeOverride, setEditorModeOverride] = useState(null);
-  const editorMode = editorModeOverride ?? (isRegularUser ? 'quick' : 'detailed');
+  const editorMode = editorModeOverride ?? defaultEditorMode;
   const [quickDraftHtml, setQuickDraftHtml] = useState(() => buildQuickRecipeTemplateHtml(currentLang));
   const [quickDraftText, setQuickDraftText] = useState(() => htmlToPlainText(buildQuickRecipeTemplateHtml(currentLang)));
   const [quickDraftImages, setQuickDraftImages] = useState([]);
@@ -1626,6 +1632,32 @@ const ManageRecipes = () => {
     setQuickDraftImages([]);
     setEditorModeOverride(null);
     setShowForm(false);
+    if (isNewFromUrl) {
+      setSearchParams({}, { replace: true });
+    }
+  };
+
+  const handlePublishRemoveDraft = async (recipeObj) => {
+    if (!isPowerUser || !recipeObj?.id) return;
+    try {
+      await archiveVersion('recipes', recipeObj.id, user.uid, user.email, 'UPDATE');
+      const nowIso = new Date().toISOString();
+      await updateDoc(doc(db, 'recipes', recipeObj.id), {
+        is_active: true,
+        status: 'approved',
+        is_draft: false,
+        is_deleted: false,
+        publish_date: recipeObj.publish_date || nowIso,
+        updatedAt: nowIso
+      });
+      await publishNewRecipeAnnouncement({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id, user);
+      await syncRecipeCommunityPost({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id);
+      await logActivity(user.uid, user.email, 'publish_remove_draft', `Published & removed draft status for recipe ${recipeObj.id}`);
+      alert(t('recipes.draft_removed_published_alert', 'Рецептата е активирана и вече е видима на началната страница (Hero)!'));
+    } catch (err) {
+      console.error('Error publishing draft recipe:', err);
+      alert(t('recipes.error_status', { message: err.message }));
+    }
   };
 
   const handleToggleActive = async (targetId, targetName, currentActiveStatus) => {
@@ -2235,6 +2267,35 @@ const ManageRecipes = () => {
               {t('common.buttons.cancel')}
             </button>
           </div>
+
+          {editingId && isPowerUser && (() => {
+            const editingRecipeObj = recipes.find(r => r.id === editingId);
+            const isDraftOrInactive = editingRecipeObj && (
+              editingRecipeObj.is_active === false ||
+              editingRecipeObj.status === 'draft' ||
+              editingRecipeObj.status === 'pending' ||
+              editingRecipeObj.is_draft === true
+            );
+            if (!isDraftOrInactive) return null;
+            return (
+              <div className="mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs text-amber-200 font-semibold">
+                  <span className="material-symbols-outlined text-amber-400 text-base">visibility_off</span>
+                  <span>
+                    {t('recipes.draft_inactive_notice', 'Тази рецепта е чернова / неактивна и не се вижда на началната страница (Hero).')}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handlePublishRemoveDraft(editingRecipeObj)}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-background-dark font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <span className="material-symbols-outlined text-[16px]">publish</span>
+                  <span>{t('recipes.remove_draft_publish_btn', 'Премахни Draft и публикувай')}</span>
+                </button>
+              </div>
+            );
+          })()}
 
           <div className="flex gap-2 border-b border-primary/20 mb-4 overflow-x-auto hide-scrollbar">
             <button type="button" onClick={() => setActiveTab('basic')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'basic' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_basic')}</button>

@@ -76,7 +76,8 @@ export const AuthProvider = ({ children }) => {
                   exclusions: [],
                   allergies: [],
                   servings_default: 2,
-                  unit_system: 'metric'
+                  unit_system: 'metric',
+                  recipe_entry_mode: 'quick'
                 },
                 status: {
                   level: userData.role || ROLES.USER,
@@ -118,7 +119,8 @@ export const AuthProvider = ({ children }) => {
                 exclusions: [],
                 allergies: [],
                 servings_default: 2,
-                unit_system: 'metric'
+                unit_system: 'metric',
+                recipe_entry_mode: 'quick'
               },
               status: {
                 level: assignedRole,
@@ -219,7 +221,8 @@ export const AuthProvider = ({ children }) => {
         exclusions: [],
         allergies: [],
         servings_default: 2,
-        unit_system: 'metric'
+        unit_system: 'metric',
+        recipe_entry_mode: 'quick'
       },
       status: {
         level: assignedRole,

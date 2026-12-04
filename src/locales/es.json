@@ -524,7 +524,8 @@
       "save_changes": "Guardar Cambios",
       "save_error": "Error al guardar el perfil.",
       "delete_error": "Error al eliminar la cuenta. Es posible que debas volver a iniciar sesión primero.",
-      "ai_rejected": "La imagen fue rechazada por el filtro de IA (Motivo: {{reason}}). Por favor, sube otra."
+      "ai_rejected": "La imagen fue rechazada por el filtro de IA (Motivo: {{reason}}). Por favor, sube otra.",
+      "recipe_entry_mode": "Modo de entrada de recetas"
     },
     "buttons": {
       "edit_profile": "Editar Perfil",
@@ -942,7 +943,10 @@
     "quick_confirm_delete_draft": "¿Estás seguro de que quieres eliminar este borrador?",
     "quick_my_drafts_title": "Mis recetas de texto pendientes",
     "quick_status_pending": "Pendiente de conversión / aprobación",
-    "quick_status_rejected": "Rechazada"
+    "quick_status_rejected": "Rechazada",
+    "draft_inactive_notice": "Esta receta está en borrador / inactiva y no es visible en la página principal (Hero).",
+    "remove_draft_publish_btn": "Quitar borrador y publicar",
+    "draft_removed_published_alert": "¡La receta se ha activado y ya es visible en la página principal (Hero)!"
   },
   "data_dashboard": {
     "title": "Gestión de Datos",

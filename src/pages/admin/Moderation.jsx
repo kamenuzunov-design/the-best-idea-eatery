@@ -356,15 +356,17 @@ const Moderation = () => {
         measurementsList
       });
 
-      const authorRole = resolveEffectiveRole(draft.authorId, draft.authorEmail, draft.authorRole);
-      const isAuthorPrivileged = [ROLES.MODERATOR, ROLES.ADMIN, ROLES.OWNER].includes(
-        String(authorRole || '').toLowerCase()
-      );
-
+      const nowIso = new Date().toISOString();
       const finalPayload = {
         ...recipeData,
-        status: isAuthorPrivileged ? 'approved' : 'pending',
-        is_active: isAuthorPrivileged
+        status: 'approved',
+        is_active: true,
+        is_deleted: false,
+        createdAt: recipeData.created_at || nowIso,
+        publish_date: nowIso,
+        views_count: 0,
+        reviews_count: 0,
+        rating: 0
       };
 
       await setDoc(doc(db, 'recipes', slug), finalPayload);
@@ -372,26 +374,20 @@ const Moderation = () => {
         status: 'converted',
         convertedRecipeId: slug,
         convertedBy: user?.email || user?.uid || '',
-        convertedAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
+        convertedAt: nowIso,
+        updatedAt: nowIso
       });
 
-      if (isAuthorPrivileged) {
-        await publishNewRecipeAnnouncement(finalPayload, slug);
-      }
+      await publishNewRecipeAnnouncement(finalPayload, slug);
 
       await logActivity(
         user?.uid,
         user?.email,
         'convert_recipe_draft',
-        `AI converted draft ${draft.id} (${draft.sourceLang || 'bg'}) -> recipes/${slug} (status: ${finalPayload.status})`
+        `AI converted & activated draft ${draft.id} (${draft.sourceLang || 'bg'}) -> recipes/${slug}`
       );
 
-      alert(
-        isAuthorPrivileged
-          ? t('moderation.draft_converted_approved', 'Рецептата беше успешно конвертирана и одобрена!')
-          : t('moderation.draft_converted_pending', 'Рецептата беше конвертирана и изпратена в опашката за финално одобрение и преглед!')
-      );
+      alert(t('moderation.draft_converted_approved', 'Рецептата беше успешно конвертирана и одобрена!'));
     } catch (err) {
       console.error('Error converting recipe draft:', err);
       if (err?.message === 'MISSING_GEMINI_API_KEY') {

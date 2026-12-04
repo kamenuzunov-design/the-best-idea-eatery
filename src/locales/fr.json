@@ -524,7 +524,8 @@
       "save_changes": "Enregistrer les Modifications",
       "save_error": "Erreur lors de l'enregistrement du profil.",
       "delete_error": "Erreur lors de la suppression du compte. Vous devrez peut-être vous reconnecter d'abord.",
-      "ai_rejected": "L'image a été rejetée par le filtre IA (Raison : {{reason}}). Veuillez en télécharger une autre."
+      "ai_rejected": "L'image a été rejetée par le filtre IA (Raison : {{reason}}). Veuillez en télécharger une autre.",
+      "recipe_entry_mode": "Mode de saisie des recettes"
     },
     "buttons": {
       "edit_profile": "Modifier le profil",
@@ -942,7 +943,10 @@
     "quick_confirm_delete_draft": "Voulez-vous vraiment supprimer ce brouillon ?",
     "quick_my_drafts_title": "Mes recettes texte en attente",
     "quick_status_pending": "En attente de conversion / approbation",
-    "quick_status_rejected": "Rejetée"
+    "quick_status_rejected": "Rejetée",
+    "draft_inactive_notice": "Cette recette est un brouillon / inactive et n’est pas visible sur la page d’accueil (Hero).",
+    "remove_draft_publish_btn": "Retirer le brouillon et publier",
+    "draft_removed_published_alert": "La recette a été activée et est désormais visible sur la page d’accueil (Hero) !"
   },
   "data_dashboard": {
     "title": "Gestion des Données",

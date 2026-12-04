@@ -510,7 +510,7 @@ const Home = () => {
       <button
         key={cat.id}
         onClick={() => setSelectedCategory(isActive ? null : cat.id)}
-        className={`w-full lg:w-[244px] min-h-9 lg:min-h-10 h-full px-1.5 lg:px-4 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] lg:text-xs font-bold leading-tight transition-all lg:whitespace-nowrap flex items-center justify-center text-center gap-1 lg:gap-2 shrink-0 border cursor-pointer ${
+        className={`w-full min-h-9 lg:min-h-10 h-full px-1.5 lg:px-4 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] lg:text-xs font-bold leading-tight transition-all lg:whitespace-nowrap flex items-center justify-center text-center gap-1 lg:gap-2 shrink-0 border cursor-pointer ${
           isActive
             ? 'bg-brand-amber text-brand-charcoal border-brand-amber shadow-sm'
             : 'bg-surface-dark lg:bg-brand-surface text-brand-cream border-brand-border hover:border-brand-amber/50'
@@ -525,7 +525,7 @@ const Home = () => {
   const renderAllCategoriesPill = () => (
     <button
       onClick={() => setSelectedCategory(null)}
-      className={`w-full lg:w-[244px] min-h-9 lg:min-h-10 h-full px-1.5 lg:px-4 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] lg:text-xs font-bold leading-tight transition-all lg:whitespace-nowrap flex items-center justify-center text-center gap-1 lg:gap-2 shrink-0 border cursor-pointer ${
+      className={`w-full min-h-9 lg:min-h-10 h-full px-1.5 lg:px-4 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] lg:text-xs font-bold leading-tight transition-all lg:whitespace-nowrap flex items-center justify-center text-center gap-1 lg:gap-2 shrink-0 border cursor-pointer ${
         selectedCategory === null
           ? 'bg-brand-amber text-brand-charcoal border-brand-amber shadow-sm'
           : 'bg-surface-dark lg:bg-brand-surface text-brand-cream border-brand-border hover:border-brand-amber/50'
@@ -775,7 +775,7 @@ const Home = () => {
 
       {/* Dynamic Tabs (Sorting Pills) */}
       <section className="w-full">
-        <div className="grid grid-cols-2 lg:flex lg:flex-wrap items-center justify-center mx-auto gap-2.5 lg:gap-3 py-1">
+        <div className="grid grid-cols-2 lg:grid-cols-4 w-full gap-2.5 lg:gap-3 py-1">
           {[
             { id: 'newest', label: t('home.tabs.newest') },
             { id: 'top', label: t('home.tabs.top') },
@@ -785,7 +785,7 @@ const Home = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`w-full lg:w-[200px] h-9 lg:h-10 px-3 lg:px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center justify-center text-center border cursor-pointer ${
+              className={`w-full h-9 lg:h-10 px-3 lg:px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center justify-center text-center border cursor-pointer ${
                 activeTab === tab.id 
                   ? 'bg-brand-amber text-brand-charcoal border-brand-amber shadow-sm' 
                   : 'bg-surface-dark lg:bg-brand-surface text-brand-cream border-brand-border hover:border-brand-amber/50'
@@ -799,7 +799,7 @@ const Home = () => {
 
       {/* Catalog & Filter Section */}
       <section ref={recipeCatalogRef} className="w-full space-y-4 scroll-mt-32">
-        <div className="w-full lg:w-fit mx-auto space-y-3">
+        <div className="w-full space-y-3">
           <div className="flex items-center justify-between gap-4">
             <h3 className="text-white text-lg lg:text-xl font-extrabold tracking-tight">
               {t(`home.headings.${activeTab}`)}
@@ -839,8 +839,8 @@ const Home = () => {
             </div>
           )}
 
-          {/* Category Filter Pills (4 rows x 3 columns on both Desktop & Mobile, centered, enlarged width on Desktop) */}
-          <div className="grid grid-cols-3 lg:w-fit gap-2 lg:gap-3 py-1">
+          {/* Category Filter Pills (4 rows x 3 columns on both Desktop & Mobile, full container width) */}
+          <div className="grid grid-cols-3 w-full gap-2 lg:gap-3 py-1">
             {renderAllCategoriesPill()}
             {rootCategories.map(renderCategoryPill)}
           </div>
