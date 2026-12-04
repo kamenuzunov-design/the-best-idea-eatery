@@ -988,6 +988,10 @@ const ManageRecipes = () => {
         // Archive before update
         await archiveVersion('recipes', editingId, user.uid, user.email, 'UPDATE');
         
+        const existingRecipe = recipes.find(r => r.id === editingId);
+        if (!existingRecipe?.createdAt) {
+          recipeData.createdAt = existingRecipe?.created_at || existingRecipe?.publish_date || existingRecipe?.updatedAt || new Date().toISOString();
+        }
         if (user.role === ROLES.USER) {
           recipeData.is_active = false;
           recipeData.status = 'pending';
@@ -1652,6 +1656,7 @@ const ManageRecipes = () => {
         status: 'approved',
         is_draft: false,
         is_deleted: false,
+        createdAt: recipeObj.createdAt || recipeObj.created_at || recipeObj.publish_date || nowIso,
         publish_date: recipeObj.publish_date || nowIso,
         updatedAt: nowIso
       });

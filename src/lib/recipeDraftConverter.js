@@ -281,13 +281,13 @@ ${JSON.stringify(compactIngredients)}
 
 RULES:
 1. Keep "title", "description", ingredient "notes", and step "instruction" in the original source language "${sourceLang}".
-2. "servings" must be a positive integer (default 2 if unclear).
+2. "servings" must be a positive integer matching "<Брой порции>" / servings in the text (default 2 if unclear).
 3. Estimate realistic "prep_time_minutes", "cook_time_minutes", and "difficulty" ("easy" | "medium" | "hard") if not explicitly stated.
 4. Pick the closest "category_id" from AVAILABLE CATEGORIES and "cuisine_id" from AVAILABLE CUISINES (or "" if international/unclear).
 5. For every ingredient:
    - "ingredient_id": exact id from KNOWN INGREDIENTS CATALOG, or "" if missing.
    - "raw_name": clean ingredient name in "${sourceLang}".
-   - "amount": numeric value (e.g. 200, 1.5; default 1 if "to taste").
+   - "amount": numeric value as written in the recipe for the whole batch of "servings" (do NOT divide by servings; e.g. 200, 1.5; default 1 if "to taste").
    - "unit_id": exact id from AVAILABLE MEASUREMENT UNITS, or "" if unclear.
    - "raw_unit": original unit text.
    - "notes": preparation note (e.g. "ситно нарязан", "на вкус") or "".
@@ -345,6 +345,8 @@ Return ONLY valid JSON:
     sourceLang
   });
 
+  const servingsNum = Math.max(1, parseInt(parsed.servings, 10) || 2);
+
   const missingProductsSummary = [];
   const finalIngredients = rawIngs.map((ing, idx) => {
     let matchedDb = ing.ingredient_id
@@ -373,11 +375,14 @@ Return ONLY valid JSON:
     };
 
     const amountNum = Number(ing.amount);
+    const totalAmount = Number.isFinite(amountNum) && amountNum > 0 ? amountNum : 1;
+    // Recipes in Firestore store ingredient amounts per 1 serving (RecipeDetail multiplies by currentServings)
+    const perServingAmount = Math.round((totalAmount / servingsNum) * 1000) / 1000;
     return {
       type: 'ingredient',
       ingredient_id: matchedDb ? matchedDb.id : '',
       custom_name: matchedDb ? '' : String(ing.raw_name || '').trim(),
-      amount: Number.isFinite(amountNum) && amountNum > 0 ? amountNum : 1,
+      amount: perServingAmount > 0 ? perServingAmount : totalAmount,
       unit_id: resolvedUnitId,
       notes_bg: noteMap.bg || '',
       notes_en: noteMap.en || '',
@@ -412,7 +417,6 @@ Return ONLY valid JSON:
     };
   });
 
-  const servingsNum = Math.max(1, parseInt(parsed.servings, 10) || 2);
   const prepNum = Math.max(0, parseInt(parsed.prep_time_minutes, 10) || 15);
   const cookNum = Math.max(0, parseInt(parsed.cook_time_minutes, 10) || 20);
   const validDifficulty = ['easy', 'medium', 'hard'].includes(parsed.difficulty)
@@ -432,7 +436,7 @@ Return ONLY valid JSON:
 
   const nutrition = calculateNutritionFromIngredients({
     ingredients: finalIngredients,
-    servings: servingsNum,
+    servings: 1,
     ingredientsList,
     measurements: measurementsList,
     subRecipes: []
@@ -473,7 +477,10 @@ Return ONLY valid JSON:
     ingredients: finalIngredients,
     steps: finalSteps,
     nutrition,
-    calories_per_serving: nutrition?.per_serving?.calories || 0,
+    calories_per_serving: nutrition?.calories || 0,
+    protein: nutrition?.protein || 0,
+    fat: nutrition?.fat || 0,
+    carbs: nutrition?.carbs || 0,
     needs_translation: !aiTranslated.translatedAll,
     translation_reason: aiTranslated.translatedAll ? null : 'pending',
     needs_product_review: uniqueMissing.length > 0,

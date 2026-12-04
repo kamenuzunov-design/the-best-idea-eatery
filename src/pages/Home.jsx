@@ -298,8 +298,10 @@ const Home = () => {
           return new Date(val).getTime() || 0;
         };
 
+        const getRecipeTime = (r) => getTime(r.createdAt || r.created_at || r.publish_date || r.updatedAt);
+
         if (activeTab === 'newest' || activeTab === 'all') {
-          filtered.sort((a, b) => getTime(b.createdAt) - getTime(a.createdAt));
+          filtered.sort((a, b) => getRecipeTime(b) - getRecipeTime(a));
         } else if (activeTab === 'top') {
           filtered.sort((a, b) => {
             const ratingA = Number(a.rating) || 0;
@@ -317,7 +319,7 @@ const Home = () => {
             if (viewsB !== viewsA) {
               return viewsB - viewsA;
             }
-            return getTime(b.createdAt) - getTime(a.createdAt);
+            return getRecipeTime(b) - getRecipeTime(a);
           });
         } else if (activeTab === 'popular') {
           filtered.sort((a, b) => {
@@ -336,7 +338,7 @@ const Home = () => {
             if (votesB !== votesA) {
               return votesB - votesA;
             }
-            return getTime(b.createdAt) - getTime(a.createdAt);
+            return getRecipeTime(b) - getRecipeTime(a);
           });
         }
 
