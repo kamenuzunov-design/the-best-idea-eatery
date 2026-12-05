@@ -1015,10 +1015,16 @@ const Home = () => {
                             <span>{difficulty}</span>
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 text-brand-amber font-bold">
-                          <span className="material-symbols-outlined text-[14px] fill-[1]">star</span>
-                          <span className="text-slate-100">{(recipe.rating || 0).toFixed(1)}</span>
-                          <span className="text-[10px] text-brand-muted">({getVotesCount(recipe)})</span>
+                        <div className="flex items-center gap-3 flex-wrap">
+                          <div className="flex items-center gap-1 text-brand-amber font-bold">
+                            <span className="material-symbols-outlined text-[14px] fill-[1]">star</span>
+                            <span className="text-slate-100">{(recipe.rating || 0).toFixed(1)}</span>
+                            <span className="text-[10px] text-brand-muted">({getVotesCount(recipe)})</span>
+                          </div>
+                          <div className="flex items-center gap-1 text-slate-300 font-medium">
+                            <span className="material-symbols-outlined text-[14px] text-brand-muted">visibility</span>
+                            <span>{recipe.views_count || 0}</span>
+                          </div>
                         </div>
                       </div>
                     </div>

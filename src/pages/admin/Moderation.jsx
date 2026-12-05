@@ -47,11 +47,18 @@ const Moderation = () => {
   useEffect(() => {
     // 1. Recipes pending approval
     const qPending = query(collection(db, 'recipes'), where('status', '==', 'pending'));
-    const unsubPending = onSnapshot(qPending, (snapshot) => {
-      const data = snapshot.docs.map(d => ({ id: d.id, ...d.data(), type: 'recipe' }));
-      setPendingApprovalItems(data);
-      setLoading(false);
-    });
+    const unsubPending = onSnapshot(
+      qPending,
+      (snapshot) => {
+        const data = snapshot.docs.map(d => ({ id: d.id, ...d.data(), type: 'recipe' }));
+        setPendingApprovalItems(data);
+        setLoading(false);
+      },
+      (err) => {
+        console.error('Error loading pending recipes:', err);
+        setLoading(false);
+      }
+    );
 
     // 2. Recipes needing translation
     const qTransRecipes = query(collection(db, 'recipes'), where('needs_translation', '==', true));
@@ -108,12 +115,18 @@ const Moderation = () => {
 
     // 1B. Quick text recipe drafts pending conversion
     const qDrafts = query(collection(db, 'recipe_drafts'), where('status', '==', 'pending'));
-    const unsubDrafts = onSnapshot(qDrafts, (snapshot) => {
-      const data = snapshot.docs
-        .map(d => ({ id: d.id, ...d.data(), type: 'recipe_draft' }))
-        .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-      setPendingDrafts(data);
-    });
+    const unsubDrafts = onSnapshot(
+      qDrafts,
+      (snapshot) => {
+        const data = snapshot.docs
+          .map(d => ({ id: d.id, ...d.data(), type: 'recipe_draft' }))
+          .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+        setPendingDrafts(data);
+      },
+      (err) => {
+        console.error('Error loading pending recipe drafts:', err);
+      }
+    );
 
     // 1C. Ingredients & Measurements for AI draft conversion
     const unsubAllIngs = onSnapshot(collection(db, 'ingredients'), (snapshot) => {
@@ -1502,10 +1515,13 @@ const Moderation = () => {
                 );
               }
 
-              const titleEn = item.title?.en || item.name?.en || item.title_en || item.name_en || item.title || item.id;
-              const titleLocal = getLocalizedField(item, item.type === 'recipe' ? 'title' : 'name', currentLang);
+              const rawTitleFallback = typeof item.title === 'string' ? item.title : (typeof item.name === 'string' ? item.name : '');
+              const titleLocalRaw = getLocalizedField(item, item.type === 'recipe' ? 'title' : 'name', currentLang);
+              const titleLocal = typeof titleLocalRaw === 'string' ? titleLocalRaw : '';
+              const titleEn = item.title?.en || item.name?.en || item.title_en || item.name_en || rawTitleFallback || titleLocal || item.id;
               const showLocalTitle = currentLang !== 'en' && titleLocal && titleLocal !== titleEn;
-              const description = getLocalizedField(item, 'description', currentLang) || item.description || t('moderation.no_description');
+              const rawDescFallback = typeof item.description === 'string' ? item.description : '';
+              const description = getLocalizedField(item, 'description', currentLang) || rawDescFallback || t('moderation.no_description');
               const author = item.publisher_name || item.authorName || t('moderation.unknown_author');
               const currentLangUpper = currentLang.toUpperCase();
               const currentFlag = LANGUAGE_LABELS[currentLang]?.flag || '';

@@ -3,6 +3,11 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-12-05] - Поправка на срив в Модерация
+### Поправено (Fixed)
+- **Защита срещу празен обект `description` / `title` в Модерация (`src/pages/admin/Moderation.jsx`)**: Когато рецепта за модерация (напр. `tagliatelle-with-salmon`) има `description` като обект с празни езикови стойности (`{ bg: "", en: "", ... }`), `|| item.description` подаваше обект към JSX и сриваше страницата. Добавена е проверка `typeof ... === 'string'` за `title`, `name` и `description`, както и error callbacks на `onSnapshot`.
+- **Брой гледания в десктоп картите на Hero страницата (`src/pages/Home.jsx`)**: Добавен е броячът на гледания (`visibility` + `recipe.views_count || 0`) веднага след оценката (`star 0.0 (0)`) в десктоп картите на рецептите.
+
 ## [2026-12-04] - Предпочитание за въвеждане на рецепти в профила, премахване на `draft` и авто-активиране при конвертиране
 ### Добавено / Поправено (Added / Fixed)
 - **Предпочитание за въвеждане на рецепти (`src/context/AuthContext.jsx`, `src/pages/EditProfile.jsx`, `src/pages/admin/ManageRecipes.jsx`)**: За всички новорегистрирани потребители по подразбиране се задава `preferences.recipe_entry_mode: 'quick'` („Бързо въвеждане“), а в Профил ➔ Предпочитания е добавен избор между **„Бързо въвеждане“** и **„Детайлно въвеждане“**, който се спазва в `ManageRecipes.jsx`.
