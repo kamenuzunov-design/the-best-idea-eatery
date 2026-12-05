@@ -645,10 +645,20 @@ const Moderation = () => {
       }
 
       const itemRef = doc(db, type === 'recipe' ? 'recipes' : 'ingredients', itemId);
-      await updateDoc(itemRef, { 
+      const nowIso = new Date().toISOString();
+      const updatePayload = {
         status: newStatus,
-        is_active: newStatus === 'approved'
-      });
+        is_active: newStatus === 'approved',
+        updatedAt: nowIso
+      };
+      if (type === 'recipe' && newStatus === 'approved') {
+        updatePayload.is_deleted = false;
+        updatePayload.is_draft = false;
+        if (!latestItemData?.createdAt) {
+          updatePayload.createdAt = latestItemData?.created_at || latestItemData?.publish_date || nowIso;
+        }
+      }
+      await updateDoc(itemRef, updatePayload);
 
       if (type === 'recipe' && newStatus === 'approved' && latestItemData) {
         await publishNewRecipeAnnouncement(latestItemData, itemId);

@@ -1646,8 +1646,8 @@ const ManageRecipes = () => {
     }
   };
 
-  const handlePublishRemoveDraft = async (recipeObj) => {
-    if (!isPowerUser || !recipeObj?.id) return;
+  const handleActivateRecipe = async (recipeObj) => {
+    if ((!isPowerUser && !isModerator) || !recipeObj?.id) return;
     try {
       await archiveVersion('recipes', recipeObj.id, user.uid, user.email, 'UPDATE');
       const nowIso = new Date().toISOString();
@@ -1662,10 +1662,10 @@ const ManageRecipes = () => {
       });
       await publishNewRecipeAnnouncement({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id, user);
       await syncRecipeCommunityPost({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id);
-      await logActivity(user.uid, user.email, 'publish_remove_draft', `Published & removed draft status for recipe ${recipeObj.id}`);
-      alert(t('recipes.draft_removed_published_alert', 'Рецептата е активирана и вече е видима на началната страница (Hero)!'));
+      await logActivity(user.uid, user.email, 'activate_recipe', `Activated recipe ${recipeObj.id}`);
+      alert(t('recipes.activated_published_alert', 'Рецептата е активирана и вече е видима на началната страница (Hero)!'));
     } catch (err) {
-      console.error('Error publishing draft recipe:', err);
+      console.error('Error activating recipe:', err);
       alert(t('recipes.error_status', { message: err.message }));
     }
   };
@@ -1681,12 +1681,19 @@ const ManageRecipes = () => {
     try {
       // Archive before status change
       await archiveVersion('recipes', targetId, user.uid, user.email, 'UPDATE');
+      const targetRec = recipes.find(r => r.id === targetId || r.slug === targetId);
+      const nowIso = new Date().toISOString();
       await updateDoc(doc(db, 'recipes', targetId), {
         is_active: !currentActiveStatus,
-        ...(!currentActiveStatus ? { status: 'approved' } : {})
+        ...(!currentActiveStatus ? {
+          status: 'approved',
+          is_draft: false,
+          is_deleted: false,
+          updatedAt: nowIso,
+          ...(!targetRec?.createdAt ? { createdAt: targetRec?.created_at || targetRec?.publish_date || nowIso } : {})
+        } : {})
       });
       if (!currentActiveStatus) {
-        const targetRec = recipes.find(r => r.id === targetId || r.slug === targetId);
         if (targetRec) {
           await publishNewRecipeAnnouncement(targetRec, targetId);
           await syncRecipeCommunityPost(targetRec, targetId);
@@ -1792,7 +1799,9 @@ const ManageRecipes = () => {
     } else {
       const isActive = r.is_active !== false && !isDeleted;
       const isDeactivated = r.is_active === false && !isDeleted;
+      const isPending = (r.status === 'pending' || r.is_active === false) && !isDeleted;
       
+      if (statusFilter === 'pending' && !isPending) return false;
       if (statusFilter === 'active' && !isActive) return false;
       if (statusFilter === 'deactivated' && !isDeactivated) return false;
       if (statusFilter === 'deleted' && !isDeleted) return false;
@@ -2278,30 +2287,30 @@ const ManageRecipes = () => {
             </button>
           </div>
 
-          {editingId && isPowerUser && (() => {
+          {editingId && (isPowerUser || isModerator) && (() => {
             const editingRecipeObj = recipes.find(r => r.id === editingId);
-            const isDraftOrInactive = editingRecipeObj && (
+            const isInactiveOrPending = editingRecipeObj && (
               editingRecipeObj.is_active === false ||
               editingRecipeObj.status === 'draft' ||
               editingRecipeObj.status === 'pending' ||
               editingRecipeObj.is_draft === true
             );
-            if (!isDraftOrInactive) return null;
+            if (!isInactiveOrPending) return null;
             return (
               <div className="mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs text-amber-200 font-semibold">
                   <span className="material-symbols-outlined text-amber-400 text-base">visibility_off</span>
                   <span>
-                    {t('recipes.draft_inactive_notice', 'Тази рецепта е чернова / неактивна и не се вижда на началната страница (Hero).')}
+                    {t('recipes.inactive_pending_notice', 'Тази рецепта е неактивна / чака одобрение и не се вижда на началната страница (Hero).')}
                   </span>
                 </div>
                 <button
                   type="button"
-                  onClick={() => handlePublishRemoveDraft(editingRecipeObj)}
+                  onClick={() => handleActivateRecipe(editingRecipeObj)}
                   className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-background-dark font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <span className="material-symbols-outlined text-[16px]">publish</span>
-                  <span>{t('recipes.remove_draft_publish_btn', 'Премахни Draft и публикувай')}</span>
+                  <span>{t('recipes.activate_recipe_btn', 'Активирай рецептата')}</span>
                 </button>
               </div>
             );

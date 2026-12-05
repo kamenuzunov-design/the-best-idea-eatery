@@ -52,6 +52,8 @@ const Home = () => {
   const [fetchError, setFetchError] = useState(null);
   const [ingredientsList, setIngredientsList] = useState([]);
   const [measurementsList, setMeasurementsList] = useState([]);
+  const [bypassDietaryFilter, setBypassDietaryFilter] = useState(false);
+  const [dietaryHiddenCount, setDietaryHiddenCount] = useState(0);
 
   // Pagination (12 recipes per page -> exactly 3 rows of 4 on desktop)
   const [currentPage, setCurrentPage] = useState(1);
@@ -263,7 +265,13 @@ const Home = () => {
 
         // 1.5 Apply Dietary Profile Filter (diets, allergies, excluded foods) - ONLY when browsing (no search query)
         if (!searchQuery && user?.preferences) {
-          filtered = filtered.filter(r => passesDietaryProfile(r, user.preferences, ingredientsList));
+          const dietFiltered = filtered.filter(r => passesDietaryProfile(r, user.preferences, ingredientsList));
+          setDietaryHiddenCount(filtered.length - dietFiltered.length);
+          if (!bypassDietaryFilter) {
+            filtered = dietFiltered;
+          }
+        } else {
+          setDietaryHiddenCount(0);
         }
 
         // 2. Apply search filter (When searching, show ALL matching recipes regardless of dietary profile)
@@ -355,7 +363,7 @@ const Home = () => {
     );
 
     return () => unsub();
-  }, [activeTab, searchQuery, selectedCategory, authorFilter, authorNameFilter, pantry, ingredientsList, analyzeRecipe, user]); // Re-run when tab, search, category, pantry, ingredientsList, analyzeRecipe or user changes
+  }, [activeTab, searchQuery, selectedCategory, authorFilter, authorNameFilter, pantry, ingredientsList, analyzeRecipe, user, bypassDietaryFilter]); // Re-run when tab, search, category, pantry, ingredientsList, analyzeRecipe, user or dietary bypass changes
 
   useEffect(() => {
     // Fetch a featured recipe pool (up to 100) to select from
@@ -816,6 +824,29 @@ const Home = () => {
               )}
             </span>
           </div>
+
+          {/* Dietary Profile Filter Notice */}
+          {dietaryHiddenCount > 0 && !searchQuery && (
+            <div className="p-2.5 px-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="material-symbols-outlined text-amber-400 text-[18px] shrink-0">filter_alt</span>
+                <p className="text-xs font-semibold text-amber-200">
+                  {bypassDietaryFilter
+                    ? t('home.dietary_filter_bypassed', { count: dietaryHiddenCount, defaultValue: `Показани са всички рецепти (вкл. ${dietaryHiddenCount} извън Вашия хранителен профил).` })
+                    : t('home.dietary_filter_active', { count: dietaryHiddenCount, defaultValue: `Филтрирано по Вашия хранителен профил (скрити ${dietaryHiddenCount} рецепти).` })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBypassDietaryFilter(prev => !prev)}
+                className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition-colors cursor-pointer shrink-0"
+              >
+                {bypassDietaryFilter
+                  ? t('home.dietary_filter_enable', 'Включи филтъра')
+                  : t('home.dietary_filter_show_all', 'Покажи всички')}
+              </button>
+            </div>
+          )}
 
           {/* Author Filter Badge */}
           {authorFilter && (
