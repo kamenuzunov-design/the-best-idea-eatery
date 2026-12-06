@@ -34,7 +34,9 @@
       "it": "Italiano",
       "fr": "Français",
       "de": "Deutsch"
-    }
+    },
+    "light_mode": "Modo Claro",
+    "dark_mode": "Modo Oscuro"
   },
   "nav": {
     "recipes": "Recetas",
@@ -53,7 +55,9 @@
     "guest_user": "Usuario Invitado",
     "not_logged_in": "Sin iniciar sesión",
     "events": "Eventos",
-    "community": "Comunidad"
+    "community": "Comunidad",
+    "shopping_list": "Lista de la Compra",
+    "shopping_list_short": "Compra"
   },
   "desktop_nav": {
     "weekly_planner": "Menú semanal",
@@ -414,7 +418,10 @@
       "oz": "oz",
       "fl_oz": "fl oz",
       "lb": "lb"
-    }
+    },
+    "open_shopping_list_btn": "Abrir Lista de la Compra",
+    "shopping_card_empty": "Tu lista de la compra está vacía.",
+    "shopping_card_summary": "{{total}} productos ({{remaining}} pendientes)"
   },
   "gdpr": {
     "title": "Tu Privacidad",
@@ -2477,6 +2484,95 @@
       "bento_ai_desc": "Ideas personalizadas con tus ingredientes",
       "open_pantry": "Ir a Despensa",
       "open_ai": "Consultar AI"
+    }
+  },
+  "roles": {
+    "guest": "Invitado"
+  },
+  "shopping_list": {
+    "title": "Lista de la Compra",
+    "subtitle": "Organiza por tienda, compra cómodamente y sincroniza con tu Despensa",
+    "active_tab": "Lista Activa",
+    "history_tab": "Historial",
+    "focus_mode_btn": "Modo Compra",
+    "exit_focus_mode": "Salir",
+    "progress_label": "{{bought}} / {{total}} comprados ({{percent}}%)",
+    "filter_all": "Todos",
+    "filter_remaining": "Por comprar",
+    "focus_all_done": "¡Todos los productos de esta vista están marcados!",
+    "add_placeholder": "Añadir producto (ej. Tomates, Lavavajillas...)",
+    "qty_placeholder": "Cant.",
+    "note_placeholder": "Nota opcional (marca, madurez...)",
+    "add_btn": "Añadir",
+    "badge_catalog": "Catálogo",
+    "badge_freeform": "Producto libre",
+    "select_store": "Tienda",
+    "empty_hint": "Añade productos arriba o genera los ingredientes que faltan desde cualquier receta.",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "move_up": "Subir",
+    "move_down": "Bajar",
+    "drag_hint": "Arrastra para reordenar o mover",
+    "select_all": "Seleccionar todo",
+    "deselect_all": "Deseleccionar todo",
+    "clear_list": "Vaciar lista",
+    "confirm_clear": "¿Vaciar todos los productos de la lista de la compra?",
+    "scan_receipt": "Escanear ticket",
+    "add_to_pantry_btn": "Añadir a Despensa ({{count}})",
+    "adding_to_pantry": "Añadiendo...",
+    "pantry_result_added_only": "Se añadieron {{added}} productos del catálogo a tu Despensa.",
+    "pantry_result_mixed": "Se añadieron {{added}} productos del catálogo a la Despensa. Se omitieron {{skipped}} productos fuera del catálogo.",
+    "pantry_result_none": "No hay productos del catálogo para añadir. Se omitieron {{skipped}} productos fuera del catálogo.",
+    "pantry_requires_login": "Inicia sesión para guardar productos del catálogo directamente en tu Despensa.",
+    "open_pantry": "Abrir Despensa",
+    "complete_btn": "Finalizar compra",
+    "groups": {
+      "general": "General / Sin asignar",
+      "manage_title": "Gestionar tiendas",
+      "create_btn": "Crear grupo",
+      "rename": "Editar grupo de tienda",
+      "delete": "Eliminar grupo",
+      "delete_confirm": "¿Eliminar \"{{name}}\"? Los productos se moverán a General.",
+      "name_placeholder": "Nombre de tienda o categoría...",
+      "color_label": "Color",
+      "icon_label": "Icono",
+      "move_to": "Mover a...",
+      "empty_group_drop_hint": "Aún no hay productos en esta tienda. Arrástralos aquí o usa \"Mover a...\"."
+    },
+    "presets": {
+      "quick_add_title": "Tiendas rápidas",
+      "lidl": "Lidl",
+      "kaufland": "Kaufland",
+      "billa": "Billa",
+      "fantastiko": "Fantastiko",
+      "market": "Mercado",
+      "pharmacy": "Farmacia"
+    },
+    "complete_modal": {
+      "title": "Finalizar compra",
+      "summary": "Total: {{total}} productos ({{bought}} comprados, {{unbought}} pendientes). {{eligible}} productos del catálogo marcados listos para la Despensa.",
+      "add_catalog_to_pantry": "Añadir productos del catálogo marcados a la Despensa",
+      "guest_pantry_note": "Inicia sesión para sincronizar productos del catálogo con la Despensa.",
+      "note_label": "Nota de compra (opcional)",
+      "note_placeholder": "ej. Compra del fin de semana",
+      "amount_label": "Importe gastado (EUR, opcional)",
+      "confirm_btn": "Archivar y vaciar",
+      "success_toast": "¡Compra archivada! Lista activa vaciada ({{added}} añadidos a la Despensa)."
+    },
+    "history": {
+      "search_placeholder": "Buscar en el historial por fecha, tienda, nota o producto...",
+      "readonly_badge": "Archivo inmutable",
+      "empty": "Aún no hay compras finalizadas archivadas.",
+      "no_matches": "Ninguna compra coincide con tu búsqueda.",
+      "bought_count": "{{bought}} / {{total}} comprados",
+      "pantry_added_badge": "+{{count}} Despensa",
+      "total_spent": "{{amount}} €",
+      "copy_to_list": "Copiar a nueva lista",
+      "copied_toast": "Se copiaron {{count}} productos a tu lista de la compra activa.",
+      "status_bought": "Comprado",
+      "status_unbought": "No comprado"
     }
   }
 }

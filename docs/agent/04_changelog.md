@@ -3,6 +3,21 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-12-06] - Самостоятелен модул `/shopping-list` (Store Groups, Focus Mode, Smart Pantry & Immutable History)
+### Добавено / Променено (Added / Changed)
+- **Слой с данни, нормализация и правила (`src/lib/shoppingListUtils.js`, `src/context/AppContext.jsx`, `firestore.rules`)**:
+  - Създаден е чист помощен модул `src/lib/shoppingListUtils.js` (`STORE_PRESETS`, `SYSTEM_GROUP_GENERAL`, `normalizeShoppingItem`, `normalizeShoppingList`, `normalizeShoppingGroups`, `moveItemInGroup`, `resolveCatalogIngredient`, `matchCatalogByExactName`, `buildHistoryTripPayload`, `copyTripItemsForActiveList`) с пълна обратна съвместимост за `RecipeDetail.jsx`, `WeeklyMenuPlanner.jsx`, `WinePairing.jsx` и `AIIngredientsSearch.jsx`.
+  - `AppContext.jsx` е разширен с `ingredientsList` (`ensureIngredientsLoaded()`), `measurementsList`, `shoppingGroups` (`users/{uid}.shopping_groups` / `localStorage`), `shoppingHistory` (`users/{uid}/shopping_history/{tripId}` / `localStorage`), `deleteShoppingGroup`, `addShoppingItemsToPantry` (каталожно-само прехвърляне към Килера с агрегация и alias-съвместим `convertToTargetUnit`), `completeShoppingTrip` и `copyHistoryTripToShoppingList` (с in-flight заключвания и пропагация на Firestore грешки).
+  - В `firestore.rules` е добавена строго непроменима подколекция `users/{userId}/shopping_history/{tripId}` (`allow read, create, delete: if isOwnerOfDoc(userId) || isAdminOrOwner(); allow update: if false;`).
+- **Страница `/shopping-list` (`src/pages/ShoppingList.jsx`, `src/App.jsx`)**:
+  - Регистриран е публичен lazy-loaded маршрут `/shopping-list` (за влезли потребители и гости).
+  - Имплементирани са: Нормален режим + пълноекранен one-handed **Focus Mode** („Режим Пазаруване“) за всички 3 CMS шаблона × 2 теми, групи по магазини с 6 бързи шаблона и персонализирани цвят/икона, 6-езичен autocomplete от `ingredientsList` с live индикатор `Каталог`/`Свободен продукт`, инлайн редакция с повторно съпоставяне, HTML5 drag-and-drop в и между групи, 1-клик `▲`/`▼` и „Премести в...“, умно добавяне в Килера с точен отчет на добавени/пропуснати, модал за приключване (бележка + похарчена сума в EUR) и строго read-only таб „История“ с търсачка и „Копирай в нов списък“.
+- **Навигационни точки за вход и компактна карта в `/saved`**:
+  - Добавени са връзки към `/shopping-list` с брояч в Drawer менютата (`DesktopHeader.jsx`, `Header.jsx`, `EditorialMobileShell.jsx`, `FreshMarketMobileNav.jsx`) и в мобилните долни навигации (`Navigation.jsx`, `EditorialMobileShell.jsx`, `FreshMarketMobileNav.jsx`). 1-редовият горен бар (`primaryNavLinks`) в `DesktopHeader.jsx` остава непроменен (само Рецепти и логнат Общност).
+  - В `src/pages/SavedRecipes.jsx` старият вграден списък за пазаруване е заменен с компактна адаптивна карта (брой артикули и бутон `saved.open_shopping_list_btn` към `/shopping-list`).
+- **6-езична локализация и документация (`src/locales/{bg,en,es,it,fr,de}.json`, `docs/agent/`)**:
+  - Добавени са всички ключове `nav.shopping_list*`, `saved.*`, `shopping_list.*` (вкл. `groups.*`, `presets.*`, `complete_modal.*`, `history.*`), `common.light_mode/dark_mode` и `roles.guest` със 100% паритет на ключове и `{{...}}` плейсхолдъри в 6-те езика.
+
 ## [2026-12-06] - Пълен UI/UX одит (41 страници + 4 shell компонента), CMS двигател (/admin/appearance) и 3 визуални шаблона (artisan-gold, editorial-bistro, fresh-market)
 ### Добавено / Променено / Поправено (Added / Changed / Fixed)
 - **Фаза 1 — Пълен UI/UX одит и отстраняване на критични дефекти (41 страници + 4 shell компонента + 10 споделени/админ компонента)**:
@@ -17,6 +32,9 @@
 - **Фаза 3 — Многошаблонни Layout Shells, адаптивен `Home.jsx` и 6-езични преводи**:
   - Създадени са `src/components/shells/AppShell.jsx` (интегриран в `src/App.jsx`), `EditorialDesktopHeader.jsx`, `EditorialMobileShell.jsx`, `FreshMarketSidebarLayout.jsx` и `FreshMarketMobileNav.jsx` за трите визуално различни интерфейса: класически `artisan-gold`, списаниен `editorial-bistro` (центриран Masthead от `Playfair Display`, `1px` разделители, 60/40 Split Hero и 3-колонна галерия) и модерен био-портал `fresh-market` (Bento Hero, заоблени карти и плаваща мобилна „Island“ лента).
   - Десктоп обвивката на `fresh-market` в `AppShell.jsx` и превюто в `ManageAppearance.jsx` са уеднаквени с единния 1-редов горен хедър + хамбургер Drawer (`DesktopHeader`) без странично меню, като мобилното `FreshMarketMobileNav` остава запазено.
+  - Десктоп хедърът на `editorial-bistro` в `AppShell.jsx` и превюто в `ManageAppearance.jsx` също са уеднаквени с единния `DesktopHeader` (с лого и Drawer като `artisan-gold`), а в `EditorialMobileShell.jsx` е добавено логото `/favicon.png` до заглавието на мобилна версия.
+  - В `DesktopHeader.jsx` е добавен бутон **„Общност“** до „Рецепти“ за влезли потребители (`!isGuest`), с еднаква широчина (`grid auto-cols-fr`).
+  - В `GourmetCommunity.jsx` широчината на основното съдържание на десктоп вече съвпада с `Home.jsx` (`lg:max-w-[1000px] lg:px-12` за `artisan-gold`, `lg:max-w-[1200px] lg:px-8 xl:px-10` за `editorial-bistro` и `fresh-market`).
   - Добавени са всички нови ключове за `admin_dashboard.appearance_*`, `appearance.*` и `shells.*` със 100% паритет във всички 6 езика (`src/locales/{bg,en,es,it,fr,de}.json`).
 
 ## [2026-12-06] - Коректен автор на публикациите за нови рецепти в Общността

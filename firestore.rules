@@ -123,6 +123,12 @@ service cloud.firestore {
         allow read, update, delete: if isOwnerOfDoc(userId) || isAdminOrOwner();
         allow create: if isAuth();
       }
+
+      // Subcollection shopping_history (strictly immutable after creation)
+      match /shopping_history/{tripId} {
+        allow read, create, delete: if isOwnerOfDoc(userId) || isAdminOrOwner();
+        allow update: if false;
+      }
     }
 
     // 2. Recipes collection

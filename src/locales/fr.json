@@ -34,7 +34,9 @@
       "it": "Italiano",
       "fr": "Français",
       "de": "Deutsch"
-    }
+    },
+    "light_mode": "Mode Clair",
+    "dark_mode": "Mode Sombre"
   },
   "nav": {
     "recipes": "Recettes",
@@ -53,7 +55,9 @@
     "guest_user": "Invité",
     "not_logged_in": "Non connecté",
     "events": "Événements",
-    "community": "Communauté"
+    "community": "Communauté",
+    "shopping_list": "Liste de Courses",
+    "shopping_list_short": "Courses"
   },
   "desktop_nav": {
     "weekly_planner": "Menu hebdomadaire",
@@ -395,7 +399,7 @@
     "scan_receipt_btn": "Ticket de caisse",
     "select_all_btn": "Tout sélectionner",
     "deselect_all_btn": "Désélectionner",
-    "move_to_pantry_hint": "Déplacez les produits achetés vers le Garde-manger :",
+    "move_to_pantry_hint": "Vous avez coché {{count}} produits achetés. Déplacez-les directement dans votre Garde-manger !",
     "move_to_pantry_btn": "Vers le Garde-manger",
     "moving_to_pantry": "Transfert en cours...",
     "moved_to_pantry_success": "{{count}} produits transférés au Garde-manger !",
@@ -414,7 +418,10 @@
       "oz": "oz",
       "fl_oz": "fl oz",
       "lb": "lb"
-    }
+    },
+    "open_shopping_list_btn": "Ouvrir la Liste de Courses",
+    "shopping_card_empty": "Votre liste de courses est vide.",
+    "shopping_card_summary": "{{total}} articles ({{remaining}} restants)"
   },
   "gdpr": {
     "title": "Votre vie privée",
@@ -2477,6 +2484,95 @@
       "bento_ai_desc": "Idées sur mesure à partir de vos ingrédients",
       "open_pantry": "Ouvrir le Garde-manger",
       "open_ai": "Demander à l'AI"
+    }
+  },
+  "roles": {
+    "guest": "Invité"
+  },
+  "shopping_list": {
+    "title": "Liste de Courses",
+    "subtitle": "Organisez par magasin, faites vos courses sereinement et synchronisez avec le Garde-manger",
+    "active_tab": "Liste Active",
+    "history_tab": "Historique",
+    "focus_mode_btn": "Mode Courses",
+    "exit_focus_mode": "Quitter",
+    "progress_label": "{{bought}} / {{total}} achetés ({{percent}}%)",
+    "filter_all": "Tous",
+    "filter_remaining": "À acheter",
+    "focus_all_done": "Tous les articles de cette vue sont cochés !",
+    "add_placeholder": "Ajouter un produit (ex. Tomates, Liquide vaisselle...)",
+    "qty_placeholder": "Qté",
+    "note_placeholder": "Note facultative (marque, maturité...)",
+    "add_btn": "Ajouter",
+    "badge_catalog": "Catalogue",
+    "badge_freeform": "Produit libre",
+    "select_store": "Magasin",
+    "empty_hint": "Ajoutez des produits ci-dessus ou générez les ingrédients manquants depuis n'importe quelle recette.",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "move_up": "Monter",
+    "move_down": "Descendre",
+    "drag_hint": "Glisser pour réorganiser ou déplacer",
+    "select_all": "Tout sélectionner",
+    "deselect_all": "Tout désélectionner",
+    "clear_list": "Vider la liste",
+    "confirm_clear": "Supprimer tous les articles de la liste de courses ?",
+    "scan_receipt": "Scanner un ticket",
+    "add_to_pantry_btn": "Ajouter au Garde-manger ({{count}})",
+    "adding_to_pantry": "Ajout...",
+    "pantry_result_added_only": "{{added}} articles du catalogue ajoutés à votre Garde-manger.",
+    "pantry_result_mixed": "{{added}} articles du catalogue ajoutés au Garde-manger. {{skipped}} articles hors catalogue ignorés.",
+    "pantry_result_none": "Aucun article du catalogue à ajouter. {{skipped}} articles hors catalogue ignorés.",
+    "pantry_requires_login": "Connectez-vous pour enregistrer les articles du catalogue directement dans votre Garde-manger.",
+    "open_pantry": "Ouvrir le Garde-manger",
+    "complete_btn": "Terminer les courses",
+    "groups": {
+      "general": "Général / Non classé",
+      "manage_title": "Gérer les magasins",
+      "create_btn": "Créer un groupe",
+      "rename": "Modifier le groupe",
+      "delete": "Supprimer le groupe",
+      "delete_confirm": "Supprimer « {{name}} » ? Les articles seront déplacés dans Général.",
+      "name_placeholder": "Nom du magasin ou catégorie...",
+      "color_label": "Couleur",
+      "icon_label": "Icône",
+      "move_to": "Déplacer vers...",
+      "empty_group_drop_hint": "Aucun article dans ce magasin. Glissez-les ici ou utilisez « Déplacer vers... »."
+    },
+    "presets": {
+      "quick_add_title": "Magasins prédéfinis",
+      "lidl": "Lidl",
+      "kaufland": "Kaufland",
+      "billa": "Billa",
+      "fantastiko": "Fantastiko",
+      "market": "Marché",
+      "pharmacy": "Pharmacie"
+    },
+    "complete_modal": {
+      "title": "Terminer les courses",
+      "summary": "Total : {{total}} articles ({{bought}} achetés, {{unbought}} restants). {{eligible}} articles du catalogue cochés éligibles pour le Garde-manger.",
+      "add_catalog_to_pantry": "Ajouter les articles du catalogue cochés au Garde-manger",
+      "guest_pantry_note": "Connectez-vous pour synchroniser les articles du catalogue avec le Garde-manger.",
+      "note_label": "Note de courses (facultatif)",
+      "note_placeholder": "ex. Courses du week-end",
+      "amount_label": "Montant dépensé (EUR, facultatif)",
+      "confirm_btn": "Archiver et vider",
+      "success_toast": "Courses archivées ! Liste active vidée ({{added}} ajoutés au Garde-manger)."
+    },
+    "history": {
+      "search_placeholder": "Rechercher par date, magasin, note ou produit...",
+      "readonly_badge": "Archive immuable",
+      "empty": "Aucune course terminée n'a encore été archivée.",
+      "no_matches": "Aucune course ne correspond à votre recherche.",
+      "bought_count": "{{bought}} / {{total}} achetés",
+      "pantry_added_badge": "+{{count}} Garde-manger",
+      "total_spent": "{{amount}} €",
+      "copy_to_list": "Copier vers nouvelle liste",
+      "copied_toast": "{{count}} articles copiés dans votre liste de courses active.",
+      "status_bought": "Acheté",
+      "status_unbought": "Non acheté"
     }
   }
 }

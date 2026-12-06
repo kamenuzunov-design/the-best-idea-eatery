@@ -34,7 +34,9 @@
       "it": "Italiano",
       "fr": "Français",
       "de": "Deutsch"
-    }
+    },
+    "light_mode": "Tema Chiaro",
+    "dark_mode": "Tema Scuro"
   },
   "nav": {
     "recipes": "Ricette",
@@ -53,7 +55,9 @@
     "guest_user": "Ospite",
     "not_logged_in": "Non registrato",
     "events": "Eventi",
-    "community": "Community"
+    "community": "Community",
+    "shopping_list": "Lista della Spesa",
+    "shopping_list_short": "Spesa"
   },
   "desktop_nav": {
     "weekly_planner": "Menu settimanale",
@@ -395,7 +399,7 @@
     "scan_receipt_btn": "Scansiona scontrino",
     "select_all_btn": "Seleziona tutto",
     "deselect_all_btn": "Deseleziona",
-    "move_to_pantry_hint": "Sposta i prodotti acquistati nella Dispensa:",
+    "move_to_pantry_hint": "Hai selezionato {{count}} prodotti acquistati. Spostali direttamente nella tua Dispensa!",
     "move_to_pantry_btn": "Sposta nella Dispensa",
     "moving_to_pantry": "Trasferimento in corso...",
     "moved_to_pantry_success": "{{count}} prodotti spostati nella Dispensa!",
@@ -414,7 +418,10 @@
       "oz": "oz",
       "fl_oz": "fl oz",
       "lb": "lb"
-    }
+    },
+    "open_shopping_list_btn": "Apri Lista della Spesa",
+    "shopping_card_empty": "La lista della spesa è vuota.",
+    "shopping_card_summary": "{{total}} prodotti ({{remaining}} rimanenti)"
   },
   "gdpr": {
     "title": "La tua privacy",
@@ -2477,6 +2484,95 @@
       "bento_ai_desc": "Idee personalizzate dai tuoi ingredienti",
       "open_pantry": "Apri Dispensa",
       "open_ai": "Chiedi all'AI"
+    }
+  },
+  "roles": {
+    "guest": "Ospite"
+  },
+  "shopping_list": {
+    "title": "Lista della Spesa",
+    "subtitle": "Organizza per negozio, fai la spesa con comodità e sincronizza con la Dispensa",
+    "active_tab": "Lista Attiva",
+    "history_tab": "Cronologia",
+    "focus_mode_btn": "Modalità Spesa",
+    "exit_focus_mode": "Esci",
+    "progress_label": "{{bought}} / {{total}} acquistati ({{percent}}%)",
+    "filter_all": "Tutti",
+    "filter_remaining": "Da comprare",
+    "focus_all_done": "Tutti i prodotti in questa vista sono stati spuntati!",
+    "add_placeholder": "Aggiungi prodotto (es. Pomodori, Detersivo...)",
+    "qty_placeholder": "Qtà",
+    "note_placeholder": "Nota facoltativa (marca, maturazione...)",
+    "add_btn": "Aggiungi",
+    "badge_catalog": "Catalogo",
+    "badge_freeform": "Prodotto libero",
+    "select_store": "Negozio",
+    "empty_hint": "Aggiungi prodotti qui sopra oppure genera gli ingredienti mancanti da qualsiasi ricetta.",
+    "edit": "Modifica",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "move_up": "Sposta su",
+    "move_down": "Sposta giù",
+    "drag_hint": "Trascina per riordinare o spostare",
+    "select_all": "Seleziona tutto",
+    "deselect_all": "Deseleziona tutto",
+    "clear_list": "Svuota lista",
+    "confirm_clear": "Svuotare tutti i prodotti dalla lista della spesa?",
+    "scan_receipt": "Scansiona scontrino",
+    "add_to_pantry_btn": "Aggiungi in Dispensa ({{count}})",
+    "adding_to_pantry": "Aggiunta...",
+    "pantry_result_added_only": "Aggiunti {{added}} prodotti del catalogo alla tua Dispensa.",
+    "pantry_result_mixed": "Aggiunti {{added}} prodotti del catalogo in Dispensa. Ignorati {{skipped}} prodotti non in catalogo.",
+    "pantry_result_none": "Nessun prodotto del catalogo da aggiungere. Ignorati {{skipped}} prodotti non in catalogo.",
+    "pantry_requires_login": "Accedi per salvare i prodotti del catalogo direttamente nella tua Dispensa.",
+    "open_pantry": "Apri Dispensa",
+    "complete_btn": "Completa spesa",
+    "groups": {
+      "general": "Generale / Non assegnati",
+      "manage_title": "Gestisci negozi",
+      "create_btn": "Crea gruppo",
+      "rename": "Modifica gruppo negozio",
+      "delete": "Elimina gruppo",
+      "delete_confirm": "Eliminare \"{{name}}\"? I prodotti verranno spostati in Generale.",
+      "name_placeholder": "Nome negozio o categoria...",
+      "color_label": "Colore",
+      "icon_label": "Icona",
+      "move_to": "Sposta in...",
+      "empty_group_drop_hint": "Nessun prodotto in questo negozio. Trascina qui o usa \"Sposta in...\"."
+    },
+    "presets": {
+      "quick_add_title": "Negozi rapidi",
+      "lidl": "Lidl",
+      "kaufland": "Kaufland",
+      "billa": "Billa",
+      "fantastiko": "Fantastiko",
+      "market": "Mercato",
+      "pharmacy": "Farmacia"
+    },
+    "complete_modal": {
+      "title": "Completa la spesa",
+      "summary": "Totale: {{total}} prodotti ({{bought}} acquistati, {{unbought}} rimanenti). {{eligible}} prodotti del catalogo spuntati pronti per la Dispensa.",
+      "add_catalog_to_pantry": "Aggiungi i prodotti del catalogo spuntati alla Dispensa",
+      "guest_pantry_note": "Accedi per sincronizzare i prodotti del catalogo con la Dispensa.",
+      "note_label": "Nota spesa (facoltativa)",
+      "note_placeholder": "es. Spesa del weekend",
+      "amount_label": "Importo speso (EUR, facoltativo)",
+      "confirm_btn": "Archivia e svuota",
+      "success_toast": "Spesa archiviata! Lista attiva svuotata ({{added}} aggiunti in Dispensa)."
+    },
+    "history": {
+      "search_placeholder": "Cerca nella cronologia per data, negozio, nota o prodotto...",
+      "readonly_badge": "Archivio immutabile",
+      "empty": "Nessuna spesa completata ancora archiviata.",
+      "no_matches": "Nessuna spesa corrisponde alla ricerca.",
+      "bought_count": "{{bought}} / {{total}} acquistati",
+      "pantry_added_badge": "+{{count}} Dispensa",
+      "total_spent": "{{amount}} €",
+      "copy_to_list": "Copia in nuova lista",
+      "copied_toast": "Copiati {{count}} prodotti nella tua lista della spesa attiva.",
+      "status_bought": "Acquistato",
+      "status_unbought": "Non acquistato"
     }
   }
 }

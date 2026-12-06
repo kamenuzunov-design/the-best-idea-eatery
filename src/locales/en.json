@@ -34,7 +34,9 @@
       "it": "Italiano",
       "fr": "Français",
       "de": "Deutsch"
-    }
+    },
+    "light_mode": "Light Mode",
+    "dark_mode": "Dark Mode"
   },
   "nav": {
     "recipes": "Recipes",
@@ -53,7 +55,9 @@
     "guest_user": "Guest User",
     "not_logged_in": "Not logged in",
     "events": "Events",
-    "community": "Community"
+    "community": "Community",
+    "shopping_list": "Shopping List",
+    "shopping_list_short": "Shop"
   },
   "desktop_nav": {
     "weekly_planner": "Weekly Planner",
@@ -414,7 +418,10 @@
       "oz": "oz",
       "fl_oz": "fl oz",
       "lb": "lb"
-    }
+    },
+    "open_shopping_list_btn": "Open Shopping List",
+    "shopping_card_empty": "Your shopping list is empty.",
+    "shopping_card_summary": "{{total}} items ({{remaining}} remaining)"
   },
   "gdpr": {
     "title": "Your Privacy",
@@ -2477,6 +2484,95 @@
       "bento_ai_desc": "Tailored meal ideas from your ingredients",
       "open_pantry": "Open Pantry",
       "open_ai": "Ask Chef AI"
+    }
+  },
+  "roles": {
+    "guest": "Guest"
+  },
+  "shopping_list": {
+    "title": "Shopping List",
+    "subtitle": "Organize by store, shop hands-free, and sync to Pantry",
+    "active_tab": "Active List",
+    "history_tab": "History",
+    "focus_mode_btn": "Focus Mode",
+    "exit_focus_mode": "Exit",
+    "progress_label": "{{bought}} / {{total}} bought ({{percent}}%)",
+    "filter_all": "All",
+    "filter_remaining": "To Buy",
+    "focus_all_done": "All items in this view are checked!",
+    "add_placeholder": "Add product (e.g. Tomatoes, Dish soap...)",
+    "qty_placeholder": "Qty",
+    "note_placeholder": "Optional note (brand, ripeness...)",
+    "add_btn": "Add",
+    "badge_catalog": "Catalog",
+    "badge_freeform": "Free-form",
+    "select_store": "Store",
+    "empty_hint": "Add products above or generate missing ingredients from any recipe.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "move_up": "Move up",
+    "move_down": "Move down",
+    "drag_hint": "Drag to reorder or move",
+    "select_all": "Select All",
+    "deselect_all": "Deselect All",
+    "clear_list": "Clear List",
+    "confirm_clear": "Clear all items from the shopping list?",
+    "scan_receipt": "Scan Receipt",
+    "add_to_pantry_btn": "Add to Pantry ({{count}})",
+    "adding_to_pantry": "Adding...",
+    "pantry_result_added_only": "Added {{added}} catalog items to your Pantry.",
+    "pantry_result_mixed": "Added {{added}} catalog items to Pantry. Skipped {{skipped}} non-catalog items.",
+    "pantry_result_none": "No catalog items to add. Skipped {{skipped}} non-catalog items.",
+    "pantry_requires_login": "Sign in to save catalog items directly to your Pantry.",
+    "open_pantry": "Open Pantry",
+    "complete_btn": "Complete Shopping",
+    "groups": {
+      "general": "General / Unassigned",
+      "manage_title": "Manage Stores",
+      "create_btn": "Create Group",
+      "rename": "Edit Store Group",
+      "delete": "Delete group",
+      "delete_confirm": "Delete \"{{name}}\"? Items will be moved to General.",
+      "name_placeholder": "Store or category name...",
+      "color_label": "Color",
+      "icon_label": "Icon",
+      "move_to": "Move to...",
+      "empty_group_drop_hint": "No items in this store yet. Drag items here or use \"Move to...\"."
+    },
+    "presets": {
+      "quick_add_title": "Quick Store Presets",
+      "lidl": "Lidl",
+      "kaufland": "Kaufland",
+      "billa": "Billa",
+      "fantastiko": "Fantastiko",
+      "market": "Market",
+      "pharmacy": "Pharmacy"
+    },
+    "complete_modal": {
+      "title": "Complete Shopping Trip",
+      "summary": "Total: {{total}} items ({{bought}} bought, {{unbought}} remaining). {{eligible}} checked catalog items eligible for Pantry.",
+      "add_catalog_to_pantry": "Add checked catalog items to Pantry",
+      "guest_pantry_note": "Sign in to sync catalog items to Pantry.",
+      "note_label": "Trip Note (optional)",
+      "note_placeholder": "e.g. Weekend groceries",
+      "amount_label": "Spent Amount (EUR, optional)",
+      "confirm_btn": "Archive & Clear List",
+      "success_toast": "Shopping trip archived! Active list cleared ({{added}} added to Pantry)."
+    },
+    "history": {
+      "search_placeholder": "Search history by date, store, note, or product...",
+      "readonly_badge": "Immutable Archive",
+      "empty": "No completed shopping trips archived yet.",
+      "no_matches": "No trips match your search.",
+      "bought_count": "{{bought}} / {{total}} bought",
+      "pantry_added_badge": "+{{count}} Pantry",
+      "total_spent": "{{amount}} EUR",
+      "copy_to_list": "Copy to new list",
+      "copied_toast": "Copied {{count}} items to your active shopping list.",
+      "status_bought": "Bought",
+      "status_unbought": "Unbought"
     }
   }
 }

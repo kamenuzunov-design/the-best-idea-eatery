@@ -47,7 +47,7 @@ export const TEMPLATES = [
     nameKey: 'appearance.templates.editorial_bistro.name',
     taglineKey: 'appearance.templates.editorial_bistro.tagline',
     descriptionKey: 'appearance.templates.editorial_bistro.description',
-    layoutStyle: 'editorial-masthead',
+    layoutStyle: 'editorial-header',
     fonts: {
       heading: 'Playfair Display',
       body: 'Inter',

@@ -89,10 +89,7 @@ const ManageAppearance = () => {
       : `'${selectedMeta.fonts.heading}', sans-serif`;
   const bodyFont = `'${selectedMeta.fonts.body}', sans-serif`;
 
-  const layoutLabelKey =
-    selectedMeta.id === 'editorial-bistro'
-      ? 'appearance.layout_editorial'
-      : 'appearance.layout_classic';
+  const layoutLabelKey = 'appearance.layout_classic';
 
   return (
     <div className="flex-1 flex flex-col w-full lg:max-w-[1200px] mx-auto lg:pt-5 bg-background-dark pb-24">
@@ -335,27 +332,48 @@ const ManageAppearance = () => {
             {/* Preview Shell Chrome */}
             {selectedMeta.id === 'editorial-bistro' ? (
               <div
-                className="px-4 py-3 border-b text-center space-y-2"
+                className="px-4 py-3 border-b flex items-center justify-between gap-3"
                 style={{ backgroundColor: palette.surface, borderColor: palette.border }}
               >
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-widest" style={{ color: palette.textMuted }}>
-                  <span>{t('appearance.preview_edition')}</span>
-                  <span>BG · EN</span>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="size-7 flex items-center justify-center material-symbols-outlined text-base border"
+                    style={{
+                      backgroundColor: palette.elevated,
+                      color: palette.primary,
+                      borderColor: palette.border,
+                      borderRadius: selectedMeta.radius.btn,
+                    }}
+                  >
+                    menu
+                  </span>
+                  <span
+                    className="size-7 flex items-center justify-center text-xs font-bold border"
+                    style={{
+                      backgroundColor: palette.primary,
+                      color: palette.onPrimary,
+                      borderColor: palette.border,
+                      borderRadius: selectedMeta.radius.btn,
+                    }}
+                  >
+                    EB
+                  </span>
+                  <span className="text-sm font-bold" style={{ fontFamily: headingFont, color: palette.text }}>
+                    {t('app.full_name')}
+                  </span>
                 </div>
-                <div
-                  className="text-lg sm:text-xl font-bold tracking-tight"
-                  style={{ fontFamily: headingFont, color: palette.text }}
-                >
-                  The Best Idea Eatery
-                </div>
-                <div
-                  className="flex items-center justify-center gap-4 pt-2 border-t text-[11px] font-semibold uppercase tracking-wider flex-wrap"
-                  style={{ borderColor: palette.border, color: palette.textMuted }}
-                >
+                <div className="flex items-center gap-3 text-xs font-semibold" style={{ color: palette.textMuted }}>
                   <span style={{ color: palette.primary }}>{t('nav.recipes')}</span>
-                  <span>{t('nav.pantry')}</span>
-                  <span>{t('nav.ai')}</span>
-                  <span>{t('nav.community')}</span>
+                  <span
+                    className="px-2.5 py-1 text-[11px] font-bold"
+                    style={{
+                      backgroundColor: palette.primary,
+                      color: palette.onPrimary,
+                      borderRadius: selectedMeta.radius.btn,
+                    }}
+                  >
+                    Chef AI
+                  </span>
                 </div>
               </div>
             ) : selectedMeta.id === 'fresh-market' ? (

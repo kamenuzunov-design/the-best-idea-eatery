@@ -35,11 +35,13 @@ src/
 │   ├── localeUtils.js # Многоезична помощ за локализация (BG, EN, ES, IT, FR, DE)
 │   ├── activityLogger.js # Логика за записване на системни действия
 │   ├── wineMatcher.js   # Интелигентен сомелиерски алгоритъм за винено съчетаване
+│   ├── shoppingListUtils.js # Нормализация, групи магазини, преместване и история за /shopping-list
 │   └── recipeMatcherEngine.js # Двигател за съпоставяне на съставки и килер (3 нива, Staples, ротация)
 ├── models/          # Дефиниции на модели/интерфейси (ако се използва TypeScript или JSDoc)
-├── pages/           # Компоненти, представляващи отделните страници (41 страници)
+├── pages/           # Компоненти, представляващи отделните страници (42 страници)
 │   ├── Home.jsx             # Начална страница (шаблон-адаптивни Hero и карти)
 │   ├── Pantry.jsx           # Управление на килера
+│   ├── ShoppingList.jsx     # Самостоятелен списък за пазаруване, Focus Mode и История
 │   ├── AIAssistant.jsx      # AI асистент
 │   ├── RecipeDetail.jsx     # Детайли за рецепта
 │   ├── AdminDashboard.jsx   # Контролен панел за администрация
@@ -63,7 +65,9 @@ src/
 ### Колекции (Предложени)
 
 1.  **`users`** (Имплементирана)
-    *   Съхранява вложена (nested) профилна информация за потребителите (`auth.email`, `profile.nickname`, `profile.location` {city_bg/en, country_bg/en}, `profile.bio_bg/en`, `status.level`, `preferences`).
+    *   Съхранява вложена (nested) профилна информация за потребителите (`auth.email`, `profile.nickname`, `profile.location` {city_bg/en, country_bg/en}, `profile.bio_bg/en`, `status.level`, `preferences`), както и активния списък за пазаруване (`shopping_list`) и конфигурираните магазини (`shopping_groups`, масив с гарантирана системна група `'general'`).
+    *   *Под-колекция `users/{uid}/pantry`:* Наличности на потребителя.
+    *   *Под-колекция `users/{uid}/shopping_history/{tripId}` (Имплементирана, строго непроменима):* Архивирани приключени пазарувания (`completedAt`, `note`, `totalAmount`, `currency: 'EUR'`, `addedToPantryCount`, `skippedNonCatalogCount`, `groupsSnapshot`, `itemsSnapshot`). В `firestore.rules`: `allow read, create, delete: if isOwnerOfDoc(userId) || isAdminOrOwner(); allow update: if false;`. За гости данните се пазят локално в `localStorage['shopping_list']`, `localStorage['shopping_groups']` и `localStorage['shopping_history']`.
 2.  **`recipes`** (Имплементирана)
     *   Съдържа детайли за рецептите (време за приготвяне, порции, стъпки, категории).
     *   Схема включва: `category_id` (водеща категория), `category_ids` (масив от всички избрани категории), `sub_category_id`, `calories_per_serving`, `ingredients` (списък от продукти или вложени рецепти `type: 'recipe'`, `recipe_id`, мерни единици, локализирани бележки), `needs_translation` (флаг за превод).
@@ -97,6 +101,10 @@ src/
 *   **Автентикация и Роли:** `AuthContext` управлява 5 потребителски роли: Гост, Потребител, Модератор, Администратор и Собственик (OWNER). Йерархията осигурява гранулиран контрол върху чувствителни модули като потребителски данни и архиви.
 *   **Интернационализация:** `i18next` управлява преводите. Преводите на интерфейса се зареждат локално, докато съдържанието генерирано от потребители (рецепти, съставки) се извлича от базата данни (Firestore).
 *   **Стилизация и CMS шаблони:** Tailwind CSS v4 (`@theme inline` в `src/index.css`) + CSS custom properties в `src/styles/templates.css` управляват динамично Тъмната и Светлата тема за 3 визуални шаблона (`artisan-gold`, `editorial-bistro`, `fresh-market`) без потребителски override на шаблона в профила.
+*   **Списък за пазаруване (`/shopping-list`) & `AppContext` разширения:**
+    *   `src/lib/shoppingListUtils.js` централизира `normalizeShoppingItem`, `normalizeShoppingList`, `normalizeShoppingGroups`, `moveItemInGroup`, `resolveCatalogIngredient`, `matchCatalogByExactName`, `buildHistoryTripPayload` и `copyTripItemsForActiveList` с пълна обратна съвместимост към `RecipeDetail.jsx`, `WeeklyMenuPlanner.jsx`, `WinePairing.jsx` и `AIIngredientsSearch.jsx`.
+    *   `AppContext.jsx` синхронизира `ingredientsList` (с `ensureIngredientsLoaded()`), `measurementsList`, `shoppingGroups`, `shoppingHistory`, нормализирания `shoppingList`/`setShoppingList` и предоставя `deleteShoppingGroup`, `addShoppingItemsToPantry` (пише единствено каталожни съставки в Килера с агрегиране и alias-aware `convertToTargetUnit`), `completeShoppingTrip` (архивира непроменим запис и изчиства активния списък) и `copyHistoryTripToShoppingList`.
+    *   **Точки за вход (Entry Points):** Drawer менютата (`DesktopHeader.jsx`, `Header.jsx`, `EditorialMobileShell.jsx`, `FreshMarketMobileNav.jsx`), мобилните долни навигации (`Navigation.jsx`, `EditorialMobileShell.jsx`, `FreshMarketMobileNav.jsx`) и компактната карта в `/saved` (`SavedRecipes.jsx`). Горната 1-редова лента в `DesktopHeader.jsx` остава непроменена (само `/` и логнат `/community`).
 *   **Оптимизация на ресурси:** Използва се `Canvas API` (`imageUtils.js`) за автоматично мащабиране на изображенията на клиента преди качване в Storage.
 *   **Таксономия:** Статични JSON-базирани структури (`src/data/`) за Кухни и Категории рецепти, които осигуряват консистентност в цялото приложение.
 
@@ -178,7 +186,7 @@ src/
 3. **Многошаблонна Shell архитектура (`src/components/shells/`):**
    * `AppShell.jsx` обвива маршрутите в `src/App.jsx`, рендерира `<GDPRConsent />` и `<AdBanner />`, и избира активния Desktop/Mobile интерфейс според `templateId`:
      * `artisan-gold`: `Header.jsx` + `Navigation.jsx` (Mobile) / `DesktopHeader.jsx` + `DesktopFooter.jsx` (Desktop).
-     * `editorial-bistro`: `EditorialMobileShell.jsx` (Mobile) / `EditorialDesktopHeader.jsx` + `DesktopFooter.jsx` (Desktop) с центриран Masthead, редакционна навигационна лента и `1px` разделители.
+     * `editorial-bistro`: `EditorialMobileShell.jsx` (Mobile с лого и минималистична лента) / Desktop с единния `DesktopHeader` (1-редов хедър + лого + Drawer) и `<DesktopFooter />` (`EditorialDesktopHeader.jsx` вече не се използва в `AppShell.jsx`).
      * `fresh-market`: `FreshMarketMobileNav.jsx` (Mobile с плаваща „Island“ долна лента) / Desktop с единния `DesktopHeader` (1-редов хедър + Drawer) и `<DesktopFooter />` (страничното меню `FreshMarketSidebarLayout.jsx` вече не се използва).
 
 ## Модел на потока на данните (Data Flow)

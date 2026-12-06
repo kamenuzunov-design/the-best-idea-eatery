@@ -5,6 +5,7 @@ import { collection, doc, onSnapshot, updateDoc, arrayUnion, arrayRemove } from 
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { ROLES, canDeleteContentByRank, hasHigherRole } from '../constants/roles';
 import { resizeImage, getRecipeImageUrl } from '../lib/imageUtils';
 import { getLocalizedField } from '../lib/localeUtils';
@@ -101,6 +102,10 @@ const GourmetCommunity = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { t, i18n } = useTranslation();
   const { user, isAdmin, isOwner, awardPoints } = useAuth();
+  const { templateId } = useTheme();
+  const containerLayoutClass = templateId === 'artisan-gold'
+    ? 'lg:max-w-[1000px] lg:px-12'
+    : 'lg:max-w-[1200px] lg:px-8 xl:px-10';
 
   const currentLang = ['bg', 'en', 'es', 'it', 'fr', 'de'].includes(i18n.language) ? i18n.language : 'bg';
   const isGuest = !user || user.role === ROLES.GUEST;
@@ -1024,7 +1029,7 @@ const GourmetCommunity = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full lg:max-w-[800px] mx-auto flex-col bg-background-dark font-display pb-32 lg:pb-8 overflow-x-hidden">
+    <div className={`relative flex min-h-screen w-full ${containerLayoutClass} mx-auto flex-col bg-background-dark font-display pb-32 lg:pb-8 overflow-x-hidden`}>
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[90] bg-primary text-background-dark font-extrabold text-xs px-4 py-2.5 rounded-full shadow-lg shadow-primary/35 flex items-center gap-2 animate-bounce">

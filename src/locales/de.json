@@ -34,7 +34,9 @@
       "it": "Italiano",
       "fr": "Français",
       "de": "Deutsch"
-    }
+    },
+    "light_mode": "Heller Modus",
+    "dark_mode": "Dunkler Modus"
   },
   "nav": {
     "recipes": "Rezepte",
@@ -53,7 +55,9 @@
     "guest_user": "Gast",
     "not_logged_in": "Nicht angemeldet",
     "events": "Events",
-    "community": "Community"
+    "community": "Community",
+    "shopping_list": "Einkaufsliste",
+    "shopping_list_short": "Einkauf"
   },
   "desktop_nav": {
     "weekly_planner": "Wochenmenü",
@@ -395,7 +399,7 @@
     "scan_receipt_btn": "Kassenbon scannen",
     "select_all_btn": "Alle auswählen",
     "deselect_all_btn": "Auswahl aufheben",
-    "move_to_pantry_hint": "Gekaufte Produkte in die Vorratskammer verschieben:",
+    "move_to_pantry_hint": "Sie haben {{count}} gekaufte Produkte markiert. Verschieben Sie sie direkt in Ihre Vorratskammer!",
     "move_to_pantry_btn": "In die Vorratskammer",
     "moving_to_pantry": "Wird verschoben...",
     "moved_to_pantry_success": "{{count}} Produkte in die Vorratskammer verschoben!",
@@ -414,7 +418,10 @@
       "oz": "oz",
       "fl_oz": "fl. oz.",
       "lb": "lb"
-    }
+    },
+    "open_shopping_list_btn": "Einkaufsliste öffnen",
+    "shopping_card_empty": "Ihre Einkaufsliste ist leer.",
+    "shopping_card_summary": "{{total}} Artikel ({{remaining}} übrig)"
   },
   "gdpr": {
     "title": "Ihre Privatsphäre",
@@ -2477,6 +2484,95 @@
       "bento_ai_desc": "Persönliche Rezeptideen aus Ihren Zutaten",
       "open_pantry": "Zur Vorratskammer",
       "open_ai": "AI fragen"
+    }
+  },
+  "roles": {
+    "guest": "Gast"
+  },
+  "shopping_list": {
+    "title": "Einkaufsliste",
+    "subtitle": "Nach Geschäften sortieren, bequem einkaufen und mit der Vorratskammer synchronisieren",
+    "active_tab": "Aktuelle Liste",
+    "history_tab": "Verlauf",
+    "focus_mode_btn": "Einkaufsmodus",
+    "exit_focus_mode": "Beenden",
+    "progress_label": "{{bought}} / {{total}} gekauft ({{percent}}%)",
+    "filter_all": "Alle",
+    "filter_remaining": "Zu kaufen",
+    "focus_all_done": "Alle Artikel in dieser Ansicht sind abgehakt!",
+    "add_placeholder": "Produkt hinzufügen (z. B. Tomaten, Spülmittel...)",
+    "qty_placeholder": "Menge",
+    "note_placeholder": "Optionale Notiz (Marke, Reifegrad...)",
+    "add_btn": "Hinzufügen",
+    "badge_catalog": "Katalog",
+    "badge_freeform": "Freies Produkt",
+    "select_store": "Geschäft",
+    "empty_hint": "Fügen Sie oben Produkte hinzu oder übernehmen Sie fehlende Zutaten direkt aus einem Rezept.",
+    "edit": "Bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "move_up": "Nach oben",
+    "move_down": "Nach unten",
+    "drag_hint": "Ziehen zum Sortieren oder Verschieben",
+    "select_all": "Alle auswählen",
+    "deselect_all": "Auswahl aufheben",
+    "clear_list": "Liste leeren",
+    "confirm_clear": "Alle Artikel aus der Einkaufsliste entfernen?",
+    "scan_receipt": "Kassenbon scannen",
+    "add_to_pantry_btn": "In Vorratskammer ({{count}})",
+    "adding_to_pantry": "Wird hinzugefügt...",
+    "pantry_result_added_only": "{{added}} Katalogartikel zur Vorratskammer hinzugefügt.",
+    "pantry_result_mixed": "{{added}} Katalogartikel zur Vorratskammer hinzugefügt. {{skipped}} Nicht-Katalogartikel übersprungen.",
+    "pantry_result_none": "Keine Katalogartikel zum Hinzufügen. {{skipped}} Nicht-Katalogartikel übersprungen.",
+    "pantry_requires_login": "Melden Sie sich an, um Katalogartikel direkt in Ihrer Vorratskammer zu speichern.",
+    "open_pantry": "Vorratskammer öffnen",
+    "complete_btn": "Einkauf abschließen",
+    "groups": {
+      "general": "Allgemein / Nicht zugeordnet",
+      "manage_title": "Geschäfte verwalten",
+      "create_btn": "Gruppe erstellen",
+      "rename": "Geschäftsgruppe bearbeiten",
+      "delete": "Gruppe löschen",
+      "delete_confirm": "„{{name}}“ löschen? Artikel werden nach Allgemein verschoben.",
+      "name_placeholder": "Name des Geschäfts oder der Kategorie...",
+      "color_label": "Farbe",
+      "icon_label": "Symbol",
+      "move_to": "Verschieben nach...",
+      "empty_group_drop_hint": "Noch keine Artikel in diesem Geschäft. Ziehen Sie Artikel hierher oder nutzen Sie „Verschieben nach...“."
+    },
+    "presets": {
+      "quick_add_title": "Schnellvorlagen",
+      "lidl": "Lidl",
+      "kaufland": "Kaufland",
+      "billa": "Billa",
+      "fantastiko": "Fantastiko",
+      "market": "Markt",
+      "pharmacy": "Apotheke"
+    },
+    "complete_modal": {
+      "title": "Einkauf abschließen",
+      "summary": "Gesamt: {{total}} Artikel ({{bought}} gekauft, {{unbought}} offen). {{eligible}} abgehakte Katalogartikel für die Vorratskammer bereit.",
+      "add_catalog_to_pantry": "Abgehakte Katalogartikel zur Vorratskammer hinzufügen",
+      "guest_pantry_note": "Melden Sie sich an, um Katalogartikel mit der Vorratskammer zu synchronisieren.",
+      "note_label": "Einkaufsnotiz (optional)",
+      "note_placeholder": "z. B. Wocheneinkauf",
+      "amount_label": "Ausgegebener Betrag (EUR, optional)",
+      "confirm_btn": "Archivieren & leeren",
+      "success_toast": "Einkauf archiviert! Aktuelle Liste geleert ({{added}} zur Vorratskammer hinzugefügt)."
+    },
+    "history": {
+      "search_placeholder": "Verlauf nach Datum, Geschäft, Notiz oder Produkt durchsuchen...",
+      "readonly_badge": "Unveränderliches Archiv",
+      "empty": "Noch keine abgeschlossenen Einkäufe archiviert.",
+      "no_matches": "Keine Einkäufe entsprechen Ihrer Suche.",
+      "bought_count": "{{bought}} / {{total}} gekauft",
+      "pantry_added_badge": "+{{count}} Vorratskammer",
+      "total_spent": "{{amount}} €",
+      "copy_to_list": "In neue Liste kopieren",
+      "copied_toast": "{{count}} Artikel in Ihre aktuelle Einkaufsliste kopiert.",
+      "status_bought": "Gekauft",
+      "status_unbought": "Nicht gekauft"
     }
   }
 }

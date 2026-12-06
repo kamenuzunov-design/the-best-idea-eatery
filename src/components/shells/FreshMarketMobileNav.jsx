@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useAppContext } from '../../context/AppContext';
 import { ROLES } from '../../constants/roles';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '../../lib/localeUtils';
 import NotificationCenter from '../NotificationCenter';
@@ -29,6 +30,7 @@ const FreshMarketMobileNav = () => {
   const navigate = useNavigate();
   const { user, isGuest } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  const { shoppingList = [] } = useAppContext() || {};
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -225,6 +227,7 @@ const FreshMarketMobileNav = () => {
               {[
                 { to: '/', icon: 'home', label: t('nav.recipes'), exact: true },
                 { to: '/pantry', icon: 'kitchen', label: t('nav.pantry') },
+                { to: '/shopping-list', icon: 'shopping_cart', label: t('nav.shopping_list', 'Shopping List'), badge: shoppingList.length },
                 { to: '/scanner', icon: 'qr_code_scanner', label: t('nav.scanner') },
                 { to: '/saved', icon: 'bookmark', label: t('nav.saved') },
                 { to: '/ai-assistant', icon: 'smart_toy', label: t('nav.ai') },
@@ -245,15 +248,32 @@ const FreshMarketMobileNav = () => {
                   end={Boolean(item.exact)}
                   onClick={closeMenu}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-bold transition-all ${
+                    `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-full text-xs font-bold transition-all ${
                       isActive
                         ? 'bg-primary text-on-primary shadow-md shadow-primary/20'
                         : 'text-brand-cream hover:bg-primary/10 hover:text-primary'
                     }`
                   }
                 >
-                  <span className="material-symbols-outlined text-lg">{item.icon}</span>
-                  <span>{item.label}</span>
+                  {({ isActive }) => (
+                    <>
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span className="material-symbols-outlined text-lg shrink-0">{item.icon}</span>
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {item.badge > 0 && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                            isActive
+                              ? 'bg-background-dark/20 text-on-primary'
+                              : 'bg-primary/15 text-primary border border-primary/30'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
                 </NavLink>
               ))}
 
@@ -358,8 +378,8 @@ const FreshMarketMobileNav = () => {
       )}
 
       {/* Floating Island Bottom Navigation Bar */}
-      <nav className="lg:hidden fixed bottom-3 inset-x-3 z-50 max-w-[calc(28rem-1.5rem)] mx-auto rounded-full shadow-xl border border-brand-border bg-surface-dark/95 backdrop-blur-xl px-3 py-2">
-        <div className="flex items-center justify-between gap-1">
+      <nav className="lg:hidden fixed bottom-3 inset-x-2 sm:inset-x-3 z-50 max-w-[calc(28rem-1.5rem)] mx-auto rounded-full shadow-xl border border-brand-border bg-surface-dark/95 backdrop-blur-xl px-2 sm:px-3 py-2">
+        <div className="flex items-center justify-between gap-0.5 sm:gap-1">
           <NavLink
             to="/"
             end
@@ -371,7 +391,7 @@ const FreshMarketMobileNav = () => {
             }
           >
             <span className="material-symbols-outlined text-xl">home</span>
-            <span className="text-[9px] font-extrabold truncate max-w-full">{t('nav.recipes')}</span>
+            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">{t('nav.recipes')}</span>
           </NavLink>
 
           <NavLink
@@ -384,7 +404,7 @@ const FreshMarketMobileNav = () => {
             }
           >
             <span className="material-symbols-outlined text-xl">kitchen</span>
-            <span className="text-[9px] font-extrabold truncate max-w-full">{t('nav.pantry')}</span>
+            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">{t('nav.pantry')}</span>
           </NavLink>
 
           <NavLink
@@ -392,9 +412,31 @@ const FreshMarketMobileNav = () => {
             onClick={scrollToTop}
             title={t('nav.scanner')}
             aria-label={t('nav.scanner')}
-            className="shrink-0 -mt-5 px-4 py-3 rounded-full bg-primary hover:bg-brand-amberHover text-on-primary shadow-lg shadow-primary/35 border-2 border-surface-dark flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+            className="shrink-0 -mt-5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-full bg-primary hover:bg-brand-amberHover text-on-primary shadow-lg shadow-primary/35 border-2 border-surface-dark flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
           >
             <span className="material-symbols-outlined text-2xl font-bold">qr_code_scanner</span>
+          </NavLink>
+
+          <NavLink
+            to="/shopping-list"
+            onClick={scrollToTop}
+            className={({ isActive }) =>
+              `flex flex-col items-center gap-0.5 min-w-0 flex-1 py-1 rounded-full transition-colors ${
+                isActive ? 'text-primary' : 'text-brand-muted hover:text-primary'
+              }`
+            }
+          >
+            <span className="relative inline-flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">shopping_cart</span>
+              {shoppingList.length > 0 && (
+                <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-primary text-on-primary text-[8px] font-black flex items-center justify-center leading-none shadow-sm">
+                  {shoppingList.length > 99 ? '99+' : shoppingList.length}
+                </span>
+              )}
+            </span>
+            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">
+              {t('nav.shopping_list_short', 'Shop')}
+            </span>
           </NavLink>
 
           <NavLink
@@ -407,7 +449,7 @@ const FreshMarketMobileNav = () => {
             }
           >
             <span className="material-symbols-outlined text-xl">bookmark</span>
-            <span className="text-[9px] font-extrabold truncate max-w-full">{t('nav.saved')}</span>
+            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">{t('nav.saved')}</span>
           </NavLink>
 
           <NavLink
@@ -422,7 +464,7 @@ const FreshMarketMobileNav = () => {
             <span className="material-symbols-outlined text-xl">
               {isGuest ? 'login' : 'person'}
             </span>
-            <span className="text-[9px] font-extrabold truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">
               {isGuest ? t('nav.login') : t('nav.profile')}
             </span>
           </NavLink>

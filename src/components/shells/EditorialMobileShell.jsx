@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useAppContext } from '../../context/AppContext';
 import { ROLES } from '../../constants/roles';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '../../lib/localeUtils';
 import NotificationCenter from '../NotificationCenter';
@@ -29,6 +30,7 @@ const EditorialMobileShell = ({ children = null }) => {
   const navigate = useNavigate();
   const { user, isGuest } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  const { shoppingList = [] } = useAppContext() || {};
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -94,14 +96,21 @@ const EditorialMobileShell = ({ children = null }) => {
             navigate('/');
             scrollToTop();
           }}
-          className="flex flex-col items-center flex-1 min-w-0 px-1 cursor-pointer"
+          className="flex items-center justify-center gap-2 flex-1 min-w-0 px-1 cursor-pointer"
         >
-          <h1 className="font-heading text-lg font-bold tracking-tight text-slate-100 leading-tight truncate max-w-full">
-            {t('app.title')}
-          </h1>
-          <p className="text-[9px] uppercase tracking-[0.2em] text-brand-muted font-semibold truncate max-w-full">
-            {t('shells.editorial.edition_label')}
-          </p>
+          <img
+            src="/favicon.png"
+            alt={t('app.full_name')}
+            className="size-6 object-cover border border-brand-border shrink-0"
+          />
+          <div className="flex flex-col items-start min-w-0">
+            <h1 className="font-heading text-lg font-bold tracking-tight text-slate-100 leading-tight truncate max-w-full">
+              {t('app.title')}
+            </h1>
+            <p className="text-[9px] uppercase tracking-[0.2em] text-brand-muted font-semibold truncate max-w-full">
+              {t('shells.editorial.edition_label')}
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -226,6 +235,7 @@ const EditorialMobileShell = ({ children = null }) => {
               {[
                 { to: '/', icon: 'home', label: t('nav.recipes'), exact: true },
                 { to: '/pantry', icon: 'kitchen', label: t('nav.pantry') },
+                { to: '/shopping-list', icon: 'shopping_cart', label: t('nav.shopping_list', 'Shopping List'), badge: shoppingList.length },
                 { to: '/scanner', icon: 'qr_code_scanner', label: t('nav.scanner') },
                 { to: '/saved', icon: 'bookmark', label: t('nav.saved') },
                 { to: '/ai-assistant', icon: 'smart_toy', label: t('nav.ai') },
@@ -246,15 +256,22 @@ const EditorialMobileShell = ({ children = null }) => {
                   end={Boolean(item.exact)}
                   onClick={closeMenu}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-none border-l-2 text-xs font-semibold transition-colors ${
+                    `flex items-center justify-between gap-3 px-3 py-2.5 rounded-none border-l-2 text-xs font-semibold transition-colors ${
                       isActive
                         ? 'border-primary bg-primary/10 text-primary font-bold'
                         : 'border-transparent text-brand-cream hover:bg-primary/5 hover:text-primary'
                     }`
                   }
                 >
-                  <span className="material-symbols-outlined text-lg">{item.icon}</span>
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span className="material-symbols-outlined text-lg shrink-0">{item.icon}</span>
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.badge > 0 && (
+                    <span className="px-2 py-0.5 rounded-none bg-primary/15 text-primary border border-primary/30 text-[10px] font-bold shrink-0">
+                      {item.badge}
+                    </span>
+                  )}
                 </NavLink>
               ))}
 
@@ -362,19 +379,19 @@ const EditorialMobileShell = ({ children = null }) => {
 
       {/* Clean Crisp Editorial Bottom Navigation Bar */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-dark border-t border-brand-border rounded-none max-w-md mx-auto">
-        <div className="grid grid-cols-5 divide-x divide-brand-border">
+        <div className="grid grid-cols-6 divide-x divide-brand-border">
           <NavLink
             to="/"
             end
             onClick={scrollToTop}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 min-w-0 transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
                 isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
               }`
             }
           >
             <span className="material-symbols-outlined text-xl">home</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {t('nav.recipes')}
             </span>
           </NavLink>
@@ -383,13 +400,13 @@ const EditorialMobileShell = ({ children = null }) => {
             to="/pantry"
             onClick={scrollToTop}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 min-w-0 transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
                 isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
               }`
             }
           >
             <span className="material-symbols-outlined text-xl">kitchen</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {t('nav.pantry')}
             </span>
           </NavLink>
@@ -399,7 +416,7 @@ const EditorialMobileShell = ({ children = null }) => {
             onClick={scrollToTop}
             title={t('nav.scanner')}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 min-w-0 transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
                 isActive
                   ? 'bg-primary text-on-primary'
                   : 'text-primary bg-primary/5 hover:bg-primary/15'
@@ -407,8 +424,30 @@ const EditorialMobileShell = ({ children = null }) => {
             }
           >
             <span className="material-symbols-outlined text-xl">qr_code_scanner</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {t('nav.scanner')}
+            </span>
+          </NavLink>
+
+          <NavLink
+            to="/shopping-list"
+            onClick={scrollToTop}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
+                isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
+              }`
+            }
+          >
+            <span className="relative inline-flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">shopping_cart</span>
+              {shoppingList.length > 0 && (
+                <span className="absolute -top-1 -right-2 min-w-[14px] h-3.5 px-1 bg-primary text-on-primary text-[8px] font-black flex items-center justify-center leading-none">
+                  {shoppingList.length > 99 ? '99+' : shoppingList.length}
+                </span>
+              )}
+            </span>
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
+              {t('nav.shopping_list_short', 'Shop')}
             </span>
           </NavLink>
 
@@ -416,13 +455,13 @@ const EditorialMobileShell = ({ children = null }) => {
             to="/saved"
             onClick={scrollToTop}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 min-w-0 transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
                 isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
               }`
             }
           >
             <span className="material-symbols-outlined text-xl">bookmark</span>
-            <span className="text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {t('nav.saved')}
             </span>
           </NavLink>
@@ -431,7 +470,7 @@ const EditorialMobileShell = ({ children = null }) => {
             to={isGuest ? '/login' : '/profile'}
             onClick={scrollToTop}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-1 min-w-0 transition-colors ${
+              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
                 isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
               }`
             }
@@ -439,7 +478,7 @@ const EditorialMobileShell = ({ children = null }) => {
             <span className="material-symbols-outlined text-xl">
               {isGuest ? 'login' : 'person'}
             </span>
-            <span className="text-[9px] font-bold uppercase tracking-wider truncate max-w-full">
+            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {isGuest ? t('nav.login') : t('nav.profile')}
             </span>
           </NavLink>

@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useAppContext } from '../context/AppContext';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '../lib/localeUtils';
 import NotificationCenter from './NotificationCenter';
 
@@ -28,6 +29,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { user, isGuest } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  const { shoppingList = [] } = useAppContext() || {};
   const userAvatar = !isGuest ? (user?.profile?.avatar || user?.photoURL || user?.avatar || '') : '';
   const userInitial = isGuest
     ? 'G'
@@ -242,6 +244,34 @@ const Header = () => {
               >
                 <span className="material-symbols-outlined text-xl">kitchen</span>
                 <span>{t('nav.pantry')}</span>
+              </NavLink>
+
+              <NavLink 
+                to="/shopping-list" 
+                onClick={closeMenu}
+                className={({ isActive }) => `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all ${
+                  isActive ? 'bg-primary text-on-primary shadow-md shadow-primary/20' : 'text-slate-200 hover:bg-primary/10'
+                }`}
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="flex items-center gap-3 min-w-0">
+                      <span className="material-symbols-outlined text-xl shrink-0">shopping_cart</span>
+                      <span className="truncate">{t('nav.shopping_list', 'Shopping List')}</span>
+                    </span>
+                    {shoppingList.length > 0 && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                          isActive
+                            ? 'bg-background-dark/20 text-on-primary'
+                            : 'bg-primary/15 text-primary border border-primary/30'
+                        }`}
+                      >
+                        {shoppingList.length}
+                      </span>
+                    )}
+                  </>
+                )}
               </NavLink>
 
               <NavLink 

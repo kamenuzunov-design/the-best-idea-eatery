@@ -6,7 +6,6 @@ import Header from '../Header';
 import Navigation from '../Navigation';
 import DesktopHeader from '../DesktopHeader';
 import DesktopFooter from '../DesktopFooter';
-import EditorialDesktopHeader from './EditorialDesktopHeader';
 import EditorialMobileShell from './EditorialMobileShell';
 import FreshMarketMobileNav from './FreshMarketMobileNav';
 
@@ -15,10 +14,10 @@ const AppShell = ({ children }) => {
 
   if (templateId === 'editorial-bistro') {
     return (
-      <div className="relative flex min-h-screen w-full flex-col overflow-x-clip max-w-md lg:max-w-[1360px] mx-auto border-x border-brand-border pb-20 lg:pb-0 bg-background-dark">
+      <div className="relative flex min-h-screen w-full flex-col overflow-x-clip max-w-md lg:max-w-[1440px] mx-auto shadow-2xl border-x border-brand-border pb-20 lg:pb-0 bg-background-dark">
         <GDPRConsent />
-        <div className="hidden lg:block relative z-50">
-          <EditorialDesktopHeader />
+        <div className="hidden lg:block sticky top-0 z-50">
+          <DesktopHeader />
         </div>
         <EditorialMobileShell>
           <main className="flex-1 w-full min-w-0 flex flex-col">

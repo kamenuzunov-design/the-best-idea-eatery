@@ -15,6 +15,7 @@ const Login = lazy(() => import('./pages/Login'));
 const Pantry = lazy(() => import('./pages/Pantry'));
 const AIAssistant = lazy(() => import('./pages/AIAssistant'));
 const SavedRecipes = lazy(() => import('./pages/SavedRecipes'));
+const ShoppingList = lazy(() => import('./pages/ShoppingList'));
 const ProfileSettings = lazy(() => import('./pages/ProfileSettings'));
 const EditProfile = lazy(() => import('./pages/EditProfile'));
 const RecipeDetail = lazy(() => import('./pages/RecipeDetail'));
@@ -90,6 +91,7 @@ function App() {
               </ProtectedRoute>
             } />
             <Route path="/seasonal" element={<SeasonalMenu />} />
+            <Route path="/shopping-list" element={<ShoppingList />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             

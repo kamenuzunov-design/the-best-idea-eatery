@@ -3,6 +3,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useAppContext } from '../context/AppContext';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES } from '../lib/localeUtils';
 import NotificationCenter from './NotificationCenter';
 
@@ -29,6 +30,7 @@ const DesktopHeader = () => {
   const location = useLocation();
   const { user, isGuest } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  const { shoppingList = [] } = useAppContext() || {};
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -80,15 +82,17 @@ const DesktopHeader = () => {
     scrollToTop();
   }, [scrollToTop]);
 
-  // Primary 1-click link in the 1-row desktop bar (only Recipes; all other sections live in the Drawer)
+  // Primary 1-click links in the 1-row desktop bar (Recipes + Community when logged in; all other sections live in the Drawer)
   const primaryNavLinks = [
-    { path: '/', label: t('nav.recipes', 'Рецепти'), icon: 'restaurant_menu', exact: true }
+    { path: '/', label: t('nav.recipes', 'Рецепти'), icon: 'restaurant_menu', exact: true },
+    ...(!isGuest ? [{ path: '/community', label: t('nav.community', 'Общност'), icon: 'groups' }] : [])
   ];
 
   // Full list of all sections inside the Drawer
   const drawerLinks = [
     { path: '/', label: t('nav.recipes', 'Рецепти'), icon: 'restaurant_menu', exact: true },
     { path: '/pantry', label: t('nav.pantry', 'Килер'), icon: 'kitchen' },
+    { path: '/shopping-list', label: t('nav.shopping_list', 'Shopping List'), icon: 'shopping_cart', badge: shoppingList.length },
     { path: '/scanner', label: t('nav.scanner', 'Скенер за продукти'), icon: 'qr_code_scanner' },
     { path: '/saved', label: t('nav.saved', 'Запазени'), icon: 'bookmark' },
     { path: '/events', label: t('nav.events', 'Събития'), icon: 'event' },
@@ -145,8 +149,8 @@ const DesktopHeader = () => {
             </div>
           </div>
 
-          {/* Center: Clean 1-Row Primary Links (5 key actions) */}
-          <nav className="flex items-center gap-1 xl:gap-1.5 min-w-0">
+          {/* Center: Clean 1-Row Primary Links (equal-width buttons) */}
+          <nav className="grid auto-cols-fr grid-flow-col items-center gap-1.5 xl:gap-2 min-w-0">
             {primaryNavLinks.map((item) => {
               const targetMatch = item.matchPath || item.path;
               const isActive = item.exact
@@ -159,7 +163,7 @@ const DesktopHeader = () => {
                     key={item.path}
                     to={item.path}
                     onClick={scrollToTop}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-extrabold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-extrabold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
                         ? 'bg-brand-amber text-brand-charcoal shadow-sm'
                         : 'bg-brand-amber/15 text-brand-amber border border-brand-amber/35 hover:bg-brand-amber hover:text-brand-charcoal'
@@ -176,7 +180,7 @@ const DesktopHeader = () => {
                   key={item.path}
                   to={item.path}
                   onClick={scrollToTop}
-                  className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl font-bold text-xs transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl font-bold text-xs transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-brand-amber text-brand-charcoal shadow-sm'
                       : 'text-brand-cream hover:text-brand-amber hover:bg-brand-surface'
@@ -391,12 +395,29 @@ const DesktopHeader = () => {
                   to={item.path}
                   end={Boolean(item.exact)}
                   onClick={closeDrawer}
-                  className={({ isActive }) => `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all ${
-                    isActive ? 'bg-primary text-background-dark shadow-md shadow-primary/20' : 'text-slate-200 hover:bg-primary/10'
+                  className={({ isActive }) => `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all ${
+                    isActive ? 'bg-primary text-on-primary shadow-md shadow-primary/20' : 'text-slate-200 hover:bg-primary/10'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-xl">{item.icon}</span>
-                  <span>{item.label}</span>
+                  {({ isActive }) => (
+                    <>
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span className="material-symbols-outlined text-xl shrink-0">{item.icon}</span>
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {item.badge > 0 && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                            isActive
+                              ? 'bg-background-dark/20 text-on-primary'
+                              : 'bg-primary/15 text-primary border border-primary/30'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
                 </NavLink>
               ))}
 
