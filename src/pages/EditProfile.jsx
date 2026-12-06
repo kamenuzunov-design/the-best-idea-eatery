@@ -398,7 +398,7 @@ const EditProfile = () => {
               onClick={() => setActiveTab('profile')}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'profile' 
-                  ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-md' 
+                  ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-md' 
                   : 'bg-surface-dark/80 text-slate-200 border border-primary/20 hover:border-primary/50 hover:text-primary'
               }`}
             >
@@ -410,7 +410,7 @@ const EditProfile = () => {
               onClick={() => setActiveTab('preferences')}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'preferences' 
-                  ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-md' 
+                  ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-md' 
                   : 'bg-surface-dark/80 text-slate-200 border border-primary/20 hover:border-primary/50 hover:text-primary'
               }`}
             >
@@ -444,7 +444,7 @@ const EditProfile = () => {
                       }
                     }}
                   />
-                  <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-primary shadow-[0_0_30px_rgba(212,175,53,0.3)] flex items-center justify-center bg-primary/10 overflow-hidden">
+                  <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-primary shadow-lg shadow-primary/25 flex items-center justify-center bg-primary/10 overflow-hidden">
                     {imagePreview ? (
                       <img src={imagePreview} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
@@ -553,7 +553,7 @@ const EditProfile = () => {
                     <div
                       onClick={() => setShowLocation(v => !v)}
                       className={`w-10 h-5 rounded-full relative transition-colors cursor-pointer ${
-                        showLocation ? 'bg-gradient-to-r from-primary to-[#b8860b]' : 'bg-slate-700'
+                        showLocation ? 'bg-gradient-to-r from-primary to-primary-dark' : 'bg-brand-surfaceMuted'
                       }`}
                     >
                       <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${
@@ -638,7 +638,7 @@ const EditProfile = () => {
                   <span className="material-symbols-outlined text-sm text-primary">language</span>
                   {t('profile.edit.preferred_language')}
                 </label>
-                <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2">
                   {SUPPORTED_LANGUAGES.map((code) => {
                     const meta = LANGUAGE_LABELS[code] || { name: code.toUpperCase() };
                     const isSelected = preferredLanguage === code;
@@ -836,7 +836,7 @@ const EditProfile = () => {
               <div className="pt-4 border-t border-primary/10">
                 <label className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl cursor-pointer group hover:bg-primary/10 transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className={`size-10 rounded-full flex items-center justify-center transition-all ${pantryActive ? 'bg-primary text-background-dark shadow-lg shadow-primary/30' : 'bg-slate-700 text-slate-400'}`}>
+                    <div className={`size-10 rounded-full flex items-center justify-center transition-all ${pantryActive ? 'bg-primary text-background-dark shadow-lg shadow-primary/30' : 'bg-brand-surfaceMuted text-slate-400'}`}>
                       <span className="material-symbols-outlined">kitchen</span>
                     </div>
                     <div>
@@ -847,7 +847,7 @@ const EditProfile = () => {
                   <div
                     onClick={(e) => { e.preventDefault(); setPantryActive(v => !v); }}
                     className={`w-12 h-6 rounded-full relative transition-all ${
-                      pantryActive ? 'bg-gradient-to-r from-primary to-[#b8860b]' : 'bg-slate-700'
+                      pantryActive ? 'bg-gradient-to-r from-primary to-primary-dark' : 'bg-brand-surfaceMuted'
                     }`}
                   >
                     <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow-md transition-all ${
@@ -860,7 +860,7 @@ const EditProfile = () => {
           )}
 
           <div className="pt-6">
-            <button disabled={loading} type="submit" className="w-full h-14 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-lg rounded-xl shadow-[0_10px_30px_rgba(212,175,53,0.3)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100">
+            <button disabled={loading} type="submit" className="w-full h-14 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-lg rounded-xl shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100">
               {loading ? (
                 <span className="material-symbols-outlined animate-spin">refresh</span>
               ) : (

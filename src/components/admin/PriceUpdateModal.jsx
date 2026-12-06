@@ -167,7 +167,7 @@ const PriceUpdateModal = ({ isOpen, onClose, initialIngredients = null }) => {
           ) : (
             <>
               {/* Last Update Status Banner */}
-              <div className="px-3.5 py-2.5 rounded-2xl bg-background-dark/40 border border-primary/15 flex items-center justify-between gap-2 text-xs">
+              <div className="px-3.5 py-2.5 rounded-2xl bg-background-dark/40 border border-primary/15 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-slate-400 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-sm text-primary">history</span>
                   <span>{t('price_updater.last_updated_label', 'Последна актуализация:')}</span>
@@ -313,7 +313,7 @@ const PriceUpdateModal = ({ isOpen, onClose, initialIngredients = null }) => {
               type="button"
               disabled={loadingList || targetCount === 0}
               onClick={handleStart}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-md hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-md hover:brightness-110 hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100"
             >
               <span className="material-symbols-outlined text-base">auto_awesome</span>
               <span>{t('price_updater.start_btn', 'Актуализирай цени')}</span>

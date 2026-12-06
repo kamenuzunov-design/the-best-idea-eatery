@@ -158,7 +158,7 @@ const Login = () => {
       <div className="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
         <div className="text-center space-y-4">
           <div className="flex justify-center mb-6">
-            <div className="w-20 h-20 bg-gradient-to-br from-primary/20 to-primary/5 rounded-full flex items-center justify-center border border-primary/30 shadow-[0_0_30px_rgba(212,175,53,0.2)]">
+            <div className="w-20 h-20 bg-gradient-to-br from-primary/20 to-primary/5 rounded-full flex items-center justify-center border border-primary/30 shadow-lg shadow-primary/25">
               <span className="material-symbols-outlined text-primary text-5xl">restaurant</span>
             </div>
           </div>
@@ -190,7 +190,7 @@ const Login = () => {
                   autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-600 text-slate-100 shadow-inner" 
+                  className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-brand-muted text-slate-100 shadow-inner" 
                   placeholder={t('auth.placeholders.enter_name')} 
                   type="text"
                   required={!isLogin}
@@ -203,7 +203,7 @@ const Login = () => {
                 <label className="text-xs font-bold px-1 text-slate-400 uppercase tracking-widest">
                   {t('auth.labels.preferred_language')}
                 </label>
-                <div className="grid grid-cols-5 gap-1.5">
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                   {SUPPORTED_LANGUAGES.map((code) => {
                     const meta = LANGUAGE_LABELS[code] || { name: code.toUpperCase() };
                     const isSelected = preferredLanguage === code;
@@ -246,7 +246,7 @@ const Login = () => {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-600 text-slate-100 shadow-inner" 
+                className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-brand-muted text-slate-100 shadow-inner" 
                 placeholder={t('auth.placeholders.enter_email')} 
                 type="email"
                 required
@@ -334,7 +334,7 @@ const Login = () => {
           )}
           
           <div className="pt-4">
-            <button disabled={loading} type="submit" className="w-full h-14 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-lg rounded-xl shadow-[0_10px_30px_rgba(212,175,53,0.3)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100">
+            <button disabled={loading} type="submit" className="w-full h-14 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-lg rounded-xl shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100">
               {loading ? (
                 <span className="material-symbols-outlined animate-spin">refresh</span>
               ) : (
@@ -433,7 +433,7 @@ const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowResetModal(false)}
-                  className="w-full h-12 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-xl shadow-md hover:scale-[1.01] transition-all cursor-pointer"
+                  className="w-full h-12 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold rounded-xl shadow-md hover:scale-[1.01] transition-all cursor-pointer"
                 >
                   {t('common.buttons.done')}
                 </button>
@@ -456,7 +456,7 @@ const Login = () => {
                     autoComplete="email"
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
-                    className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-600 text-slate-100 shadow-inner"
+                    className="w-full h-14 bg-surface-dark/50 backdrop-blur-md border border-primary/20 rounded-xl px-4 focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-brand-muted text-slate-100 shadow-inner"
                     placeholder={t('auth.placeholders.enter_email')}
                     type="email"
                     autoFocus
@@ -468,14 +468,14 @@ const Login = () => {
                   <button
                     type="button"
                     onClick={() => setShowResetModal(false)}
-                    className="flex-1 h-12 border border-slate-700 hover:border-slate-600 text-slate-300 font-bold rounded-xl transition-colors cursor-pointer"
+                    className="flex-1 h-12 border border-brand-border hover:border-primary/40 text-slate-300 font-bold rounded-xl transition-colors cursor-pointer"
                   >
                     {t('common.buttons.cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={resetLoading}
-                    className="flex-1 h-12 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-xl shadow-md hover:scale-[1.01] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+                    className="flex-1 h-12 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold rounded-xl shadow-md hover:scale-[1.01] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
                   >
                     {resetLoading ? (
                       <span className="material-symbols-outlined animate-spin text-xl">refresh</span>

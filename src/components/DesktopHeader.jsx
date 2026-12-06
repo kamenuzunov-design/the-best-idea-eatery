@@ -247,7 +247,7 @@ const DesktopHeader = () => {
               </button>
 
               {isLangMenuOpen && (
-                <div className="absolute right-0 top-12 z-[60] w-36 bg-brand-surface border border-brand-border rounded-xl p-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 space-y-1">
+                <div className="absolute right-0 top-12 z-[60] w-36 bg-brand-surface border border-brand-border rounded-xl p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 space-y-1">
                   {SUPPORTED_LANGUAGES.map((langKey) => {
                     const meta = LANGUAGE_LABELS[langKey] || { name: langKey.toUpperCase() };
                     const isSelected = currentLang === langKey;
@@ -405,7 +405,7 @@ const DesktopHeader = () => {
                   <NavLink
                     to="/admin/recipes?new=true"
                     onClick={closeDrawer}
-                    className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-background-dark text-xs font-black uppercase tracking-wider shadow-lg shadow-amber-500/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-on-primary text-xs font-black uppercase tracking-wider shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-xl font-bold">add_circle</span>
                     <span>{t('recipes.add_recipe', 'Добави рецепта')}</span>
@@ -440,14 +440,14 @@ const DesktopHeader = () => {
                 <div
                   className={`w-10 h-5 rounded-full relative transition-all duration-300 ${
                     isDark
-                      ? 'bg-gradient-to-r from-primary to-[#b8860b]'
+                      ? 'bg-gradient-to-r from-primary to-primary-dark'
                       : 'bg-primary/25 border border-primary/40'
                   }`}
                 >
                   <div
                     className={`absolute top-0.5 w-3.5 h-3.5 rounded-full shadow-sm transition-all duration-300 ${
                       isDark
-                        ? 'right-0.5 bg-[#1a1812]'
+                        ? 'right-0.5 bg-on-primary'
                         : 'left-0.5 bg-primary'
                     }`}
                   />

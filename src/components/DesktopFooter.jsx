@@ -14,8 +14,8 @@ const DesktopFooter = () => {
     <footer className="w-full border-t border-brand-border/70 bg-brand-surface/60 py-6 text-sm text-brand-muted mt-auto">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left: Brand Identity & Copyright */}
-        <div className="flex items-center gap-2">
-          <span className="font-extrabold text-slate-100 tracking-tight">{t('app.full_name')}</span>
+        <div className="flex items-center gap-2 text-center sm:text-left">
+          <span className="font-heading font-extrabold text-slate-100 tracking-tight">{t('app.full_name')}</span>
           <span>© {currentYear} {t('desktop_footer.rights', 'Всички права запазени.')}</span>
         </div>
 
@@ -24,7 +24,7 @@ const DesktopFooter = () => {
           <Link 
             to="/privacy" 
             onClick={scrollToTop}
-            className="hover:text-brand-amber transition-colors"
+            className="hover:text-primary transition-colors"
           >
             {t('desktop_footer.privacy', 'Политика за поверителност')}
           </Link>
@@ -32,7 +32,7 @@ const DesktopFooter = () => {
           <Link 
             to="/terms" 
             onClick={scrollToTop}
-            className="hover:text-brand-amber transition-colors"
+            className="hover:text-primary transition-colors"
           >
             {t('desktop_footer.terms', 'Условия за ползване')}
           </Link>
@@ -40,7 +40,7 @@ const DesktopFooter = () => {
           <Link 
             to="/advertise" 
             onClick={scrollToTop}
-            className="hover:text-brand-amber transition-colors"
+            className="hover:text-primary transition-colors"
           >
             {t('desktop_footer.advertise', 'Реклама & Контакти')}
           </Link>
@@ -49,7 +49,7 @@ const DesktopFooter = () => {
             href="https://play.google.com/store/apps/details?id=app.bestideaeatery.twa"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-brand-amber transition-colors flex items-center gap-1 text-brand-amber/90 font-semibold"
+            className="hover:text-primary transition-colors flex items-center gap-1 text-primary font-semibold"
           >
             <span>Google Play</span>
             <span className="material-symbols-outlined text-[15px]">open_in_new</span>

@@ -317,7 +317,7 @@ const ProfileSettings = () => {
         <div className="flex flex-col lg:flex-row items-center justify-center gap-5 lg:gap-[120px]">
           {/* Avatar (Left & Larger on Desktop) */}
           <div className="relative group shrink-0">
-            <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 lg:h-44 lg:w-44 border-4 border-primary shadow-[0_0_30px_rgba(212,175,53,0.3)] flex items-center justify-center bg-primary/10 overflow-hidden">
+            <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 lg:h-44 lg:w-44 border-4 border-primary shadow-lg shadow-primary/25 flex items-center justify-center bg-primary/10 overflow-hidden">
               {displayUser.profile?.avatar && !displayIsGuest ? (
                 <img src={displayUser.profile.avatar} alt="Profile" className="w-full h-full object-cover" />
               ) : (
@@ -325,7 +325,7 @@ const ProfileSettings = () => {
               )}
             </div>
             {canEdit && (
-              <Link to={editProfileUrl} className="absolute bottom-1 right-1 lg:bottom-2 lg:right-2 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark rounded-full p-2 lg:p-2.5 shadow-lg hover:scale-110 transition-transform cursor-pointer">
+              <Link to={editProfileUrl} className="absolute bottom-1 right-1 lg:bottom-2 lg:right-2 bg-gradient-to-r from-primary to-primary-dark text-background-dark rounded-full p-2 lg:p-2.5 shadow-lg hover:scale-110 transition-transform cursor-pointer">
                 <span className="material-symbols-outlined text-sm lg:text-base font-extrabold">photo_camera</span>
               </Link>
             )}
@@ -383,7 +383,7 @@ const ProfileSettings = () => {
                   className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-black transition-all active:scale-95 shadow-md ${
                     isAlreadyInvited
                       ? 'bg-amber-500/20 border border-amber-500/40 text-amber-400 cursor-not-allowed opacity-90'
-                      : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-background-dark shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+                      : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-background-dark shadow-lg shadow-primary/30'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[16px]">
@@ -460,7 +460,7 @@ const ProfileSettings = () => {
                 alert(t('profile.invites.error'));
               }
             }}
-            className="w-full flex items-center justify-center gap-2 border border-[#b8860b]/40 text-[#b8860b] bg-[#b8860b]/10 py-3 rounded-2xl hover:bg-[#b8860b]/20 active:scale-95 transition-all font-extrabold shadow-[0_0_15px_rgba(184,134,11,0.2)]"
+            className="w-full flex items-center justify-center gap-2 border border-primary/40 text-primary bg-primary/10 py-3 rounded-2xl hover:bg-primary/20 active:scale-95 transition-all font-extrabold shadow-md shadow-primary/20"
           >
             <span className="material-symbols-outlined">workspace_premium</span>
             {user.invited_role === 'moderator' ? t('profile.invites.apply_moderator') : t('profile.invites.apply_admin')}
@@ -561,7 +561,7 @@ const ProfileSettings = () => {
             ) : (
               <button 
                 onClick={handleImportDatabase}
-                className="w-full bg-emerald-500 hover:bg-emerald-600 text-background-dark font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 uppercase tracking-widest text-xs"
+                className="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 uppercase tracking-widest text-xs"
               >
                 {t('profile.owner_db.start_import')}
               </button>
@@ -583,7 +583,7 @@ const ProfileSettings = () => {
         <div className="bg-surface-dark/80 backdrop-blur-md rounded-2xl overflow-hidden divide-y divide-primary/10 border border-primary/20 shadow-lg">
           <Link 
             to={editPreferencesUrl}
-            className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group"
+            className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group"
           >
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
@@ -635,14 +635,14 @@ const ProfileSettings = () => {
             <div
               className={`w-12 h-6 rounded-full relative shadow-inner transition-all duration-300 ${
                 isDark
-                  ? 'bg-gradient-to-r from-primary to-[#b8860b]'
+                  ? 'bg-gradient-to-r from-primary to-primary-dark'
                   : 'bg-primary/25 border border-primary/40'
               }`}
             >
               <div
                 className={`absolute top-1 w-4 h-4 rounded-full shadow-sm transition-all duration-300 ${
                   isDark
-                    ? 'right-1 bg-[#1a1812]'
+                    ? 'right-1 bg-on-primary'
                     : 'left-1 bg-primary'
                 }`}
               />
@@ -656,7 +656,7 @@ const ProfileSettings = () => {
           {t('profile.titles.activity')}
         </h3>
         <div className="bg-surface-dark/80 backdrop-blur-md rounded-2xl overflow-hidden divide-y divide-primary/10 border border-primary/20 shadow-lg">
-          <Link to="/profile/progress" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/profile/progress" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1"}}>analytics</span>
@@ -673,7 +673,7 @@ const ProfileSettings = () => {
           {t('profile.titles.internal_menu')}
         </h3>
         <div className="bg-surface-dark/80 backdrop-blur-md rounded-2xl overflow-hidden divide-y divide-primary/10 border border-primary/20 shadow-lg">
-          <Link to="/community" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/community" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined">groups</span>
@@ -682,7 +682,7 @@ const ProfileSettings = () => {
             </div>
             <span className="material-symbols-outlined text-slate-400">chevron_right</span>
           </Link>
-          <Link to="/events" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/events" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined">event</span>
@@ -691,7 +691,7 @@ const ProfileSettings = () => {
             </div>
             <span className="material-symbols-outlined text-slate-400">chevron_right</span>
           </Link>
-          <Link to="/orders" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/orders" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined">menu_book</span>
@@ -708,7 +708,7 @@ const ProfileSettings = () => {
           {t('profile.titles.legal')}
         </h3>
         <div className="bg-surface-dark/80 backdrop-blur-md rounded-2xl overflow-hidden divide-y divide-primary/10 border border-primary/20 shadow-lg">
-          <Link to="/terms" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/terms" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined">gavel</span>
@@ -717,7 +717,7 @@ const ProfileSettings = () => {
             </div>
             <span className="material-symbols-outlined text-slate-400">chevron_right</span>
           </Link>
-          <Link to="/privacy" className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/5 transition-colors group">
+          <Link to="/privacy" className="flex items-center justify-between p-4 cursor-pointer hover:bg-primary/10 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined">policy</span>

@@ -341,19 +341,19 @@ const ManageCuisines = () => {
     <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 min-h-screen">
       {/* Sticky Header */}
       <div className="sticky top-0 z-10 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center">
-            <button onClick={() => navigate('/admin/data')} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors cursor-pointer">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center min-w-0">
+            <button onClick={() => navigate('/admin/data')} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors cursor-pointer shrink-0">
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
-            <div>
-              <h1 className="text-xl font-bold text-slate-100">{t('cuisines_admin.title')}</h1>
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-slate-100 truncate">{t('cuisines_admin.title')}</h1>
               <p className="text-xs font-medium text-primary/70">{t('cuisines_admin.total_count')}: {cuisines.length}</p>
             </div>
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleExportCSV}
@@ -549,10 +549,10 @@ const ManageCuisines = () => {
               return (
                 <div key={parent.id} className="bg-surface-dark/80 backdrop-blur-md border border-primary/20 rounded-2xl overflow-hidden shadow-md">
                   {/* Root Row */}
-                  <div className="flex items-center justify-between p-3.5 bg-primary/5 border-b border-primary/10">
-                    <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-primary text-xl">public</span>
-                      <div className="flex flex-col">
+                  <div className="flex items-center justify-between gap-2 p-3.5 bg-primary/5 border-b border-primary/10">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="material-symbols-outlined text-primary text-xl shrink-0">public</span>
+                      <div className="flex flex-col min-w-0">
                         <button
                           type="button"
                           onClick={() => handleEditClick(parent)}
@@ -569,7 +569,7 @@ const ManageCuisines = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button 
                         onClick={() => handleEditClick(parent)} 
                         className="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors cursor-pointer"
@@ -597,10 +597,10 @@ const ManageCuisines = () => {
 
                         return (
                           <div key={child.id} className="p-2.5 pl-6 bg-surface-dark/40 hover:bg-primary/5 transition-colors">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-start gap-2">
-                                <span className="text-primary/60 text-sm font-mono mt-0.5">↳</span>
-                                <div className="flex flex-col">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-start gap-2 min-w-0">
+                                <span className="text-primary/60 text-sm font-mono mt-0.5 shrink-0">↳</span>
+                                <div className="flex flex-col min-w-0">
                                   <button
                                     type="button"
                                     onClick={() => handleEditClick(child)}
@@ -616,7 +616,7 @@ const ManageCuisines = () => {
                                   )}
                                 </div>
                               </div>
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1 shrink-0">
                                 <button 
                                   onClick={() => handleEditClick(child)} 
                                   className="p-1 text-slate-400 hover:text-primary rounded transition-colors cursor-pointer"
@@ -641,9 +641,9 @@ const ManageCuisines = () => {
                                   const gcName = getLocalizedText(gc.name, currentLang) || gc.id;
                                   const gcSecondary = !isEn && gc.name?.en && gc.name.en !== gcName ? gc.name.en : null;
                                   return (
-                                    <div key={gc.id} className="flex items-center justify-between text-xs py-0.5 text-slate-300">
-                                      <div className="flex items-center gap-2">
-                                        <span className="text-primary/40 font-mono">↳↳</span>
+                                    <div key={gc.id} className="flex items-center justify-between gap-2 text-xs py-0.5 text-slate-300">
+                                      <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                                        <span className="text-primary/40 font-mono shrink-0">↳↳</span>
                                         <button
                                           type="button"
                                           onClick={() => handleEditClick(gc)}
@@ -656,7 +656,7 @@ const ManageCuisines = () => {
                                           <span className="text-[11px] text-slate-400">({gcSecondary})</span>
                                         )}
                                       </div>
-                                      <div className="flex items-center gap-1">
+                                      <div className="flex items-center gap-1 shrink-0">
                                         <button onClick={() => handleEditClick(gc)} className="p-0.5 text-slate-400 hover:text-primary cursor-pointer" title={t('common.buttons.edit')}>
                                           <span className="material-symbols-outlined text-xs">edit</span>
                                         </button>

@@ -469,7 +469,7 @@ const SavedRecipes = () => {
                   </button>
                   <button 
                     onClick={handleCancelEdit}
-                    className="text-xs font-bold uppercase tracking-wider bg-slate-700/50 text-slate-300 border border-white/10 hover:bg-slate-700 transition-all active:scale-95 px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm cursor-pointer"
+                    className="text-xs font-bold uppercase tracking-wider bg-brand-surfaceMuted text-slate-300 border border-brand-border hover:bg-primary/10 transition-all active:scale-95 px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-sm">cancel</span>
                     {t('saved.cancel_btn')}
@@ -660,7 +660,7 @@ const SavedRecipes = () => {
               const isLiquid = dbIng?.meta?.is_liquid === true || ['ml', 'l', 'fl_oz'].includes(normalizeUnitId(rawUnit));
               const { qty, unit } = formatShoppingItem(rawQty, rawUnit, isLiquid);
               return (
-                <div key={index} className="flex items-center justify-between border-b border-primary/10 p-3 last:border-0 hover:bg-white/5 rounded-xl transition-colors group">
+                <div key={index} className="flex items-center justify-between border-b border-primary/10 p-3 last:border-0 hover:bg-primary/10 rounded-xl transition-colors group">
                   <div className="flex items-center gap-4 min-w-0">
                     <button 
                       onClick={() => toggleCheckedItem(index)}
@@ -782,7 +782,7 @@ const SavedRecipes = () => {
             <p className="text-slate-400 text-sm font-medium">{t('saved.empty_recipes')}</p>
             <button
               onClick={() => navigate('/')}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-sm font-black">explore</span>
               <span>{t('saved.discover_recipes')}</span>
@@ -813,7 +813,7 @@ const SavedRecipes = () => {
                     className="bg-surface-dark/90 backdrop-blur-md rounded-2xl overflow-hidden border border-primary/20 shadow-lg hover:border-primary/50 transition-colors flex flex-col group cursor-pointer relative hover:z-10"
                   >
                     <div className="flex h-auto min-h-[10rem]">
-                      <div className="w-[35%] overflow-hidden relative bg-slate-900">
+                      <div className="w-[35%] overflow-hidden relative bg-brand-surfaceMuted">
                         <img 
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" 
                           alt={title} 
@@ -844,7 +844,7 @@ const SavedRecipes = () => {
                             )}
                           </div>
                           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                            <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-primary to-[#b8860b] text-background-dark text-[9px] font-bold uppercase tracking-tighter shadow-md">
+                            <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-primary to-primary-dark text-background-dark text-[9px] font-bold uppercase tracking-tighter shadow-md">
                               {cuisineName}
                             </span>
                             {tags.map(tag => (
@@ -897,7 +897,7 @@ const SavedRecipes = () => {
             <div className="pt-2 flex flex-col gap-3">
               <button
                 onClick={() => navigate('/')}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-base font-black">explore</span>
                 <span>{t('saved.discover_more_recipes')}</span>
@@ -906,7 +906,7 @@ const SavedRecipes = () => {
               <button
                 type="button"
                 onClick={() => navigate('/ai-assistant')}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
                 title={t('pantry.chef_ai_btn')}
               >
                 <span className="material-symbols-outlined text-base font-black">auto_awesome</span>

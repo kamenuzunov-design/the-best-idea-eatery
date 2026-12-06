@@ -1002,7 +1002,9 @@
     "ai_config_title": "AI Configuration & Models",
     "ai_config_desc": "Manage Google Gemini models and API settings",
     "update_prices_title": "Update Prices",
-    "update_prices_desc": "Update average European ingredient prices (EUR) with AI."
+    "update_prices_desc": "Update average European ingredient prices (EUR) with AI.",
+    "appearance_title": "Appearance & Templates",
+    "appearance_desc": "Global CMS template and visual identity of the site"
   },
   "ai_config": {
     "title": "AI Configuration & Models",
@@ -2407,5 +2409,74 @@
     "never_updated": "Never updated yet",
     "saved_in_db": "Saved to database",
     "partial_error": "Some batches failed ({{error}}). Successfully saved to Firestore: {{count}}."
+  },
+  "appearance": {
+    "title": "Appearance & Templates",
+    "subtitle": "Global CMS interface selection for all visitors",
+    "global_notice_short": "Global Setting",
+    "global_scope_title": "Single Global Template",
+    "global_scope_desc": "The selected template applies in real time for all users and guests across the platform. Each visitor keeps their personal Dark or Light mode preference.",
+    "last_updated_by": "Last updated by",
+    "choose_template": "Choose CMS Template",
+    "active_badge": "Active",
+    "selected_badge": "Selected",
+    "fonts_label": "Fonts",
+    "dark_short": "Dark",
+    "light_short": "Light",
+    "live_preview_title": "Interactive Live Preview",
+    "preview_meta": "Template: {{name}} · Layout: {{layout}}",
+    "preview_dark": "Dark Mode",
+    "preview_light": "Light Mode",
+    "preview_edition": "Culinary Preview",
+    "preview_hero_title": "Wild Porcini Risotto with Black Truffle Oil",
+    "preview_hero_desc": "An aromatic gourmet pick tailored to the seasonal ingredients in your pantry.",
+    "preview_card_title": "Fig & Mascarpone Tartlets",
+    "layout_classic": "Classic Top Header + 4-Column Grid",
+    "layout_editorial": "Centered Magazine Masthead + Split Hero",
+    "layout_sidebar": "Fixed Left Sidebar + Bento Cards",
+    "unsaved_hint": "Template \"{{name}}\" is selected. Click \"Save Changes\" to activate it globally.",
+    "synced_hint": "Currently active global template is \"{{name}}\".",
+    "save_btn": "Save Changes",
+    "saving_btn": "Saving...",
+    "save_success": "Global template updated successfully for all visitors!",
+    "save_error": "Error saving template",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Classic · Espresso & Gold",
+        "description": "Warm gourmet aesthetic with espresso surfaces, gold accents, Work Sans typography, and classic single-row header."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Culinary Magazine · Terracotta & Serif",
+        "description": "Refined editorial styling with Playfair Display serif headings, crisp borders, centered masthead, and 60/40 Split Hero."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Organic Portal · Emerald & Manrope",
+        "description": "Fresh modern culinary portal with fixed left sidebar, Bento Hero, soft rounded cards, and floating mobile island bar."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Culinary Edition",
+      "masthead_tagline": "Curated recipes, seasonal flavors & sommelier pairings",
+      "search_toggle": "Search",
+      "menu_label": "Sections",
+      "featured_story": "Cover Recipe"
+    },
+    "fresh": {
+      "portal_badge": "Fresh Culinary Portal",
+      "sidebar_discover": "Discover",
+      "sidebar_kitchen": "My Kitchen",
+      "sidebar_community": "Community & Events",
+      "bento_pantry_title": "Smart Pantry",
+      "bento_pantry_desc": "Track inventory and expiration at a glance",
+      "bento_ai_title": "Chef AI Assistant",
+      "bento_ai_desc": "Tailored meal ideas from your ingredients",
+      "open_pantry": "Open Pantry",
+      "open_ai": "Ask Chef AI"
+    }
   }
 }

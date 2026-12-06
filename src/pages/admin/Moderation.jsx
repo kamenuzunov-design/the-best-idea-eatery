@@ -786,7 +786,7 @@ const Moderation = () => {
         {translationCount > 0 && (
           <div 
             onClick={() => setActiveTab('translation')}
-            className={`flex flex-col gap-3 p-3.5 bg-gradient-to-r from-amber-500/20 via-[#b8860b]/25 to-amber-600/20 border-2 rounded-2xl cursor-pointer transition-all shadow-lg group ${
+            className={`flex flex-col gap-3 p-3.5 bg-gradient-to-r from-amber-500/20 via-primary/25 to-amber-600/20 border-2 rounded-2xl cursor-pointer transition-all shadow-lg group ${
               activeTab === 'translation' ? 'border-amber-400 shadow-amber-500/20' : 'border-amber-500/50 hover:border-amber-400'
             }`}
           >
@@ -806,7 +806,7 @@ const Moderation = () => {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-500 text-background-dark rounded-full font-black text-xs shrink-0">
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-500 text-slate-950 rounded-full font-black text-xs shrink-0">
                 <span>{translationCount}</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </div>
@@ -819,7 +819,7 @@ const Moderation = () => {
                 e.stopPropagation();
                 handleAutoTranslateAll();
               }}
-              className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <span className={`material-symbols-outlined text-base ${isBulkTranslating ? 'animate-spin' : ''}`}>
                 {isBulkTranslating ? 'sync' : 'auto_awesome'}
@@ -877,7 +877,7 @@ const Moderation = () => {
             onClick={() => setActiveTab('translation')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 border cursor-pointer shrink-0 ${
               activeTab === 'translation'
-                ? 'bg-amber-500 text-background-dark border-amber-500 font-black'
+                ? 'bg-amber-500 text-slate-950 border-amber-500 font-black'
                 : 'bg-surface-dark/80 text-amber-400 border-amber-500/30 hover:border-amber-500/60'
             }`}
           >
@@ -894,13 +894,13 @@ const Moderation = () => {
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 border cursor-pointer shrink-0 ${
               activeTab === 'approval'
                 ? 'bg-blue-500 text-white border-blue-500 font-black'
-                : 'bg-surface-dark/80 text-blue-400 border-blue-500/30 hover:border-blue-500/60'
+                : 'bg-surface-dark/80 text-blue-700 dark:text-blue-400 border-blue-500/30 hover:border-blue-500/60'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">hourglass_top</span>
             {t('moderation.tabs.approval')}
             {approvalCount > 0 && (
-              <span className={`px-1.5 py-0.2 text-[10px] rounded-full font-bold ${activeTab === 'approval' ? 'bg-white text-blue-600' : 'bg-blue-500/20 text-blue-300'}`}>
+              <span className={`px-1.5 py-0.2 text-[10px] rounded-full font-bold ${activeTab === 'approval' ? 'bg-white text-blue-600' : 'bg-blue-500/20 text-blue-700 dark:text-blue-300'}`}>
                 {approvalCount}
               </span>
             )}
@@ -943,15 +943,15 @@ const Moderation = () => {
         {activeTab === 'community' ? (
           <div className="space-y-4">
             {/* Sub-navigation between Reported Items and Full Feed Control */}
-            <div className="flex items-center justify-between gap-2 bg-surface-dark/70 p-2 rounded-2xl border border-primary/15">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-surface-dark/70 p-2 rounded-2xl border border-primary/15">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setCommunitySubView('reports')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
                     communitySubView === 'reports'
                       ? 'bg-rose-500 text-white shadow'
-                      : 'text-slate-300 hover:text-white'
+                      : 'text-slate-300 hover:text-slate-100'
                   }`}
                 >
                   <span className="material-symbols-outlined text-sm">flag</span>
@@ -965,7 +965,7 @@ const Moderation = () => {
                   className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
                     communitySubView === 'feed'
                       ? 'bg-primary text-background-dark shadow'
-                      : 'text-slate-300 hover:text-white'
+                      : 'text-slate-300 hover:text-slate-100'
                   }`}
                 >
                   <span className="material-symbols-outlined text-sm">forum</span>
@@ -1064,7 +1064,7 @@ const Moderation = () => {
                           </div>
                         </div>
 
-                        <p className="text-sm text-slate-100 font-medium bg-surface-dark/60 p-2.5 rounded-lg border border-white/5 break-words">
+                        <p className="text-sm text-slate-100 font-medium bg-surface-dark/60 p-2.5 rounded-lg border border-brand-border break-words">
                           &ldquo;{rep.contentText}&rdquo;
                         </p>
 
@@ -1272,7 +1272,7 @@ const Moderation = () => {
                                     postTitle: post.title || ''
                                   })
                                 }
-                                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/25 text-rose-200 border border-rose-500/50 hover:bg-rose-500/40 flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/25 text-rose-700 dark:text-rose-200 border border-rose-500/50 hover:bg-rose-500/40 flex items-center gap-1 cursor-pointer disabled:opacity-40"
                               >
                                 <span className="material-symbols-outlined text-sm">delete_forever</span>
                                 <span>{t('gourmet_community.permanent_delete_btn', 'Изтрий физически')}</span>
@@ -1464,7 +1464,7 @@ const Moderation = () => {
                         <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-background-dark text-amber-300 border border-amber-500/30">
                           {draftLang}
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30">
                           {t('moderation.pending_approval_badge')}
                         </span>
                       </div>
@@ -1500,7 +1500,7 @@ const Moderation = () => {
                         type="button"
                         disabled={Boolean(convertingDraftId)}
                         onClick={() => handleConvertDraft(item)}
-                        className="sm:col-span-2 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold py-2.5 px-3 rounded-lg transition-all hover:brightness-110 flex items-center justify-center gap-1.5 text-xs cursor-pointer disabled:opacity-50 shadow-sm"
+                        className="sm:col-span-2 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold py-2.5 px-3 rounded-lg transition-all hover:brightness-110 flex items-center justify-center gap-1.5 text-xs cursor-pointer disabled:opacity-50 shadow-sm"
                       >
                         <span className={`material-symbols-outlined text-[16px] ${isConvertingThis ? 'animate-spin' : ''}`}>
                           {isConvertingThis ? 'sync' : 'auto_awesome'}
@@ -1552,7 +1552,7 @@ const Moderation = () => {
                         </span>
                       )}
                       {item.isPendingApproval && (
-                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30">
                           {t('moderation.pending_approval_badge')}
                         </span>
                       )}
@@ -1610,7 +1610,7 @@ const Moderation = () => {
                         type="button"
                         disabled={translatingKey === `${item.type}_${item.id}` || isBulkTranslating}
                         onClick={() => handleAutoTranslateItem(item)}
-                        className="bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold py-2 px-3 rounded-lg transition-all hover:brightness-110 flex items-center justify-center gap-1.5 text-xs cursor-pointer disabled:opacity-50 sm:col-span-3 shadow-sm"
+                        className="bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold py-2 px-3 rounded-lg transition-all hover:brightness-110 flex items-center justify-center gap-1.5 text-xs cursor-pointer disabled:opacity-50 sm:col-span-3 shadow-sm"
                       >
                         <span className={`material-symbols-outlined text-[16px] ${translatingKey === `${item.type}_${item.id}` ? 'animate-spin' : ''}`}>
                           {translatingKey === `${item.type}_${item.id}` ? 'sync' : 'auto_awesome'}
@@ -1631,7 +1631,7 @@ const Moderation = () => {
                           navigate(`/admin/ingredients?edit=${item.id}`);
                         }
                       }}
-                      className="bg-[#b8860b]/20 hover:bg-[#b8860b]/30 text-amber-300 font-bold py-2 px-3 rounded-lg transition-colors border border-amber-500/40 flex items-center justify-center gap-1.5 text-xs cursor-pointer"
+                      className="bg-primary/20 hover:bg-primary/30 text-primary font-bold py-2 px-3 rounded-lg transition-colors border border-primary/40 flex items-center justify-center gap-1.5 text-xs cursor-pointer"
                       title={t('moderation.buttons.translate_edit_tooltip')}
                     >
                       <span className="material-symbols-outlined text-[16px]">edit_note</span>

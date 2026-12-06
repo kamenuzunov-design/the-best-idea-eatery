@@ -1,25 +1,39 @@
 @import "tailwindcss";
+@import "./styles/templates.css";
 @config "../tailwind.config.js";
+
+@theme inline {
+  --color-primary: var(--token-primary);
+  --color-primary-dark: var(--token-primary-dark);
+  --color-primary-light: var(--token-primary-light);
+  --color-secondary: var(--token-secondary);
+  --color-on-primary: var(--token-on-primary);
+  --color-background-dark: var(--token-bg-main);
+  --color-background-light: var(--token-bg-main);
+  --color-surface-dark: var(--token-bg-surface);
+  --color-brand-charcoal: var(--token-bg-elevated);
+  --color-brand-surface: var(--token-bg-surface);
+  --color-brand-surfaceMuted: var(--token-bg-elevated);
+  --color-brand-border: var(--token-border);
+  --color-brand-borderLight: var(--token-border-strong);
+  --color-brand-amber: var(--token-primary);
+  --color-brand-amberHover: var(--token-primary-hover);
+  --color-brand-emerald: var(--token-secondary);
+  --color-brand-emeraldBg: var(--token-secondary-bg);
+  --color-brand-cream: var(--token-text-secondary);
+  --color-brand-muted: var(--token-text-muted);
+  --color-brand-cardDark: var(--token-bg-elevated);
+  --font-display: var(--token-font-body);
+  --font-heading: var(--token-font-heading);
+}
 
 @layer base {
   :root,
   html.dark {
-    --color-bg-main: #1a1812;
-    --color-bg-surface: #2a261a;
-    --color-bg-elevated: #231f15;
-    --color-text-primary: #f1f5f9;
-    --color-text-secondary: #cbd5e1;
-    --color-text-muted: #94a3b8;
     color-scheme: dark;
   }
 
   html.light {
-    --color-bg-main: #faf8f3;
-    --color-bg-surface: #ffffff;
-    --color-bg-elevated: #f3efe6;
-    --color-text-primary: #1c1917;
-    --color-text-secondary: #44403c;
-    --color-text-muted: #6e665e;
     color-scheme: light;
   }
 
@@ -31,52 +45,61 @@
   }
 
   body {
-    font-family: 'Work Sans', sans-serif;
+    font-family: var(--token-font-body);
     min-height: max(884px, 100dvh);
-    background-color: var(--color-bg-main);
-    color: var(--color-text-primary);
+    background-color: var(--token-bg-main);
+    color: var(--token-text-primary);
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
+/* Ensure primary CTA / badge text using legacy text-background-dark or text-brand-charcoal
+   always maintains AA contrast on every template's primary color (dark & light) */
+.text-background-dark,
+.text-brand-charcoal,
+.hover\:text-background-dark:hover,
+.hover\:text-brand-charcoal:hover {
+  color: var(--token-on-primary) !important;
+}
+
 /* ==========================================================================
-   Gourmet Light Theme ("Warm Ivory & Champagne Gold" - per light_theme/screen.png)
+   Token-Driven Light Mode Overrides (All 3 Templates)
    ========================================================================== */
 
 /* 1. Main Backgrounds & Surfaces */
 html.light body,
 html.light .bg-background-dark,
 html.light .bg-background-light {
-  background-color: #faf8f3 !important;
-  color: #1c1917;
+  background-color: var(--token-bg-main) !important;
+  color: var(--token-text-primary);
 }
 
 html.light .bg-background-dark\/95,
 html.light .bg-background-dark\/90,
 html.light .bg-background-dark\/85,
 html.light .bg-background-dark\/80 {
-  background-color: rgba(250, 248, 243, 0.92) !important;
+  background-color: color-mix(in srgb, var(--token-bg-main) 92%, transparent) !important;
 }
 
 html.light .bg-background-dark\/70,
 html.light .bg-background-dark\/60,
 html.light .bg-background-dark\/50,
 html.light .bg-background-dark\/40 {
-  background-color: #f3efe6 !important;
+  background-color: var(--token-bg-elevated) !important;
 }
 
 /* Cards, Header, Drawers, Modals, Bottom Navigation */
 html.light .bg-surface-dark {
-  background-color: #ffffff !important;
-  box-shadow: 0 6px 22px rgba(180, 145, 55, 0.08);
+  background-color: var(--token-bg-surface) !important;
+  box-shadow: var(--token-shadow-card);
 }
 
 html.light .bg-surface-dark\/95,
 html.light .bg-surface-dark\/90,
 html.light .bg-surface-dark\/85,
 html.light .bg-surface-dark\/80 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 6px 20px rgba(180, 145, 55, 0.08);
+  background-color: color-mix(in srgb, var(--token-bg-surface) 95%, transparent) !important;
+  box-shadow: var(--token-shadow-card);
 }
 
 html.light .bg-surface-dark\/70,
@@ -84,16 +107,16 @@ html.light .bg-surface-dark\/60,
 html.light .bg-surface-dark\/50,
 html.light .bg-surface-dark\/40,
 html.light .bg-surface-dark\/30 {
-  background-color: rgba(255, 255, 255, 0.88) !important;
+  background-color: color-mix(in srgb, var(--token-bg-surface) 88%, transparent) !important;
 }
 
 html.light .bg-slate-700:not(.text-white),
 html.light .bg-slate-700\/50:not(.text-white),
 html.light .bg-slate-800:not(.text-white) {
-  background-color: #e5e0d5 !important;
+  background-color: var(--token-bg-elevated) !important;
 }
 
-/* Nested backgrounds inside white cards (inputs, search boxes, chips, badges) */
+/* Nested backgrounds inside cards (inputs, search boxes, chips, badges) */
 html.light .bg-surface-dark .bg-background-dark,
 html.light .bg-surface-dark\/95 .bg-background-dark,
 html.light .bg-surface-dark\/90 .bg-background-dark,
@@ -102,8 +125,8 @@ html.light .bg-surface-dark\/80 .bg-background-dark,
 html.light input.bg-background-dark,
 html.light textarea.bg-background-dark,
 html.light select.bg-background-dark {
-  background-color: #f4f1ea !important;
-  color: #1c1917 !important;
+  background-color: var(--token-bg-elevated) !important;
+  color: var(--token-text-primary) !important;
 }
 
 html.light input,
@@ -111,8 +134,8 @@ html.light textarea,
 html.light select,
 html.light select option,
 html.light option.bg-surface-dark {
-  background-color: #ffffff;
-  color: #1c1917;
+  background-color: var(--token-bg-surface);
+  color: var(--token-text-primary);
 }
 
 /* Section & Card Gradients in Light Mode */
@@ -124,22 +147,22 @@ html.light .via-surface-dark,
 html.light .via-surface-dark\/95,
 html.light .via-surface-dark\/90,
 html.light .to-surface-dark {
-  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
-  --tw-gradient-via: #ffffff var(--tw-gradient-via-position) !important;
-  --tw-gradient-to: #ffffff var(--tw-gradient-to-position) !important;
+  --tw-gradient-from: var(--token-bg-surface) var(--tw-gradient-from-position) !important;
+  --tw-gradient-via: var(--token-bg-surface) var(--tw-gradient-via-position) !important;
+  --tw-gradient-to: var(--token-bg-surface) var(--tw-gradient-to-position) !important;
 }
 
 html.light .via-surface-dark\/60,
 html.light .via-surface-dark\/50,
 html.light .via-surface-dark\/40 {
-  --tw-gradient-via: rgba(255, 255, 255, 0.45) var(--tw-gradient-via-position) !important;
+  --tw-gradient-via: color-mix(in srgb, var(--token-bg-surface) 45%, transparent) var(--tw-gradient-via-position) !important;
 }
 
 html.light .from-background-dark,
 html.light .from-background-dark\/95,
 html.light .from-background-dark\/90,
 html.light .from-background-dark\/80 {
-  --tw-gradient-from: #faf8f3 var(--tw-gradient-from-position) !important;
+  --tw-gradient-from: var(--token-bg-main) var(--tw-gradient-from-position) !important;
 }
 
 html.light .via-background-dark\/80,
@@ -147,46 +170,90 @@ html.light .via-background-dark\/75,
 html.light .via-background-dark\/70,
 html.light .via-background-dark\/55,
 html.light .via-background-dark\/50 {
-  --tw-gradient-via: rgba(250, 248, 243, 0.85) var(--tw-gradient-via-position) !important;
+  --tw-gradient-via: color-mix(in srgb, var(--token-bg-main) 85%, transparent) var(--tw-gradient-via-position) !important;
 }
+
 html.light section.bg-gradient-to-b.from-surface-dark.to-background-dark {
-  background-image: linear-gradient(to bottom, #ffffff, #faf8f3) !important;
+  background-image: linear-gradient(to bottom, var(--token-bg-surface), var(--token-bg-main)) !important;
 }
 
 html.light .bg-gradient-to-br.from-primary\/20.via-surface-dark.to-background-dark {
-  background-image: linear-gradient(to bottom right, rgba(212, 175, 53, 0.18), #ffffff, #faf8f3) !important;
-  box-shadow: 0 10px 30px rgba(180, 145, 55, 0.12) !important;
+  background-image: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--token-primary) 18%, transparent),
+    var(--token-bg-surface),
+    var(--token-bg-main)
+  ) !important;
+  box-shadow: var(--token-shadow-card) !important;
 }
 
 html.light .bg-gradient-to-r.from-primary\/20.via-primary\/10.to-surface-dark {
-  background-image: linear-gradient(to right, rgba(212, 175, 53, 0.2), rgba(212, 175, 53, 0.08), #ffffff) !important;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--token-primary) 20%, transparent),
+    color-mix(in srgb, var(--token-primary) 8%, transparent),
+    var(--token-bg-surface)
+  ) !important;
 }
 
 /* Bottom Navigation Bar in Light Mode */
 html.light nav.bg-surface-dark {
-  background-color: #ffffff !important;
+  background-color: var(--token-bg-surface) !important;
+  box-shadow: var(--token-shadow-card) !important;
+  border-top-color: var(--token-border) !important;
+}
+
+html.light .border-surface-dark {
+  border-color: var(--token-bg-surface) !important;
+}
+
+html.light .border-background-dark {
+  border-color: var(--token-bg-main) !important;
+}
+
+/* Scoped Artisan Gold Light Mode Shadows & Sunlit Gold Buttons */
+html[data-template="artisan-gold"].light .bg-gradient-to-br.from-primary\/20.via-surface-dark.to-background-dark {
+  background-image: linear-gradient(to bottom right, rgba(212, 175, 53, 0.18), #ffffff, #faf8f3) !important;
+  box-shadow: 0 10px 30px rgba(180, 145, 55, 0.12) !important;
+}
+
+html[data-template="artisan-gold"].light nav.bg-surface-dark {
   box-shadow: 0 -8px 30px rgba(180, 145, 55, 0.14) !important;
   border-top-color: rgba(212, 175, 53, 0.28) !important;
 }
 
-html.light .border-surface-dark {
-  border-color: #ffffff !important;
+html[data-template="artisan-gold"].light .bg-primary,
+html[data-template="artisan-gold"].light .bg-primary\/90,
+html[data-template="artisan-gold"].light .bg-brand-amber {
+  background-color: #f3cc54 !important;
 }
 
-html.light .border-background-dark {
-  border-color: #ffffff !important;
+html[data-template="artisan-gold"].light .hover\:bg-brand-amberHover:hover {
+  background-color: #f8dc7a !important;
+}
+
+html[data-template="artisan-gold"].light .from-primary.to-primary-dark,
+html[data-template="artisan-gold"].light .from-primary.via-primary-dark.to-primary {
+  background-image: linear-gradient(to right, #f8dc7a, #ebb93e) !important;
+}
+
+html[data-template="artisan-gold"].light .from-primary.to-primary-dark:hover,
+html[data-template="artisan-gold"].light .from-primary.via-primary-dark.to-primary:hover {
+  background-image: linear-gradient(to right, #fae38c, #f2c54d) !important;
 }
 
 /* 2. Typography Contrast in Light Mode */
 html.light .text-slate-100,
 html.light .text-slate-200,
+html.light .hover\:text-slate-100:hover,
+html.light .hover\:text-slate-200:hover,
 html.light h1.text-white,
 html.light h2.text-white,
 html.light h3.text-white,
 html.light h4.text-white,
 html.light h5.text-white,
 html.light h6.text-white {
-  color: #111111 !important;
+  color: var(--token-text-primary) !important;
 }
 
 html.light h1.drop-shadow-lg,
@@ -199,62 +266,53 @@ html.light h4.drop-shadow-md {
   filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.9)) !important;
 }
 
-html.light .text-slate-300 {
-  color: #3f3a34 !important;
+html.light .text-slate-300,
+html.light .hover\:text-slate-300:hover {
+  color: var(--token-text-secondary) !important;
 }
 
-html.light .text-slate-400 {
-  color: #655e55 !important;
-}
-
+html.light .text-slate-400,
 html.light .text-slate-500 {
-  color: #78716c !important;
+  color: var(--token-text-muted) !important;
 }
 
-/* Keep text on gold buttons dark espresso (#1a1812) */
-html.light .text-background-dark {
-  color: #1a1812 !important;
-}
-
-/* Brighten Golden Button & Badge Backgrounds in Light Mode (warm sunlit gold instead of dark bronze) */
-html.light .bg-primary,
-html.light .bg-primary\/90,
-html.light .bg-\[\#b8860b\] {
-  background-color: #f3cc54 !important;
-}
-
-html.light .from-primary.to-\[\#b8860b\],
-html.light .from-primary.via-\[\#b8860b\].to-primary,
-html.light .from-\[\#b8860b\].to-amber-700 {
-  background-image: linear-gradient(to right, #f8dc7a, #ebb93e) !important;
-}
-
-html.light .from-primary.to-\[\#b8860b\]:hover,
-html.light .from-primary.via-\[\#b8860b\].to-primary:hover {
-  background-image: linear-gradient(to right, #fae38c, #f2c54d) !important;
-}
-
-/* Darken golden text & icons by ~25-30% in Light Mode for crisp contrast */
+/* Crisp accent text & icons in Light Mode */
 html.light .text-primary,
 html.light .text-primary-light,
-html.light .text-\[\#b8860b\],
 html.light .hover\:text-primary:hover {
-  color: #967316 !important;
+  color: var(--token-primary-dark) !important;
 }
 
 html.light .text-primary\/90,
 html.light .text-primary\/80,
 html.light .text-primary\/70,
 html.light .text-primary\/60 {
-  color: #8a6914 !important;
+  color: color-mix(in srgb, var(--token-primary-dark) 88%, var(--token-text-primary)) !important;
+}
+
+html.light .text-amber-100 {
+  color: #78350f !important;
 }
 
 html.light .text-amber-200,
 html.light .text-amber-300,
+html.light .text-amber-300\/90,
 html.light .text-amber-400,
 html.light .text-amber-400\/90,
+html.light .text-amber-400\/80,
+html.light .text-amber-400\/60,
 html.light .text-amber-500 {
   color: #946c0a !important;
+}
+
+html.light .text-sky-400,
+html.light .text-blue-400,
+html.light .text-blue-300 {
+  color: #0369a1 !important;
+}
+
+html.light .text-purple-300 {
+  color: #6d28d9 !important;
 }
 
 html.light .text-orange-200,
@@ -293,7 +351,11 @@ html.light .bg-emerald-500\/20 {
   background-color: rgba(16, 185, 129, 0.14) !important;
 }
 
-/* 4. Pastel & Warm Culinary Rose/Red in Light Mode (replaces electric/neon magenta-red) */
+html.light .text-rose-200 {
+  color: #9f1239 !important;
+}
+
+/* 4. Pastel & Warm Culinary Rose/Red in Light Mode */
 html.light .text-rose-300,
 html.light .text-rose-400,
 html.light .text-rose-500,
@@ -371,7 +433,7 @@ html.light .hover\:shadow-\[0_0_30px_rgba\(244\,63\,94\,0\.2\)\]:hover {
   box-shadow: 0 4px 16px rgba(179, 68, 81, 0.12) !important;
 }
 
-/* 3. Light Vignette on Hero Images / Dish Photo Overlays so black recipe titles are crisp */
+/* 3. Light Vignette on Hero Images / Dish Photo Overlays so titles are crisp */
 html.light .relative.overflow-hidden > img + .bg-gradient-to-t,
 html.light .relative > img + .bg-gradient-to-t,
 html.light .relative.overflow-hidden > div[style*="background-image"] + .bg-gradient-to-t {
@@ -429,67 +491,59 @@ html.light .to-rose-950\/30 {
   --tw-gradient-to: rgba(179, 68, 81, 0.06) var(--tw-gradient-to-position) !important;
 }
 
-/* 6. Desktop Gourmet Portal (brand-* tokens) Light Mode */
+/* 6. Desktop Portal (brand-* tokens) Light Mode */
 html.light .bg-brand-charcoal,
 html.light .bg-brand-cardDark,
 html.light .lg\:bg-brand-charcoal {
-  background-color: #faf8f3 !important;
+  background-color: var(--token-bg-main) !important;
 }
 
 html.light .bg-brand-charcoal\/95,
 html.light .bg-brand-charcoal\/80,
 html.light .lg\:bg-brand-charcoal\/70 {
-  background-color: rgba(250, 248, 243, 0.94) !important;
+  background-color: color-mix(in srgb, var(--token-bg-main) 94%, transparent) !important;
 }
 
 html.light .bg-brand-surface,
 html.light .lg\:bg-brand-surface {
-  background-color: #ffffff !important;
-  box-shadow: 0 6px 22px rgba(180, 145, 55, 0.08);
+  background-color: var(--token-bg-surface) !important;
+  box-shadow: var(--token-shadow-card);
 }
 
 html.light .bg-brand-surface\/60,
 html.light .bg-brand-surface\/40,
 html.light .lg\:bg-brand-surface\/70 {
-  background-color: rgba(255, 255, 255, 0.88) !important;
+  background-color: color-mix(in srgb, var(--token-bg-surface) 88%, transparent) !important;
 }
 
 html.light .bg-brand-surfaceMuted,
 html.light .hover\:bg-brand-surfaceMuted:hover,
 html.light .hover\:bg-brand-surface:hover {
-  background-color: #f3efe6 !important;
-}
-
-html.light .bg-brand-amber {
-  background-color: #f3cc54 !important;
-}
-
-html.light .hover\:bg-brand-amberHover:hover {
-  background-color: #f8dc7a !important;
+  background-color: var(--token-bg-elevated) !important;
 }
 
 html.light .bg-brand-amber\/15,
 html.light .lg\:bg-brand-amber\/15,
 html.light .hover\:bg-brand-amber\/10:hover {
-  background-color: rgba(212, 175, 53, 0.16) !important;
+  background-color: color-mix(in srgb, var(--token-primary) 16%, transparent) !important;
 }
 
 html.light .bg-brand-emeraldBg,
 html.light .bg-brand-emeraldBg\/90 {
-  background-color: rgba(16, 185, 129, 0.14) !important;
+  background-color: var(--token-secondary-bg) !important;
 }
 
 html.light .bg-brand-border,
 html.light .bg-brand-border\/70 {
-  background-color: rgba(180, 145, 55, 0.28) !important;
+  background-color: var(--token-border) !important;
 }
 
 html.light .from-brand-surface {
-  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+  --tw-gradient-from: var(--token-bg-surface) var(--tw-gradient-from-position) !important;
 }
 
 html.light .to-brand-surfaceMuted {
-  --tw-gradient-to: #f7f3ea var(--tw-gradient-to-position) !important;
+  --tw-gradient-to: var(--token-bg-elevated) var(--tw-gradient-to-position) !important;
 }
 
 html.light .border-brand-border,
@@ -501,7 +555,7 @@ html.light .border-brand-border\/70,
 html.light .border-brand-border\/60,
 html.light .border-brand-border\/40,
 html.light .hover\:border-brand-border:hover {
-  border-color: rgba(180, 145, 55, 0.25) !important;
+  border-color: var(--token-border) !important;
 }
 
 html.light .border-brand-amber,
@@ -516,21 +570,21 @@ html.light .lg\:hover\:border-brand-amber\/60:hover,
 html.light .hover\:border-brand-amber\/50:hover,
 html.light .lg\:hover\:border-brand-amber\/50:hover,
 html.light .group:hover .group-hover\:border-brand-amber {
-  border-color: #c79a20 !important;
+  border-color: var(--token-border-strong) !important;
 }
 
 html.light .border-brand-emerald\/30,
 html.light .border-brand-emerald\/40 {
-  border-color: rgba(4, 120, 87, 0.35) !important;
+  border-color: color-mix(in srgb, var(--token-secondary) 35%, transparent) !important;
 }
 
 html.light .text-brand-cream,
 html.light .text-brand-cream\/85 {
-  color: #1c1917 !important;
+  color: var(--token-text-primary) !important;
 }
 
 html.light .text-brand-muted {
-  color: #655e55 !important;
+  color: var(--token-text-muted) !important;
 }
 
 html.light .text-brand-amber,
@@ -538,29 +592,35 @@ html.light .lg\:text-brand-amber,
 html.light .text-brand-amber\/90,
 html.light .hover\:text-brand-amber:hover,
 html.light .group:hover .group-hover\:text-brand-amber {
-  color: #967316 !important;
+  color: var(--token-primary-dark) !important;
 }
 
 html.light .text-brand-emerald {
-  color: #047857 !important;
-}
-
-html.light .text-brand-charcoal {
-  color: #1a1812 !important;
+  color: var(--token-secondary) !important;
 }
 
 /* CuisinesExplorer translucent glass overlays */
 html.light .cuisine-glass-card {
-  background-color: rgba(255, 255, 255, 0.32) !important;
+  background-color: color-mix(in srgb, var(--token-bg-surface) 35%, transparent) !important;
 }
 html.dark .cuisine-glass-card {
-  background-color: rgba(26, 24, 18, 0.35) !important;
+  background-color: color-mix(in srgb, var(--token-bg-main) 38%, transparent) !important;
 }
 html.light .cuisine-glass-scrim {
-  background-image: linear-gradient(to top, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 55%, transparent 100%) !important;
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--token-bg-surface) 65%, transparent) 0%,
+    color-mix(in srgb, var(--token-bg-surface) 28%, transparent) 55%,
+    transparent 100%
+  ) !important;
 }
 html.dark .cuisine-glass-scrim {
-  background-image: linear-gradient(to top, rgba(26, 24, 18, 0.72) 0%, rgba(26, 24, 18, 0.32) 55%, transparent 100%) !important;
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--token-bg-main) 75%, transparent) 0%,
+    color-mix(in srgb, var(--token-bg-main) 32%, transparent) 55%,
+    transparent 100%
+  ) !important;
 }
 
 @layer utilities {
@@ -575,29 +635,29 @@ html.dark .cuisine-glass-scrim {
   }
 }
 
-/* Global 1/3 border-radius reduction for all buttons and button-like links across the application */
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-sm {
+/* Artisan Gold scoped button/link border-radius reduction */
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-sm {
   border-radius: 0.083rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded {
   border-radius: 0.167rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-md {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-md {
   border-radius: 0.25rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-lg {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-lg {
   border-radius: 0.333rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-xl {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-xl {
   border-radius: 0.5rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-2xl {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-2xl {
   border-radius: 0.667rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-3xl {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-3xl {
   border-radius: 1rem !important;
 }
-:is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-full:is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"], [class*="px-8"], [class*="w-full"]):not([class*="size-"]) {
+html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-full:is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"], [class*="px-8"], [class*="w-full"]):not([class*="size-"]) {
   border-radius: 0.5rem !important;
 }
 
@@ -631,56 +691,37 @@ html.dark .cuisine-glass-scrim {
   }
 }
 
-/* SunEditor Dark & Light Theme Integration */
+/* SunEditor Dark & Light Theme Integration (Token-Driven) */
 .suneditor-app-wrapper .sun-editor {
   border: none !important;
-  background-color: #12151e !important;
-  color: #f1f5f9 !important;
+  background-color: var(--token-bg-surface) !important;
+  color: var(--token-text-primary) !important;
   font-family: inherit !important;
 }
 .suneditor-app-wrapper .sun-editor .se-toolbar {
-  background-color: #191d28 !important;
-  outline: 1px solid rgba(212, 175, 53, 0.2) !important;
+  background-color: var(--token-bg-elevated) !important;
+  outline: 1px solid var(--token-border) !important;
 }
 .suneditor-app-wrapper .sun-editor .se-btn {
-  color: #cbd5e1 !important;
+  color: var(--token-text-secondary) !important;
 }
 .suneditor-app-wrapper .sun-editor .se-btn:hover,
 .suneditor-app-wrapper .sun-editor .se-btn.active {
-  background-color: rgba(212, 175, 53, 0.18) !important;
-  color: #d4af35 !important;
+  background-color: color-mix(in srgb, var(--token-primary) 18%, transparent) !important;
+  color: var(--token-primary) !important;
 }
 .suneditor-app-wrapper .sun-editor .se-wrapper .se-wrapper-inner,
 .suneditor-app-wrapper .sun-editor .sun-editor-editable {
-  background-color: #0e1118 !important;
-  color: #f1f5f9 !important;
+  background-color: var(--token-bg-main) !important;
+  color: var(--token-text-primary) !important;
 }
 .suneditor-app-wrapper .sun-editor .se-resizing-bar {
-  background-color: #191d28 !important;
-  border-top: 1px solid rgba(212, 175, 53, 0.15) !important;
+  background-color: var(--token-bg-elevated) !important;
+  border-top: 1px solid var(--token-border) !important;
 }
 
-html.light .suneditor-app-wrapper .sun-editor {
-  background-color: #ffffff !important;
-  color: #1c1917 !important;
-}
-html.light .suneditor-app-wrapper .sun-editor .se-toolbar {
-  background-color: #f3efe6 !important;
-  outline: 1px solid rgba(150, 115, 22, 0.2) !important;
-}
-html.light .suneditor-app-wrapper .sun-editor .se-btn {
-  color: #44403c !important;
-}
 html.light .suneditor-app-wrapper .sun-editor .se-btn:hover,
 html.light .suneditor-app-wrapper .sun-editor .se-btn.active {
-  background-color: rgba(150, 115, 22, 0.14) !important;
-  color: #967316 !important;
-}
-html.light .suneditor-app-wrapper .sun-editor .se-wrapper .se-wrapper-inner,
-html.light .suneditor-app-wrapper .sun-editor .sun-editor-editable {
-  background-color: #faf8f3 !important;
-  color: #1c1917 !important;
-}
-html.light .suneditor-app-wrapper .sun-editor .se-resizing-bar {
-  background-color: #f3efe6 !important;
+  background-color: color-mix(in srgb, var(--token-primary-dark) 14%, transparent) !important;
+  color: var(--token-primary-dark) !important;
 }

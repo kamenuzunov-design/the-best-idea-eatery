@@ -106,16 +106,16 @@ const SystemHistory = () => {
           <div className="space-y-4">
             {snapshots.map((item) => (
               <div key={item.id} className="bg-surface-dark/50 border border-primary/10 rounded-2xl p-4 shadow-sm hover:border-primary/30 transition-all">
-                <div className="flex justify-between items-start mb-3">
-                  <div>
+                <div className="flex justify-between items-start gap-2 mb-3">
+                  <div className="min-w-0">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-primary/60 bg-primary/5 px-2 py-1 rounded-md mb-1 inline-block">
                       {getCollectionLabel(item.collection)}
                     </span>
-                    <h3 className="text-lg font-bold text-slate-100 leading-tight">
+                    <h3 className="text-lg font-bold text-slate-100 leading-tight break-words">
                       {item.snapshot.name || item.snapshot.nameBg || item.originalId}
                     </h3>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <span className="text-[10px] text-slate-500 block">{formatDate(item.metadata.timestamp)}</span>
                     <span className={`text-[10px] font-bold uppercase ${item.metadata.action === 'DELETE' ? 'text-rose-500' : 'text-amber-500'}`}>
                       {item.metadata.action}
@@ -123,11 +123,11 @@ const SystemHistory = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-primary/5">
-                  <div className="text-[10px] text-slate-400">
-                    <p className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">person</span>
-                      {item.metadata.editorEmail}
+                <div className="flex items-center justify-between flex-wrap gap-2 mt-4 pt-4 border-t border-primary/5">
+                  <div className="text-[10px] text-slate-400 min-w-0">
+                    <p className="flex items-center gap-1 truncate">
+                      <span className="material-symbols-outlined text-[14px] shrink-0">person</span>
+                      <span className="truncate">{item.metadata.editorEmail}</span>
                     </p>
                   </div>
                   <button

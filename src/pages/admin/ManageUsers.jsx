@@ -286,19 +286,19 @@ const ManageUsers = () => {
   return (
     <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 min-h-screen">
       <div className="sticky top-0 z-10 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center min-w-0">
+            <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors shrink-0">
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
-            <div>
-              <h1 className="text-xl font-bold text-slate-100">{t('manage_users.title')}</h1>
-              <p className="text-xs font-medium text-primary/70">
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-slate-100 truncate">{t('manage_users.title')}</h1>
+              <p className="text-xs font-medium text-primary/70 truncate">
                 {visibleUsers.length} {user?.role === ROLES.OWNER ? t('manage_users.registered_total') : t('manage_users.accessible_total')}
               </p>
             </div>
           </div>
-          <div className="flex bg-background-dark border border-primary/20 rounded-lg p-0.5">
+          <div className="flex bg-background-dark border border-primary/20 rounded-lg p-0.5 shrink-0">
             <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-md transition-colors flex items-center ${viewMode === 'grid' ? 'bg-primary/20 text-primary' : 'text-slate-500 hover:text-slate-300'}`} title={t('manage_users.views.grid')}>
               <span className="material-symbols-outlined text-[18px]">grid_view</span>
             </button>
@@ -318,7 +318,7 @@ const ManageUsers = () => {
           </button>
           <button 
             onClick={() => setStatusFilter('deactivated')}
-            className={`px-4 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-background-dark border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}
+            className={`px-4 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}
           >
             {t('manage_users.status_filter.deactivated')}
           </button>
@@ -360,8 +360,8 @@ const ManageUsers = () => {
 
               return (
               <div key={u.id} className={`bg-surface-dark/80 backdrop-blur-md border rounded-2xl p-4 shadow-lg flex flex-col gap-3 ${isDeleted ? 'border-rose-500/50 opacity-60' : !isActive ? 'border-amber-500/30 opacity-75' : 'border-primary/20'}`}>
-                <div className="flex justify-between items-start">
-                  <div className="flex items-center gap-3">
+                <div className="flex justify-between items-start gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div 
                       onClick={() => navigate(`/profile?uid=${u.id}`)}
                       className="size-10 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center overflow-hidden shrink-0 cursor-pointer hover:border-primary transition-colors"
@@ -373,19 +373,19 @@ const ManageUsers = () => {
                         <span className="material-symbols-outlined text-primary text-xl">person</span>
                       )}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 
                         onClick={() => navigate(`/profile?uid=${u.id}`)} 
-                        className="text-slate-100 font-bold flex items-center gap-2 hover:text-primary cursor-pointer transition-colors"
+                        className="text-slate-100 font-bold flex items-center gap-2 hover:text-primary cursor-pointer transition-colors truncate"
                       >
                         {userName}
                       </h3>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">{userEmail}</p>
+                      <p className="text-xs text-slate-400 font-mono mt-0.5 truncate">{userEmail}</p>
                     </div>
                   </div>
                   <button 
                     onClick={() => setRoleFilter(userRole)}
-                    className={`text-[10px] font-bold uppercase px-2 py-1 rounded border hover:scale-105 transition-transform ${
+                    className={`text-[10px] font-bold uppercase px-2 py-1 rounded border hover:scale-105 transition-transform shrink-0 ${
                       userRole === ROLES.OWNER ? 'bg-amber-500/10 text-amber-500 border-amber-500/30' :
                       userRole === ROLES.ADMIN ? 'bg-rose-500/10 text-rose-500 border-rose-500/30' :
                       userRole === ROLES.MODERATOR ? 'bg-blue-500/10 text-blue-500 border-blue-500/30' :
@@ -398,7 +398,7 @@ const ManageUsers = () => {
                 
                 {u.id !== user.uid && (
                   <div className="flex flex-col gap-3 mt-2 pt-3 border-t border-primary/10">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">
                           {t('manage_users.card_role')}
@@ -460,7 +460,7 @@ const ManageUsers = () => {
                         <td className="px-3 py-2">
                           <button 
                             onClick={() => setRoleFilter(userRole)}
-                            className={`text-[9px] font-bold px-1.5 py-0.5 rounded border hover:bg-white/5 transition-colors ${
+                            className={`text-[9px] font-bold px-1.5 py-0.5 rounded border hover:bg-primary/10 transition-colors ${
                               userRole === ROLES.OWNER ? 'text-amber-500 border-amber-500/30' :
                               userRole === ROLES.ADMIN ? 'text-rose-500 border-rose-500/30' :
                               userRole === ROLES.MODERATOR ? 'text-blue-500 border-blue-500/30' :

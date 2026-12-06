@@ -99,18 +99,18 @@ const AdminDashboard = () => {
         )}
         
         {/* Moderation */}
-        <Link to="/admin/moderation" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-rose-500/30 shadow-[0_0_20px_rgba(244,63,94,0.1)] hover:shadow-[0_0_30px_rgba(244,63,94,0.2)] transition-all cursor-pointer group relative overflow-hidden flex items-center gap-4">
+        <Link to="/admin/moderation" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-rose-500/30 shadow-lg shadow-rose-500/10 hover:shadow-rose-500/20 transition-all cursor-pointer group relative overflow-hidden flex items-center gap-4">
           <div className="absolute top-0 right-0 bg-rose-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-md">
             {t('admin_dashboard.pending_count', { count: pendingCount })}
           </div>
           <div className="size-12 rounded-xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
             <span className="material-symbols-outlined text-2xl font-bold">gavel</span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.moderation_title')}</h3>
             <p className="text-xs text-slate-400">{t('admin_dashboard.moderation_desc')}</p>
           </div>
-          <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+          <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
         </Link>
 
         {/* Users Management */}
@@ -118,25 +118,38 @@ const AdminDashboard = () => {
           <div className="size-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
             <span className="material-symbols-outlined text-2xl font-bold">manage_accounts</span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.users_title')}</h3>
             <p className="text-xs text-slate-400">{t('admin_dashboard.users_desc')}</p>
           </div>
-          <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+          <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
         </Link>
 
+        {/* Appearance & CMS Templates (Owner & Admin only) */}
+        {(user.role === ROLES.OWNER || user.role === ROLES.ADMIN) && (
+          <Link to="/admin/appearance" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-primary/30 shadow-lg shadow-primary/15 hover:shadow-primary/25 transition-all cursor-pointer group flex items-center gap-4">
+            <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-background-dark shadow-md group-hover:scale-110 transition-transform shrink-0">
+              <span className="material-symbols-outlined text-2xl font-bold">palette</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.appearance_title')}</h3>
+              <p className="text-xs text-slate-400">{t('admin_dashboard.appearance_desc')}</p>
+            </div>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
+          </Link>
+        )}
 
         {/* Activity Log */}
         {user.role === ROLES.OWNER && (
           <Link to="/admin/activity" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-primary/20 shadow-lg hover:shadow-primary/10 transition-all cursor-pointer group flex items-center gap-4">
-            <div className="size-12 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
+            <div className="size-12 rounded-xl bg-brand-surfaceMuted border border-brand-border flex items-center justify-center text-primary shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">history</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.activity_title')}</h3>
               <p className="text-xs text-slate-400">{t('admin_dashboard.activity_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </Link>
         )}
 
@@ -147,53 +160,53 @@ const AdminDashboard = () => {
             <div className="size-12 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">cloud_sync</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.backup_title')}</h3>
               <p className="text-xs text-slate-400">{t('admin_dashboard.backup_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </Link>
         )}
 
         {/* Advertising */}
         {(user.role === ROLES.OWNER || user.role === ROLES.ADMIN) && (
-          <Link to="/admin/ads" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-amber-500/30 shadow-[0_0_20px_rgba(245,158,11,0.1)] hover:shadow-[0_0_30px_rgba(245,158,11,0.2)] transition-all cursor-pointer group flex items-center gap-4">
+          <Link to="/admin/ads" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-amber-500/30 shadow-lg shadow-primary/15 hover:shadow-primary/25 transition-all cursor-pointer group flex items-center gap-4">
             <div className="size-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">campaign</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.ads_title')}</h3>
               <p className="text-xs text-slate-400">{t('admin_dashboard.ads_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </Link>
         )}
 
         {/* AI Configuration */}
         {(user.role === ROLES.OWNER || user.role === ROLES.ADMIN) && (
-          <Link to="/admin/ai-config" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.1)] hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] transition-all cursor-pointer group flex items-center gap-4">
+          <Link to="/admin/ai-config" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-purple-500/30 shadow-lg shadow-purple-500/10 hover:shadow-purple-500/20 transition-all cursor-pointer group flex items-center gap-4">
             <div className="size-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">psychology</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.ai_config_title')}</h3>
               <p className="text-xs text-slate-400">{t('admin_dashboard.ai_config_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </Link>
         )}
 
         {/* Gourmet Events Management */}
         {(user.role === ROLES.OWNER || user.role === ROLES.ADMIN || user.role === ROLES.MODERATOR) && (
-          <Link to="/admin/events" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-primary/30 shadow-[0_0_20px_rgba(212,175,53,0.1)] hover:shadow-[0_0_30px_rgba(212,175,53,0.2)] transition-all cursor-pointer group flex items-center gap-4">
-            <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-[#b8860b] flex items-center justify-center text-background-dark shadow-md group-hover:scale-110 transition-transform shrink-0">
+          <Link to="/admin/events" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-primary/30 shadow-lg shadow-primary/15 hover:shadow-primary/25 transition-all cursor-pointer group flex items-center gap-4">
+            <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-background-dark shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-black">event</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('gourmet_events.admin.title')}</h3>
               <p className="text-xs text-slate-400">{t('gourmet_events.admin.subtitle')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </Link>
         )}
 
@@ -204,16 +217,16 @@ const AdminDashboard = () => {
             disabled={!hasApiKey}
             onClick={() => hasApiKey && setIsPriceModalOpen(true)}
             title={!hasApiKey ? t('price_updater.no_api_key', 'Изисква конфигуриран Google (Gemini) API ключ.') : undefined}
-            className={`w-full text-left bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.1)] transition-all group flex items-center gap-4 ${
+            className={`w-full text-left bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-emerald-500/30 shadow-lg shadow-emerald-500/10 transition-all group flex items-center gap-4 ${
               hasApiKey
-                ? 'hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] cursor-pointer'
+                ? 'hover:shadow-emerald-500/20 cursor-pointer'
                 : 'opacity-50 cursor-not-allowed'
             }`}
           >
             <div className="size-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">euro</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('admin_dashboard.update_prices_title', 'Актуализирай цени')}</h3>
               <p className="text-xs text-slate-400">
                 {hasApiKey
@@ -221,7 +234,7 @@ const AdminDashboard = () => {
                   : t('price_updater.no_api_key', 'Изисква конфигуриран Google (Gemini) API ключ.')}
               </p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-brand-muted">chevron_right</span>
           </button>
         )}
 

@@ -30,14 +30,14 @@ const DataDashboard = () => {
         
         {/* Recipes */}
         <Link to="/admin/recipes" className="bg-surface-dark/80 backdrop-blur-md rounded-2xl p-5 border border-primary/20 shadow-lg hover:shadow-primary/10 transition-all cursor-pointer group flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-gradient-to-br from-[#b8860b] to-primary flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
+          <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-on-primary shadow-md group-hover:scale-110 transition-transform shrink-0">
             <span className="material-symbols-outlined text-2xl font-bold">restaurant_menu</span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <h3 className="text-lg font-bold text-slate-100">{t('data_dashboard.recipes_title')}</h3>
             <p className="text-xs text-slate-400">{t('data_dashboard.recipes_desc')}</p>
           </div>
-          <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+          <span className="material-symbols-outlined text-slate-500 shrink-0">chevron_right</span>
         </Link>
 
         {/* Products / Ingredients */}
@@ -46,11 +46,11 @@ const DataDashboard = () => {
             <div className="size-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">kitchen</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('data_dashboard.ingredients_title')}</h3>
               <p className="text-xs text-slate-400">{t('data_dashboard.ingredients_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-slate-500 shrink-0">chevron_right</span>
           </Link>
         )}
 
@@ -60,11 +60,11 @@ const DataDashboard = () => {
             <div className="size-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">folder_open</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('data_dashboard.ingredient_groups_title')}</h3>
               <p className="text-xs text-slate-400">{t('data_dashboard.ingredient_groups_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-slate-500 shrink-0">chevron_right</span>
           </Link>
         )}
 
@@ -74,11 +74,11 @@ const DataDashboard = () => {
             <div className="size-12 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">scale</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('data_dashboard.measurements_title')}</h3>
               <p className="text-xs text-slate-400">{t('data_dashboard.measurements_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-slate-500 shrink-0">chevron_right</span>
           </Link>
         )}
 
@@ -88,11 +88,11 @@ const DataDashboard = () => {
             <div className="size-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform shrink-0">
               <span className="material-symbols-outlined text-2xl font-bold">public</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h3 className="text-lg font-bold text-slate-100">{t('data_dashboard.cuisines_title')}</h3>
               <p className="text-xs text-slate-400">{t('data_dashboard.cuisines_desc')}</p>
             </div>
-            <span className="material-symbols-outlined text-slate-500">chevron_right</span>
+            <span className="material-symbols-outlined text-slate-500 shrink-0">chevron_right</span>
           </Link>
         )}
 

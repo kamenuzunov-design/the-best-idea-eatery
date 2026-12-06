@@ -21,28 +21,39 @@
 src/
 ├── assets/          # Статични ресурси (изображения, шрифтове)
 ├── components/      # Преизползваеми UI компоненти
-│   ├── Header.jsx   # Хедър на приложението
-│   └── Navigation.jsx # Навигационно меню
-├── context/         # React Context доставчици (Global State Management)
-├── data/            # Статични данни и таксономии (cuisines, recipe_categories)
+│   ├── Header.jsx   # Класически мобилен хедър
+│   ├── Navigation.jsx # Класическа мобилна долна лента
+│   ├── DesktopHeader.jsx # Класически десктоп хедър
+│   ├── DesktopFooter.jsx # Споделен десктоп футър
+│   └── shells/      # Многошаблонна shell архитектура (AppShell, Editorial*, FreshMarket*)
+├── context/         # React Context доставчици (AuthContext, AppContext, ThemeContext)
+├── data/            # Статични данни и таксономии (cuisines, recipe_categories, wines, achievements)
 ├── lib/             # Споделени библиотеки и конфигурации
 │   ├── firebase.js  # Конфигурация за връзка с Firebase
 │   ├── imageUtils.js # Помощни функции за преоразмеряване на снимки
 │   ├── moderationUtils.js # Интеграция с Google Cloud Vision API за модерация
-│   ├── localeUtils.js # Многоезична помощ за локализация (BG, EN, IT, FR, DE)
+│   ├── localeUtils.js # Многоезична помощ за локализация (BG, EN, ES, IT, FR, DE)
 │   ├── activityLogger.js # Логика за записване на системни действия
 │   ├── wineMatcher.js   # Интелигентен сомелиерски алгоритъм за винено съчетаване
 │   └── recipeMatcherEngine.js # Двигател за съпоставяне на съставки и килер (3 нива, Staples, ротация)
 ├── models/          # Дефиниции на модели/интерфейси (ако се използва TypeScript или JSDoc)
-├── pages/           # Компоненти, представляващи отделните страници
-│   ├── Home.jsx             # Начална страница
+├── pages/           # Компоненти, представляващи отделните страници (41 страници)
+│   ├── Home.jsx             # Начална страница (шаблон-адаптивни Hero и карти)
 │   ├── Pantry.jsx           # Управление на килера
 │   ├── AIAssistant.jsx      # AI асистент
 │   ├── RecipeDetail.jsx     # Детайли за рецепта
+│   ├── AdminDashboard.jsx   # Контролен панел за администрация
+│   ├── admin/
+│   │   ├── ManageAppearance.jsx # Глобален CMS избор на шаблон (/admin/appearance)
+│   │   └── ...              # Останалите 14 административни страници
 │   └── ...                  # Други страници
-├── index.css        # Глобални стилове на Tailwind CSS
+├── styles/
+│   └── templates.css # CSS custom properties (--token-*) за 3 шаблона x 2 теми
+├── templates/
+│   └── registry.js  # Централен регистър и метаданни на CMS шаблоните
+├── index.css        # Tailwind v4 @theme inline токенизация и глобални light/dark правила
 ├── main.jsx         # Входна точка на приложението (Mounting)
-└── App.jsx          # Главен компонент, съдържащ маршрутизацията
+└── App.jsx          # Главен компонент с <AppShell> и маршрутизацията
 ```
 
 ## Модел на данните (Firestore - на базата на първоначалния SQL дизайн)
@@ -74,6 +85,8 @@ src/
     *   Архив на предишни версии на рецепти, продукти и мерни единици за сигурно възстановяване.
 10. **`community_posts`** (Имплементирана)
     *   Единствен източник на истина (Source of Truth) за Гурме Общност (`/community`). Всеки пост се съхранява като отделен документ `community_posts/{postId}` с атомарни операции за харесвания (`arrayUnion`/`arrayRemove`), транзакции за коментари/реакции и поддръжка на soft-delete (`is_deleted: true` с одит запис в `activity_logs`, видим и възстановим само за Администратор/Собственик; физическо изтриване само от Администратор/Собственик).
+11. **`settings` (`settings/appearance`, `settings/ai_config`, `settings/gourmet_events`)** (Имплементирана)
+    *   `settings/appearance` съхранява глобалния активен CMS шаблон (`templateId`: `'artisan-gold' | 'editorial-bistro' | 'fresh-market'`, `updatedAt`, `updatedBy`). В `firestore.rules` четенето е публично (`allow read: if true`), а записът е разрешен единствено за `ADMIN` и `OWNER` (`isAdminOrOwner()`).
 
 ### Firebase Storage Структура
 *   `profiles/{uid}/avatar_{timestamp}.jpg`: Профилни снимки на потребителите (max 800px).
@@ -83,7 +96,7 @@ src/
 
 *   **Автентикация и Роли:** `AuthContext` управлява 5 потребителски роли: Гост, Потребител, Модератор, Администратор и Собственик (OWNER). Йерархията осигурява гранулиран контрол върху чувствителни модули като потребителски данни и архиви.
 *   **Интернационализация:** `i18next` управлява преводите. Преводите на интерфейса се зареждат локално, докато съдържанието генерирано от потребители (рецепти, съставки) се извлича от базата данни (Firestore).
-*   **Стилизация:** Tailwind CSS отговаря за "тъмната" и елегантна тема, базирана на насоките от Stitch.
+*   **Стилизация и CMS шаблони:** Tailwind CSS v4 (`@theme inline` в `src/index.css`) + CSS custom properties в `src/styles/templates.css` управляват динамично Тъмната и Светлата тема за 3 визуални шаблона (`artisan-gold`, `editorial-bistro`, `fresh-market`) без потребителски override на шаблона в профила.
 *   **Оптимизация на ресурси:** Използва се `Canvas API` (`imageUtils.js`) за автоматично мащабиране на изображенията на клиента преди качване в Storage.
 *   **Таксономия:** Статични JSON-базирани структури (`src/data/`) за Кухни и Категории рецепти, които осигуряват консистентност в цялото приложение.
 
@@ -148,6 +161,25 @@ src/
 
 5. **Мост към Chef AI:**
    * Интегриран директен параметър `location.state.autoPrompt` към `/ai-assistant` за автоматично стартиране на диалог с Шеф AI при желание за съвет или замяна на липсваща съставка.
+
+## 7. CMS двигател за външен вид, токенизация и многошаблонни обвивки
+
+1. **CSS Custom Properties (`src/styles/templates.css`) & Tailwind v4 `@theme inline` (`src/index.css`):**
+   * `src/styles/templates.css` дефинира пълния набор от `--token-*` променливи (`--token-bg-main`, `--token-bg-surface`, `--token-bg-elevated`, `--token-primary`, `--token-primary-dark`, `--token-primary-light`, `--token-primary-hover`, `--token-on-primary`, `--token-secondary`, `--token-secondary-bg`, `--token-text-primary`, `--token-text-secondary`, `--token-text-muted`, `--token-border`, `--token-border-strong`, `--token-font-body`, `--token-font-heading`, `--token-radius-card`, `--token-radius-btn`, `--token-shadow-card`) за 3 шаблона × 2 теми (`html[data-template="..."].dark` и `.light`, с `:root` резервна стойност `artisan-gold` dark), както и помощните класове `.tpl-card`, `.tpl-btn` и scoped правила за `Playfair Display` и `1px` разделители при `editorial-bistro`.
+   * Статичните `colors` и `fontFamily` блокове са премахнати от `tailwind.config.js`, така че блокът `@theme inline` в `src/index.css` е единственият източник на истина (22 токена за `--color-*` и `--font-*`, сочещи към `var(--token-*)`), което позволява на Tailwind v4 да компилира opacity модификаторите чрез нативен `color-mix`.
+   * Правилата в `html.light` и SunEditor стиловете в `src/index.css` използват `var(--token-*)`, а специфичното 1/3 закръгляване и златисти сенки/градиенти са строго ограничени до `html[data-template="artisan-gold"]`.
+
+2. **Регистър на шаблоните (`src/templates/registry.js`) и `ThemeContext.jsx`:**
+   * `src/templates/registry.js` експортира `DEFAULT_TEMPLATE_ID` (`'artisan-gold'`), `TEMPLATE_IDS`, `TEMPLATES`, `TEMPLATES_BY_ID`, `normalizeTemplateId` и `getTemplateMeta`.
+   * `src/context/ThemeContext.jsx` запазва личния Dark/Light превключвател (`app_theme` в `localStorage` и `users/{uid}.preferences.theme`) и добавя слушател в реално време `onSnapshot(doc(db, 'settings', 'appearance'), ...)` за глобалния `templateId` и `templateMeta`, като синхронизира `document.documentElement.dataset.template` и `localStorage.app_template`.
+   * При липсващ документ в snapshot се проверява `!snap.metadata?.fromCache`, за да се предотврати изтриване на кеширания в `localStorage` шаблон при офлайн режим или първоначално зареждане от кеш.
+   * **Без потребителски override:** Единствено `OWNER` / `ADMIN` сменят глобалния шаблон през `ManageAppearance.jsx` (`/admin/appearance`); профилните страници (`ProfileSettings.jsx`, `EditProfile.jsx`) не съдържат превключвател на шаблони.
+
+3. **Многошаблонна Shell архитектура (`src/components/shells/`):**
+   * `AppShell.jsx` обвива маршрутите в `src/App.jsx`, рендерира `<GDPRConsent />` и `<AdBanner />`, и избира активния Desktop/Mobile интерфейс според `templateId`:
+     * `artisan-gold`: `Header.jsx` + `Navigation.jsx` (Mobile) / `DesktopHeader.jsx` + `DesktopFooter.jsx` (Desktop).
+     * `editorial-bistro`: `EditorialMobileShell.jsx` (Mobile) / `EditorialDesktopHeader.jsx` + `DesktopFooter.jsx` (Desktop) с центриран Masthead, редакционна навигационна лента и `1px` разделители.
+     * `fresh-market`: `FreshMarketMobileNav.jsx` (Mobile с плаваща „Island“ долна лента) / Desktop с единния `DesktopHeader` (1-редов хедър + Drawer) и `<DesktopFooter />` (страничното меню `FreshMarketSidebarLayout.jsx` вече не се използва).
 
 ## Модел на потока на данните (Data Flow)
 

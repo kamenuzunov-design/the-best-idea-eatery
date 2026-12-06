@@ -1002,7 +1002,9 @@
     "ai_config_title": "Configuración y Modelos de IA",
     "ai_config_desc": "Gestionar modelos Google Gemini y ajustes de API",
     "update_prices_title": "Actualizar precios",
-    "update_prices_desc": "Actualizar los precios medios europeos de ingredientes (EUR) con IA."
+    "update_prices_desc": "Actualizar los precios medios europeos de ingredientes (EUR) con IA.",
+    "appearance_title": "Apariencia y Plantillas",
+    "appearance_desc": "Plantilla CMS global e identidad visual del sitio"
   },
   "ai_config": {
     "title": "Configuración y Modelos de IA",
@@ -2407,5 +2409,74 @@
     "never_updated": "Aún no actualizado",
     "saved_in_db": "Guardados en base de datos",
     "partial_error": "Algunos lotes fallaron ({{error}}). Guardados en Firestore: {{count}}."
+  },
+  "appearance": {
+    "title": "Apariencia y Plantillas",
+    "subtitle": "Selección global de interfaz CMS para todos los visitantes",
+    "global_notice_short": "Ajuste Global",
+    "global_scope_title": "Plantilla Global Única",
+    "global_scope_desc": "La plantilla seleccionada se aplica en tiempo real a todos los usuarios e invitados. Cada visitante conserva su preferencia personal de modo Oscuro o Claro.",
+    "last_updated_by": "Última actualización por",
+    "choose_template": "Elegir plantilla CMS",
+    "active_badge": "Activa",
+    "selected_badge": "Seleccionada",
+    "fonts_label": "Fuentes",
+    "dark_short": "Oscuro",
+    "light_short": "Claro",
+    "live_preview_title": "Vista Previa Interactiva",
+    "preview_meta": "Plantilla: {{name}} · Diseño: {{layout}}",
+    "preview_dark": "Modo Oscuro",
+    "preview_light": "Modo Claro",
+    "preview_edition": "Vista Culinaria",
+    "preview_hero_title": "Risotto de Boletus con Aceite de Trufa Negra",
+    "preview_hero_desc": "Una propuesta gourmet aromática adaptada a los ingredientes de temporada de tu despensa.",
+    "preview_card_title": "Tartaletas de Higo y Mascarpone",
+    "layout_classic": "Cabecera Superior Clásica + Cuadrícula de 4 Columnas",
+    "layout_editorial": "Cabecera Editorial Centrada + Hero Dividido",
+    "layout_sidebar": "Barra Lateral Fija + Tarjetas Bento",
+    "unsaved_hint": "Has seleccionado la plantilla \"{{name}}\". Pulsa \"Guardar cambios\" para activarla globalmente.",
+    "synced_hint": "La plantilla global activa actualmente es \"{{name}}\".",
+    "save_btn": "Guardar cambios",
+    "saving_btn": "Guardando...",
+    "save_success": "¡Plantilla global actualizada con éxito para todos los visitantes!",
+    "save_error": "Error al guardar la plantilla",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Clásico · Espresso y Oro",
+        "description": "Estética gourmet cálida con tonos espresso, acentos dorados, tipografía Work Sans y cabecera clásica."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Revista Culinaria · Terracota y Serif",
+        "description": "Estilo editorial refinado con títulos Playfair Display, líneas nítidas, cabecera centrada y Hero dividido 60/40."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Portal Orgánico · Esmeralda y Manrope",
+        "description": "Portal culinario fresco con barra lateral izquierda fija, Bento Hero, tarjetas redondeadas y barra móvil flotante."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Edición Culinaria",
+      "masthead_tagline": "Recetas seleccionadas, sabor de temporada y maridaje",
+      "search_toggle": "Buscar",
+      "menu_label": "Secciones",
+      "featured_story": "Receta de Portada"
+    },
+    "fresh": {
+      "portal_badge": "Portal Culinario Fresco",
+      "sidebar_discover": "Descubrir",
+      "sidebar_kitchen": "Mi Cocina",
+      "sidebar_community": "Comunidad y Eventos",
+      "bento_pantry_title": "Despensa Inteligente",
+      "bento_pantry_desc": "Controla tu inventario y caducidad de un vistazo",
+      "bento_ai_title": "Asistente Chef AI",
+      "bento_ai_desc": "Ideas personalizadas con tus ingredientes",
+      "open_pantry": "Ir a Despensa",
+      "open_ai": "Consultar AI"
+    }
   }
 }

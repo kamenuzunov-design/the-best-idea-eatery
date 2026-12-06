@@ -273,7 +273,7 @@ const GourmetEvents = () => {
     <div className="relative flex w-full flex-col bg-background-dark font-display pb-6 lg:pb-8 overflow-x-hidden">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[150] bg-emerald-500 text-background-dark px-5 py-2.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[150] bg-emerald-600 text-white px-5 py-2.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 animate-in fade-in duration-200">
           <span className="material-symbols-outlined text-base font-black">check_circle</span>
           <span>{toastMsg}</span>
         </div>
@@ -316,7 +316,7 @@ const GourmetEvents = () => {
                 onClick={() => setActiveTab(tabKey)}
                 className={`py-2.5 px-3 rounded-xl text-[11px] font-extrabold uppercase tracking-wider border transition-all flex items-center justify-center gap-1.5 cursor-pointer truncate ${
                   isActive
-                    ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark border-amber-300/50 shadow-md'
+                    ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark border-primary-light/50 shadow-md'
                     : 'bg-surface-dark border-primary/20 text-slate-300 hover:border-primary/50 hover:text-primary'
                 }`}
               >
@@ -383,7 +383,7 @@ const GourmetEvents = () => {
                           )}
                         </div>
 
-                        <h3 className="text-2xl font-black text-white tracking-tight leading-snug group-hover:text-brand-amber transition-colors">
+                        <h3 className="text-2xl font-black text-slate-100 tracking-tight leading-snug group-hover:text-brand-amber transition-colors">
                           {title}
                         </h3>
 
@@ -421,7 +421,7 @@ const GourmetEvents = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 text-brand-charcoal font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 active:scale-95 transition-all"
+                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-md hover:brightness-110 active:scale-95 transition-all"
                               >
                                 <span className="material-symbols-outlined text-base">videocam</span>
                                 <span>{t('gourmet_events.join_online_event_btn', 'Влез в срещата')}</span>
@@ -449,7 +449,7 @@ const GourmetEvents = () => {
                   {/* Mobile Featured Event Card (< lg) */}
                   <div
                     onClick={() => handleOpenEventModal(featuredEvent)}
-                    className="lg:hidden relative group overflow-hidden rounded-3xl bg-surface-dark border border-primary/30 shadow-[0_10px_30px_rgba(212,175,53,0.15)] cursor-pointer"
+                    className="lg:hidden relative group overflow-hidden rounded-3xl bg-surface-dark border border-primary/30 shadow-lg shadow-primary/20 cursor-pointer"
                   >
                     <div className="aspect-[16/10] w-full relative overflow-hidden">
                       <img
@@ -473,13 +473,13 @@ const GourmetEvents = () => {
                           {t(`gourmet_events.categories.${featuredEvent.category || 'masterclass'}`)}
                         </span>
                         {existingBooking && (
-                          <span className="bg-emerald-500 text-background-dark text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
+                          <span className="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
                             {t('gourmet_events.booked_badge', { seats: existingBooking.seats })}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight drop-shadow-md">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-100 leading-tight drop-shadow-md">
                         {title}
                       </h3>
 
@@ -516,7 +516,7 @@ const GourmetEvents = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="px-3.5 py-2.5 rounded-xl bg-emerald-500 text-background-dark font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:brightness-110 active:scale-95 transition-all"
+                                className="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:brightness-110 active:scale-95 transition-all"
                               >
                                 <span className="material-symbols-outlined text-sm">videocam</span>
                                 <span>{t('gourmet_events.join_online_event_btn', 'Влез в срещата')}</span>
@@ -531,7 +531,7 @@ const GourmetEvents = () => {
                             className={`px-5 py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer ${
                               existingBooking
                                 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                                : 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark hover:scale-105'
+                                : 'bg-gradient-to-r from-primary to-primary-dark text-background-dark hover:scale-105'
                             }`}
                           >
                             {existingBooking ? t('gourmet_events.manage_booking_btn') : t('gourmet_events.book_btn')}
@@ -682,7 +682,7 @@ const GourmetEvents = () => {
             onClick={() =>
               navigate('/ai-assistant', { state: { autoPrompt: t('gourmet_events.chef_ai_prompt') } })
             }
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
             title={t('pantry.chef_ai_btn')}
           >
             <span className="material-symbols-outlined text-base font-black">auto_awesome</span>
@@ -718,7 +718,7 @@ const GourmetEvents = () => {
                 <span className="px-2.5 py-0.5 rounded-full bg-primary text-background-dark text-[10px] font-black uppercase tracking-wider">
                   {t(`gourmet_events.categories.${selectedEvent.category || 'masterclass'}`)}
                 </span>
-                <h3 className="text-lg font-extrabold text-white mt-1 leading-snug drop-shadow-md">
+                <h3 className="text-lg font-extrabold text-slate-100 mt-1 leading-snug drop-shadow-md">
                   {getEventTitle(selectedEvent)}
                 </h3>
               </div>
@@ -780,7 +780,7 @@ const GourmetEvents = () => {
                             href={selectedEvent.meeting_url || selectedEvent.external_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition-all"
+                            className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition-all"
                           >
                             <span className="material-symbols-outlined text-base">login</span>
                             <span>{t('gourmet_events.join_online_event_btn', 'Влез в срещата')}</span>
@@ -842,7 +842,7 @@ const GourmetEvents = () => {
               )}
 
               {/* Seats & Contact Inputs */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300 block mb-1.5">
                     {t('gourmet_events.booking_modal.seats_label')}
@@ -912,7 +912,7 @@ const GourmetEvents = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
                 >
                   {myBookingByEventId[selectedEvent.id]
                     ? t('gourmet_events.booking_modal.update_btn')

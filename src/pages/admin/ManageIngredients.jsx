@@ -1011,14 +1011,14 @@ const ManageIngredients = () => {
         {/* Header Block: Row 1 & Row 2 */}
         <div className="flex flex-col space-y-1">
           {/* Row 1: Back Button, Title, Export CSV, Import CSV, View Toggle */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center min-w-0">
+              <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors shrink-0">
                 <span className="material-symbols-outlined">arrow_back</span>
               </button>
-              <h1 className="text-xl font-bold text-slate-100">{t('ingredients.title')}</h1>
+              <h1 className="text-xl font-bold text-slate-100 truncate">{t('ingredients.title')}</h1>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {(isAdmin || isOwner) && (
                 <>
                   <button
@@ -1027,7 +1027,7 @@ const ManageIngredients = () => {
                     className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors text-xs font-bold border border-emerald-500/20"
                   >
                     <span className="material-symbols-outlined text-[18px]">download</span>
-                    {t('ingredients.export_csv')}
+                    <span className="hidden sm:inline">{t('ingredients.export_csv')}</span>
                   </button>
                   <button
                     onClick={() => csvImportRef.current?.click()}
@@ -1044,10 +1044,12 @@ const ManageIngredients = () => {
                        csvStatus === 'done'    ? 'check_circle' :
                        csvStatus === 'error'   ? 'error' : 'upload'}
                     </span>
-                    {csvStatus === 'parsing' ? t('ingredients.parsing') :
-                     csvStatus === 'saving'   ? t('ingredients.saving') :
-                     csvStatus === 'done'     ? t('ingredients.done') :
-                     csvStatus === 'error'    ? t('ingredients.error') : t('ingredients.import_csv')}
+                    <span className="hidden sm:inline">
+                      {csvStatus === 'parsing' ? t('ingredients.parsing') :
+                       csvStatus === 'saving'   ? t('ingredients.saving') :
+                       csvStatus === 'done'     ? t('ingredients.done') :
+                       csvStatus === 'error'    ? t('ingredients.error') : t('ingredients.import_csv')}
+                    </span>
                   </button>
                   <input
                     ref={csvImportRef}
@@ -1110,7 +1112,7 @@ const ManageIngredients = () => {
           </button>
           <button 
             onClick={() => setStatusFilter('deactivated')}
-            className={`px-4 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-background-dark border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}
+            className={`px-4 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}
           >
             {t('ingredients.filter_deactivated')}
           </button>
@@ -1197,13 +1199,13 @@ const ManageIngredients = () => {
             )}
             <div className="col-span-1 md:col-span-2">
               <label className="text-xs text-slate-400 font-medium mb-1 block">{t('ingredients.slug_id')}</label>
-              <div className="flex gap-4 items-center">
+              <div className="flex flex-wrap sm:flex-nowrap gap-3 sm:gap-4 items-center">
                 <input 
                   value={slug} 
                   onChange={(e) => setSlug(e.target.value)} 
                   required 
                   disabled={!!editingId} 
-                  className="flex-1 bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm opacity-70 focus:outline-none focus:border-primary/50 disabled:cursor-not-allowed" 
+                  className="flex-1 min-w-0 bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm opacity-70 focus:outline-none focus:border-primary/50 disabled:cursor-not-allowed" 
                   placeholder="tomato" 
                 />
                 <label className="flex items-center gap-2 cursor-pointer pr-2 shrink-0">
@@ -1287,11 +1289,11 @@ const ManageIngredients = () => {
             {unitsMapping.length === 0 && <p className="text-[10px] text-slate-500 italic">{t('ingredients.no_units_mapped')}</p>}
             <div className="space-y-2">
               {unitsMapping.map((mapping, idx) => (
-                <div key={idx} className="flex gap-1.5 items-center">
+                <div key={idx} className="flex gap-1.5 items-center min-w-0">
                   <select 
                     value={mapping.unit_id} 
                     onChange={(e) => handleUnitMappingChange(idx, 'unit_id', e.target.value)}
-                    className="flex-1 bg-background-dark border border-primary/20 rounded p-1 text-slate-100 text-[11px] focus:outline-none focus:border-primary/50"
+                    className="flex-1 min-w-0 bg-background-dark border border-primary/20 rounded p-1 text-slate-100 text-[11px] focus:outline-none focus:border-primary/50"
                   >
                     <option value="">{t('ingredients.select_unit')}</option>
                     {measurements.map(m => (
@@ -1390,11 +1392,11 @@ const ManageIngredients = () => {
               <div key={groupKey} className="space-y-3">
                 <div className="flex items-center gap-3 px-2">
                   <span className="h-[1px] flex-1 bg-primary/20"></span>
-                  <div className="flex items-center gap-2 text-primary">
-                    <span className="material-symbols-outlined text-[24px]">
+                  <div className="flex items-center gap-2 text-primary min-w-0">
+                    <span className="material-symbols-outlined text-[24px] shrink-0">
                       {groupKey === 'other' ? 'inventory_2' : getGroupIcon(groupKey)}
                     </span>
-                    <h3 className="text-[18px] font-black uppercase tracking-[0.2em]">
+                    <h3 className="text-[18px] font-black uppercase tracking-[0.2em] min-w-0 text-center break-words">
                       {groupKey === 'other' ? t('ingredients.others_group') : getGroupName(groupKey).toUpperCase()}
                     </h3>
                   </div>
@@ -1420,7 +1422,7 @@ const ManageIngredients = () => {
                             <div className="flex-1 min-w-0">
                               <h4 onClick={() => handleEditClick(ing)} className="font-bold text-slate-100 truncate hover:text-primary cursor-pointer transition-colors flex items-center gap-1.5">
                                 {ing.needs_translation && (
-                                  <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
                                     {t('ingredients.needs_translation_badge')}
                                   </span>
                                 )}
@@ -1446,7 +1448,8 @@ const ManageIngredients = () => {
                   </div>
                 ) : (
                   <div className="bg-surface-dark/50 border border-primary/10 rounded-xl overflow-hidden shadow-sm">
-                    <table className="w-full text-left text-sm text-slate-300">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-sm text-slate-300">
                       <tbody>
                         {grouped[groupKey].map(ing => {
                           const isActive = ing.is_active !== false;
@@ -1458,10 +1461,10 @@ const ManageIngredients = () => {
                           return (
                             <tr key={ing.id} className={`border-b border-primary/5 hover:bg-primary/5 transition-colors ${isDeleted ? 'opacity-60' : !isActive ? 'opacity-75' : ''}`}>
                               <td className="px-3 py-2 w-full">
-                                <button onClick={() => handleEditClick(ing)} className="font-bold text-slate-200 hover:text-primary transition-colors text-left text-[12px] flex items-center gap-1.5">
+                                <button onClick={() => handleEditClick(ing)} className="font-bold text-slate-200 hover:text-primary transition-colors text-left text-[12px] flex flex-wrap items-center gap-1.5 min-w-0">
                                   {!isActive && !isDeleted && <span className="size-1.5 bg-amber-500 rounded-full inline-block"></span>}
                                   {ing.needs_translation && (
-                                    <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
+                                    <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
                                       {t('ingredients.needs_translation_badge')}
                                     </span>
                                   )}
@@ -1482,6 +1485,7 @@ const ManageIngredients = () => {
                         })}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1493,7 +1497,7 @@ const ManageIngredients = () => {
       {/* ── CSV Import Confirmation Modal ─────────────────────────────── */}
       {csvPreview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-md p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+          <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-md p-6 shadow-2xl">
             
             {/* Header */}
             <div className="flex items-center gap-3 mb-5">
@@ -1536,7 +1540,7 @@ const ManageIngredients = () => {
                   <div key={i} className="flex items-center gap-2 text-[11px] text-slate-400">
                     <span className="material-symbols-outlined text-[12px] text-amber-500">content_copy</span>
                     <span className="font-medium text-slate-300">{r.name_bg || r.name_en}</span>
-                    <span className="text-slate-600 text-[9px]">({r.slug})</span>
+                    <span className="text-brand-muted text-[9px]">({r.slug})</span>
                   </div>
                 ))}
               </div>

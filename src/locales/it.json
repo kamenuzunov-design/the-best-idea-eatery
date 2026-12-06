@@ -1002,7 +1002,9 @@
     "ai_config_title": "Configurazione AI e Modelli",
     "ai_config_desc": "Gestione dei modelli Google Gemini e impostazioni API",
     "update_prices_title": "Aggiorna prezzi",
-    "update_prices_desc": "Aggiorna i prezzi medi europei degli ingredienti (EUR) con l’IA."
+    "update_prices_desc": "Aggiorna i prezzi medi europei degli ingredienti (EUR) con l’IA.",
+    "appearance_title": "Aspetto e Template",
+    "appearance_desc": "Template CMS globale e identità visiva del sito"
   },
   "ai_config": {
     "title": "Configurazione AI e Modelli",
@@ -2407,5 +2409,74 @@
     "never_updated": "Non ancora aggiornato",
     "saved_in_db": "Salvati nel database",
     "partial_error": "Alcuni lotti non riusciti ({{error}}). Salvati su Firestore: {{count}}."
+  },
+  "appearance": {
+    "title": "Aspetto e Template",
+    "subtitle": "Selezione globale dell'interfaccia CMS per tutti i visitatori",
+    "global_notice_short": "Impostazione Globale",
+    "global_scope_title": "Template Globale Unico",
+    "global_scope_desc": "Il template selezionato viene applicato in tempo reale a tutti gli utenti e ospiti. Ogni visitatore mantiene la propria preferenza tra tema Scuro e Chiaro.",
+    "last_updated_by": "Ultimo aggiornamento da",
+    "choose_template": "Scegli Template CMS",
+    "active_badge": "Attivo",
+    "selected_badge": "Selezionato",
+    "fonts_label": "Caratteri",
+    "dark_short": "Scuro",
+    "light_short": "Chiaro",
+    "live_preview_title": "Anteprima Interattiva dal Vivo",
+    "preview_meta": "Template: {{name}} · Layout: {{layout}}",
+    "preview_dark": "Tema Scuro",
+    "preview_light": "Tema Chiaro",
+    "preview_edition": "Anteprima Culinaria",
+    "preview_hero_title": "Risotto ai Porcini con Olio al Tartufo Nero",
+    "preview_hero_desc": "Una proposta gourmet aromatica abbinata agli ingredienti di stagione nella tua dispensa.",
+    "preview_card_title": "Tartellette con Fichi e Mascarpone",
+    "layout_classic": "Intestazione Classica + Griglia a 4 Colonne",
+    "layout_editorial": "Testata Editoriale Centrata + Split Hero",
+    "layout_sidebar": "Barra Laterale Fissa + Schede Bento",
+    "unsaved_hint": "Template \"{{name}}\" selezionato. Premi \"Salva modifiche\" per attivarlo globalmente.",
+    "synced_hint": "Il template globale attualmente attivo è \"{{name}}\".",
+    "save_btn": "Salva modifiche",
+    "saving_btn": "Salvataggio...",
+    "save_success": "Template globale aggiornato con successo per tutti i visitatori!",
+    "save_error": "Errore durante il salvataggio del template",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Classico · Espresso e Oro",
+        "description": "Estetica gourmet calda con toni espresso, accenti dorati, font Work Sans e intestazione classica."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Rivista Culinaria · Terracotta e Serif",
+        "description": "Stile editoriale raffinato con titoli Playfair Display, linee nette, testata centrata e Split Hero 60/40."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Portale Organico · Smeraldo e Manrope",
+        "description": "Portale culinario fresco con barra laterale fissa, Bento Hero, schede arrotondate e barra mobile flottante."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Edizione Culinaria",
+      "masthead_tagline": "Ricette selezionate, sapori di stagione e abbinamenti",
+      "search_toggle": "Cerca",
+      "menu_label": "Sezioni",
+      "featured_story": "Ricetta in Copertina"
+    },
+    "fresh": {
+      "portal_badge": "Portale Culinario Fresco",
+      "sidebar_discover": "Scopri",
+      "sidebar_kitchen": "La Mia Cucina",
+      "sidebar_community": "Community & Eventi",
+      "bento_pantry_title": "Dispensa Intelligente",
+      "bento_pantry_desc": "Monitora scorte e scadenze in un colpo d'occhio",
+      "bento_ai_title": "Assistente Chef AI",
+      "bento_ai_desc": "Idee personalizzate dai tuoi ingredienti",
+      "open_pantry": "Apri Dispensa",
+      "open_ai": "Chiedi all'AI"
+    }
   }
 }

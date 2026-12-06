@@ -11,7 +11,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-background-dark h-screen">
+      <div className="flex-1 flex items-center justify-center bg-background-dark min-h-[60vh]">
         <span className="material-symbols-outlined animate-spin text-4xl text-primary">refresh</span>
       </div>
     );
@@ -41,7 +41,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
           </p>
           <button 
             onClick={() => navigate('/login')} 
-            className="bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black uppercase tracking-widest py-3 px-8 rounded-xl shadow-[0_0_15px_rgba(212,175,53,0.3)] hover:shadow-[0_0_25px_rgba(212,175,53,0.5)] hover:-translate-y-1 transition-all cursor-pointer"
+            className="bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black uppercase tracking-widest py-3 px-8 rounded-xl shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-1 transition-all cursor-pointer"
           >
             {t('nav.login_register')}
           </button>

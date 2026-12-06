@@ -106,7 +106,7 @@ const SunEditorField = ({
   }, [disabled]);
 
   return (
-    <div className="suneditor-app-wrapper rounded-xl overflow-hidden border border-primary/25">
+    <div className="suneditor-app-wrapper w-full min-w-0 max-w-full rounded-xl overflow-hidden border border-primary/25">
       <textarea ref={textareaRef} defaultValue={value} className="hidden" />
     </div>
   );

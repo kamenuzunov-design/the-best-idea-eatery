@@ -1002,7 +1002,9 @@
     "ai_config_title": "AI Конфигурация & Модели",
     "ai_config_desc": "Управление на моделите на Google Gemini и API настройки",
     "update_prices_title": "Актуализирай цени",
-    "update_prices_desc": "Обнови средните европейски цени на продуктите (EUR) с AI."
+    "update_prices_desc": "Обнови средните европейски цени на продуктите (EUR) с AI.",
+    "appearance_title": "Външен вид и Шаблони",
+    "appearance_desc": "Глобален CMS шаблон и визуална идентичност на сайта"
   },
   "ai_config": {
     "title": "AI Конфигурация & Модели",
@@ -2407,5 +2409,74 @@
     "never_updated": "Все още не е извършвана",
     "saved_in_db": "Записани в базата",
     "partial_error": "Някои партиди не успяха ({{error}}). Успешно записани във Firestore: {{count}}."
+  },
+  "appearance": {
+    "title": "Външен вид и Шаблони",
+    "subtitle": "Глобален CMS избор на интерфейс за всички посетители",
+    "global_notice_short": "Глобална настройка",
+    "global_scope_title": "Единен глобален шаблон",
+    "global_scope_desc": "Избраният шаблон се прилага в реално време за всички потребители и гости на платформата. Всеки посетител запазва личния си избор за Тъмна или Светла тема.",
+    "last_updated_by": "Последна промяна от",
+    "choose_template": "Изберете CMS шаблон",
+    "active_badge": "Активен",
+    "selected_badge": "Избран",
+    "fonts_label": "Шрифтове",
+    "dark_short": "Тъмна",
+    "light_short": "Светла",
+    "live_preview_title": "Интерактивен преглед на живо",
+    "preview_meta": "Шаблон: {{name}} · Структура: {{layout}}",
+    "preview_dark": "Тъмна тема",
+    "preview_light": "Светла тема",
+    "preview_edition": "Кулинарен преглед",
+    "preview_hero_title": "Домашно ризото с манатарки и трюфелово масло",
+    "preview_hero_desc": "Ароматно гурме предложение, съобразено със сезонните продукти във вашия килер.",
+    "preview_card_title": "Тарталети със смокини и маскарпоне",
+    "layout_classic": "Класически горен хедър + 4-колонна мрежа",
+    "layout_editorial": "Центриран списаниен Masthead + Split Hero",
+    "layout_sidebar": "Фиксирана лява лента + Bento карти",
+    "unsaved_hint": "Избран е шаблон „{{name}}“. Натиснете „Запази промените“, за да го активирате глобално.",
+    "synced_hint": "Текущо активният глобален шаблон е „{{name}}“.",
+    "save_btn": "Запази промените",
+    "saving_btn": "Запазване...",
+    "save_success": "Глобалният шаблон беше обновен успешно за всички потребители!",
+    "save_error": "Грешка при запазване на шаблона",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Класически · Еспресо и Злато",
+        "description": "Топла гурме естетика с еспресо фон, златни акценти, шрифт Work Sans и класически 1-редов хедър."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Кулинарно списание · Теракота и Serif",
+        "description": "Изискан редакторски стил със заглавия Playfair Display, остри линии, центриран Masthead и 60/40 Split Hero."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Модерен био-портал · Изумруд и Manrope",
+        "description": "Свеж органик интерфейс с фиксирана лява навигация, Bento Hero, силно заоблени карти и плаваща мобилна лента."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Кулинарно издание",
+      "masthead_tagline": "Селектирани рецепти, сезонен вкус и сомелиерство",
+      "search_toggle": "Търси",
+      "menu_label": "Съдържание",
+      "featured_story": "Водеща рецепта на броя"
+    },
+    "fresh": {
+      "portal_badge": "Свеж кулинарен портал",
+      "sidebar_discover": "Открий",
+      "sidebar_kitchen": "Моята кухня",
+      "sidebar_community": "Общност и Събития",
+      "bento_pantry_title": "Умен Килер",
+      "bento_pantry_desc": "Следи наличности и срокове с един поглед",
+      "bento_ai_title": "Chef AI Асистент",
+      "bento_ai_desc": "Персонални идеи от продуктите ти",
+      "open_pantry": "Към Килера",
+      "open_ai": "Попитай AI"
+    }
   }
 }

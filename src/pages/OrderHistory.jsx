@@ -424,7 +424,7 @@ const OrderHistory = () => {
     <div className="relative flex min-h-screen w-full flex-col bg-background-dark font-display pb-8 overflow-x-hidden">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[150] bg-emerald-500 text-background-dark px-5 py-2.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[150] bg-emerald-600 text-white px-5 py-2.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 animate-in fade-in duration-200">
           <span className="material-symbols-outlined text-base font-black">check_circle</span>
           <span>{toastMsg}</span>
         </div>
@@ -450,7 +450,7 @@ const OrderHistory = () => {
           </div>
           <button
             onClick={handleOpenAddModal}
-            className="text-background-dark bg-gradient-to-r from-primary to-[#b8860b] flex size-10 shrink-0 items-center justify-center rounded-full shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="text-background-dark bg-gradient-to-r from-primary to-primary-dark flex size-10 shrink-0 items-center justify-center rounded-full shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
             title={t('cooking_journal.log_dish_btn')}
           >
             <span className="material-symbols-outlined text-xl font-black">add</span>
@@ -493,7 +493,7 @@ const OrderHistory = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => handleOpenEditModal(justCookedEntry)}
-                className="px-4 py-2 rounded-xl bg-emerald-500 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:bg-emerald-400 active:scale-95 transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md hover:bg-emerald-500 active:scale-95 transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm font-black">edit_note</span>
                 <span>{t('cooking_journal.add_note_now')}</span>
@@ -503,25 +503,25 @@ const OrderHistory = () => {
         )}
 
         {/* 3-Column Summary Statistics */}
-        <section className="grid grid-cols-3 gap-2.5">
-          <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3.5 flex flex-col items-center text-center shadow-md">
+        <section className="grid grid-cols-3 gap-2 sm:gap-2.5">
+          <div className="min-w-0 bg-surface-dark border border-primary/20 rounded-2xl p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-md">
             <span className="material-symbols-outlined text-primary text-2xl mb-1">skillet</span>
             <span className="text-xl font-extrabold text-slate-100">{stats.totalSessions}</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5 break-words w-full">
               {t('cooking_journal.stats.total_sessions')}
             </span>
           </div>
-          <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3.5 flex flex-col items-center text-center shadow-md">
+          <div className="min-w-0 bg-surface-dark border border-primary/20 rounded-2xl p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-md">
             <span className="material-symbols-outlined text-primary text-2xl mb-1">menu_book</span>
             <span className="text-xl font-extrabold text-slate-100">{stats.uniqueRecipes}</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5 break-words w-full">
               {t('cooking_journal.stats.unique_recipes')}
             </span>
           </div>
-          <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3.5 flex flex-col items-center text-center shadow-md">
+          <div className="min-w-0 bg-surface-dark border border-primary/20 rounded-2xl p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-md">
             <span className="material-symbols-outlined text-primary text-2xl mb-1">restaurant</span>
             <span className="text-xl font-extrabold text-slate-100">{stats.totalServings}</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5 break-words w-full">
               {t('cooking_journal.stats.total_servings')}
             </span>
           </div>
@@ -570,7 +570,7 @@ const OrderHistory = () => {
                   onClick={() => setActiveFilter(tabKey)}
                   className={`py-2 px-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider border transition-all cursor-pointer truncate ${
                     isActive
-                      ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark border-amber-300/50 shadow-md'
+                      ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark border-primary-light/50 shadow-md'
                       : 'bg-surface-dark text-slate-300 border-primary/20 hover:border-primary/50'
                   }`}
                 >
@@ -600,7 +600,7 @@ const OrderHistory = () => {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-base font-black">add</span>
               <span>{t('cooking_journal.log_dish_btn')}</span>
@@ -683,7 +683,7 @@ const OrderHistory = () => {
                           </span>
                           <span className="text-amber-400 text-xs font-black tracking-tight">
                             {'★'.repeat(rating)}
-                            <span className="text-slate-600">{'★'.repeat(5 - rating)}</span>
+                            <span className="text-brand-muted">{'★'.repeat(5 - rating)}</span>
                           </span>
                         </div>
                       </div>
@@ -694,7 +694,7 @@ const OrderHistory = () => {
                           {t('cooking_journal.servings_badge', { count: entry.servings || 2 })}
                         </span>
                         {entry.prepTimeMinutes > 0 && (
-                          <span className="px-2 py-0.5 rounded-md bg-background-dark border border-white/10 text-slate-300 text-[10px] font-semibold">
+                          <span className="px-2 py-0.5 rounded-md bg-background-dark border border-brand-border text-slate-300 text-[10px] font-semibold">
                             {t('cooking_journal.min_badge', { count: entry.prepTimeMinutes })}
                           </span>
                         )}
@@ -714,7 +714,7 @@ const OrderHistory = () => {
                       className={`rounded-xl p-2.5 border text-xs transition-colors cursor-pointer ${
                         entry.notes
                           ? 'bg-background-dark/80 border-primary/25 text-slate-200 hover:border-primary/50'
-                          : 'bg-background-dark/40 border-dashed border-slate-700 text-slate-500 hover:border-primary/30'
+                          : 'bg-background-dark/40 border-dashed border-brand-border text-brand-muted hover:border-primary/30'
                       }`}
                     >
                       {entry.notes ? (
@@ -785,7 +785,7 @@ const OrderHistory = () => {
           <button
             type="button"
             onClick={handleAskChefAI}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
             title={t('pantry.chef_ai_btn')}
           >
             <span className="material-symbols-outlined text-base font-black">auto_awesome</span>
@@ -848,7 +848,7 @@ const OrderHistory = () => {
                             setFormServings(Number(r.servings) || 2);
                           }}
                           className={`w-full px-3 py-2 text-left flex items-center gap-2.5 transition-colors cursor-pointer ${
-                            isSelected ? 'bg-primary/20 text-primary font-extrabold' : 'text-slate-200 hover:bg-white/5'
+                            isSelected ? 'bg-primary/20 text-primary font-extrabold' : 'text-slate-200 hover:bg-primary/10'
                           }`}
                         >
                           <img
@@ -893,7 +893,7 @@ const OrderHistory = () => {
               )}
 
               {/* Servings & Date Row */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300 block mb-1.5">
                     {t('cooking_journal.modal.servings_label')}
@@ -942,7 +942,7 @@ const OrderHistory = () => {
                       type="button"
                       onClick={() => setFormRating(star)}
                       className={`text-2xl transition-transform hover:scale-110 cursor-pointer ${
-                        star <= formRating ? 'text-amber-400' : 'text-slate-600'
+                        star <= formRating ? 'text-amber-400' : 'text-brand-muted'
                       }`}
                     >
                       ★
@@ -970,14 +970,14 @@ const OrderHistory = () => {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 py-3 rounded-xl border border-slate-600 text-slate-300 hover:bg-white/5 font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+                  className="flex-1 py-3 rounded-xl border border-brand-border text-slate-300 hover:bg-primary/10 font-extrabold text-xs uppercase tracking-wider cursor-pointer"
                 >
                   {t('cooking_journal.modal.cancel_btn')}
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-[1.5] py-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
+                  className="flex-[1.5] py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
                 >
                   {t('cooking_journal.modal.save_btn')}
                 </button>

@@ -844,7 +844,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
   };
 
   return (
-    <main className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto bg-background-dark pt-5 pb-6 h-[calc(100vh-60px)]">
+    <main className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto bg-background-dark pt-5 pb-6 min-h-[calc(100dvh-140px)] lg:h-[calc(100dvh-100px)]">
       {/* Dynamic SEO Title & Headings */}
       <h1 className="sr-only">The Best Idea Eatery - AI Cooking Assistant</h1>
 
@@ -938,7 +938,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                   }`}
                 >
                   {msg.sender === 'chef' && (
-                    <div className="size-8 rounded-full border border-primary/20 bg-gradient-to-br from-primary to-[#b8860b] text-background-dark flex items-center justify-center flex-shrink-0 text-sm font-black shadow-md">
+                    <div className="size-8 rounded-full border border-primary/20 bg-gradient-to-br from-primary to-primary-dark text-background-dark flex items-center justify-center flex-shrink-0 text-sm font-black shadow-md">
                       <span className="material-symbols-outlined text-lg">restaurant_menu</span>
                     </div>
                   )}
@@ -946,7 +946,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                     <div
                       className={`p-3.5 rounded-2xl text-sm leading-relaxed shadow-md ${
                         msg.sender === 'user'
-                          ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-semibold rounded-tr-none'
+                          ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark font-semibold rounded-tr-none'
                           : 'bg-surface-dark text-slate-200 border border-primary/10 rounded-tl-none'
                       }`}
                     >
@@ -998,7 +998,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
 
               {isTyping && (
                 <div className="flex gap-3 max-w-[80%] mr-auto items-center">
-                  <div className="size-8 rounded-full border border-primary/20 bg-gradient-to-br from-primary to-[#b8860b] text-background-dark flex items-center justify-center flex-shrink-0 shadow-md">
+                  <div className="size-8 rounded-full border border-primary/20 bg-gradient-to-br from-primary to-primary-dark text-background-dark flex items-center justify-center flex-shrink-0 shadow-md">
                     <span className="material-symbols-outlined text-lg animate-spin">refresh</span>
                   </div>
                   <div className="p-3 bg-surface-dark border border-primary/10 rounded-2xl rounded-tl-none flex items-center gap-1 shadow-sm">
@@ -1022,7 +1022,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
               </div>
 
               {/* Gemini-style Prompt Composer Box */}
-              <div className="bg-background-dark/95 border border-primary/25 focus-within:border-primary/60 focus-within:shadow-[0_0_18px_rgba(212,175,53,0.16)] rounded-3xl px-4 pt-3 pb-2.5 transition-all shadow-inner">
+              <div className="bg-background-dark/95 border border-primary/25 focus-within:border-primary/60 focus-within:shadow-md focus-within:shadow-primary/20 rounded-3xl px-4 pt-3 pb-2.5 transition-all shadow-inner">
                 {/* Writing Zone */}
                 <textarea
                   id="chat-message-input"
@@ -1057,7 +1057,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                     aria-label={t('ai.send_prompt_label', 'Изпрати')}
                     className={`size-9 rounded-full flex items-center justify-center transition-all shadow-md ${
                       inputMessage.trim() && !isTyping
-                        ? 'bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark active:scale-95 cursor-pointer'
+                        ? 'bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark active:scale-95 cursor-pointer'
                         : 'bg-surface-dark text-slate-500 border border-primary/15 cursor-not-allowed opacity-60'
                     }`}
                   >
@@ -1113,7 +1113,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                         const msg = t('ai.suggest_with_ingredients', { names: extraNamesStr });
                         handleSendMessage(msg);
                       }}
-                      className="w-full mt-1 py-2 px-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all cursor-pointer"
+                      className="w-full mt-1 py-2 px-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-[0.98] transition-all cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-sm font-black">search</span>
                       <span>{t('ai.find_recipes_btn')}</span>
@@ -1263,7 +1263,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                     type="button"
                     onClick={() => handleSuggestionsPageChange(safeSuggestionsPage - 1)}
                     disabled={safeSuggestionsPage === 1}
-                    className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-white hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-primary hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                     title={t('common.pagination.prev', 'Предишна страница')}
                     aria-label="Previous Page"
                   >
@@ -1288,7 +1288,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                         className={`size-8 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                           isCurrent
                             ? 'bg-brand-amber text-brand-charcoal font-black shadow-md'
-                            : 'bg-brand-surface border border-brand-border text-brand-cream hover:border-brand-amber/50 hover:text-white'
+                            : 'bg-brand-surface border border-brand-border text-brand-cream hover:border-brand-amber/50 hover:text-primary'
                         }`}
                         aria-current={isCurrent ? 'page' : undefined}
                       >
@@ -1301,7 +1301,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                     type="button"
                     onClick={() => handleSuggestionsPageChange(safeSuggestionsPage + 1)}
                     disabled={safeSuggestionsPage === totalSuggestionPages}
-                    className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-white hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-primary hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                     title={t('common.pagination.next', 'Следваща страница')}
                     aria-label="Next Page"
                   >
@@ -1316,8 +1316,8 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
 
       {/* Settings Modal (API Key settings) */}
       {showSettings && (
-        <div className="fixed inset-0 max-w-md mx-auto w-full z-[100] flex items-center justify-center p-4 bg-background-dark/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-sm bg-surface-dark border border-primary/20 rounded-3xl p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background-dark/85 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="w-full max-w-md bg-surface-dark border border-primary/20 rounded-3xl p-6 shadow-2xl relative">
             <button
               onClick={() => setShowSettings(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-primary transition-colors cursor-pointer"
@@ -1351,7 +1351,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
               <div className="pt-3 flex flex-col gap-2">
                 <button
                   type="submit"
-                  className="w-full h-11 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-xl shadow-lg active:scale-95 transition-all cursor-pointer text-sm"
+                  className="w-full h-11 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold rounded-xl shadow-lg active:scale-95 transition-all cursor-pointer text-sm"
                 >
                   {t('ai.save_key_btn')}
                 </button>
@@ -1390,8 +1390,8 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
 
       {/* Help Guide Modal */}
       {showHelpGuide && (
-        <div className="fixed inset-0 max-w-md mx-auto w-full z-[100] flex items-center justify-center p-4 bg-background-dark/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-sm bg-surface-dark border border-primary/20 rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto flex flex-col">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background-dark/85 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="w-full max-w-md bg-surface-dark border border-primary/20 rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto flex flex-col">
             {/* Close button */}
             <button
               onClick={() => setShowHelpGuide(false)}
@@ -1521,7 +1521,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                   setShowHelpGuide(false);
                   setShowSettings(true);
                 }}
-                className="flex-1 h-11 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-xl shadow-lg active:scale-95 transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5"
+                className="flex-1 h-11 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold rounded-xl shadow-lg active:scale-95 transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-[16px] font-black">key</span>
                 {t('ai.enter_key_btn')}
@@ -1628,7 +1628,7 @@ Measurement system: ${userUnitSystem === 'imperial' ? 'Imperial (oz, fl oz, lb, 
                     const msg = t('ai.suggest_with_ingredients', { names: extraNamesStr });
                     handleSendMessage(msg);
                   }}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm font-black">search</span>
                   <span>{t('ai.extra_modal_find_recipes')}</span>

@@ -462,7 +462,7 @@ const AIMultilingualMigrator = () => {
             <h2 className="text-lg font-bold text-slate-100">
               {t('backup_recovery.ai_migration.title')}
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">
               Gemini AI
             </span>
           </div>
@@ -498,7 +498,7 @@ const AIMultilingualMigrator = () => {
             <button
               type="button"
               onClick={() => setShowKeyInput(!showKeyInput)}
-              className="text-[11px] text-primary hover:text-white underline font-semibold cursor-pointer"
+              className="text-[11px] text-primary hover:text-slate-100 underline font-semibold cursor-pointer"
             >
               {showKeyInput ? t('common.buttons.close') : t('backup_recovery.ai_migration.change_key')}
             </button>
@@ -506,8 +506,8 @@ const AIMultilingualMigrator = () => {
         </div>
 
         {showKeyInput && (
-          <form onSubmit={handleSaveKey} className="flex gap-2 items-center mt-1">
-            <div className="relative flex-1">
+          <form onSubmit={handleSaveKey} className="flex flex-wrap sm:flex-nowrap gap-2 items-center mt-1">
+            <div className="relative flex-1 min-w-0">
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={keyInputVal}
@@ -518,7 +518,7 @@ const AIMultilingualMigrator = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-100 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-base">
                   {showPassword ? 'visibility_off' : 'visibility'}
@@ -527,7 +527,7 @@ const AIMultilingualMigrator = () => {
             </div>
             <button
               type="submit"
-              className="px-4 py-2 bg-primary text-black font-bold text-xs rounded-xl hover:bg-primary-light transition-all cursor-pointer active:scale-95 shadow-sm"
+              className="px-4 py-2 bg-primary text-background-dark font-bold text-xs rounded-xl hover:bg-primary-light transition-all cursor-pointer active:scale-95 shadow-sm shrink-0"
             >
               {t('backup_recovery.ai_migration.save_key')}
             </button>
@@ -809,7 +809,7 @@ const AIMultilingualMigrator = () => {
               type="button"
               onClick={() => handleStart(true)}
               disabled={scanning || selectedCollections.length === 0}
-              className="flex-1 py-3 px-4 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 font-bold text-xs rounded-2xl transition-all cursor-pointer active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 py-3 px-4 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-700 dark:text-purple-300 font-bold text-xs rounded-2xl transition-all cursor-pointer active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-sm">science</span>
               <span>{t('backup_recovery.ai_migration.dry_run_btn')}</span>
@@ -912,16 +912,16 @@ const AIMultilingualMigrator = () => {
 
           <div 
             ref={logContainerRef}
-            className="h-36 overflow-y-auto bg-black/60 rounded-xl p-3 border border-primary/10 font-mono text-[10px] flex flex-col gap-1.5 scroll-smooth"
+            className="h-36 overflow-y-auto bg-background-dark rounded-xl p-3 border border-primary/20 font-mono text-[10px] flex flex-col gap-1.5 scroll-smooth"
           >
             {logs.map(log => {
               const color = 
                 log.type === 'error' ? 'text-rose-400' :
                 log.type === 'warn' ? 'text-amber-400' :
-                log.type === 'success' ? 'text-emerald-400' : 'text-cyan-400';
+                log.type === 'success' ? 'text-emerald-400' : 'text-sky-600 dark:text-cyan-400';
               return (
                 <div key={log.id} className="leading-tight break-words">
-                  <span className="text-slate-600 mr-2">[{log.timestamp}]</span>
+                  <span className="text-brand-muted mr-2">[{log.timestamp}]</span>
                   <span className={color}>{log.message}</span>
                 </div>
               );

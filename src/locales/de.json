@@ -1002,7 +1002,9 @@
     "ai_config_title": "KI-Konfiguration & Modelle",
     "ai_config_desc": "Google Gemini-Modelle und API-Einstellungen verwalten",
     "update_prices_title": "Preise aktualisieren",
-    "update_prices_desc": "Durchschnittliche europäische Zutatenpreise (EUR) mit KI aktualisieren."
+    "update_prices_desc": "Durchschnittliche europäische Zutatenpreise (EUR) mit KI aktualisieren.",
+    "appearance_title": "Erscheinungsbild & Vorlagen",
+    "appearance_desc": "Globale CMS-Vorlage und visuelle Identität der Website"
   },
   "ai_config": {
     "title": "KI-Konfiguration & Modelle",
@@ -2407,5 +2409,74 @@
     "never_updated": "Noch nie aktualisiert",
     "saved_in_db": "In Datenbank gespeichert",
     "partial_error": "Einige Pakete fehlgeschlagen ({{error}}). Erfolgreich in Firestore gespeichert: {{count}}."
+  },
+  "appearance": {
+    "title": "Erscheinungsbild & Vorlagen",
+    "subtitle": "Globale CMS-Oberflächenauswahl für alle Besucher",
+    "global_notice_short": "Globale Einstellung",
+    "global_scope_title": "Einheitliche Globale Vorlage",
+    "global_scope_desc": "Die ausgewählte Vorlage gilt in Echtzeit für alle Benutzer und Gäste. Jeder Besucher behält seine persönliche Präferenz für Dunkel- oder Hellmodus.",
+    "last_updated_by": "Zuletzt aktualisiert von",
+    "choose_template": "CMS-Vorlage wählen",
+    "active_badge": "Aktiv",
+    "selected_badge": "Ausgewählt",
+    "fonts_label": "Schriften",
+    "dark_short": "Dunkel",
+    "light_short": "Hell",
+    "live_preview_title": "Interaktive Live-Vorschau",
+    "preview_meta": "Vorlage: {{name}} · Layout: {{layout}}",
+    "preview_dark": "Dunkelmodus",
+    "preview_light": "Hellmodus",
+    "preview_edition": "Kulinarische Vorschau",
+    "preview_hero_title": "Steinpilz-Risotto mit Schwarzem Trüffelöl",
+    "preview_hero_desc": "Ein aromatisches Gourmet-Gericht, abgestimmt auf die saisonalen Zutaten in Ihrer Vorratskammer.",
+    "preview_card_title": "Feigen-Mascarpone-Tartelettes",
+    "layout_classic": "Klassischer Header + 4-Spalten-Raster",
+    "layout_editorial": "Zentrierter Magazin-Masthead + Split Hero",
+    "layout_sidebar": "Fixierte linke Seitenleiste + Bento-Karten",
+    "unsaved_hint": "Vorlage „{{name}}“ ausgewählt. Klicken Sie auf „Änderungen speichern“, um sie global zu aktivieren.",
+    "synced_hint": "Derzeit aktive globale Vorlage ist „{{name}}“.",
+    "save_btn": "Änderungen speichern",
+    "saving_btn": "Speichern...",
+    "save_success": "Globale Vorlage erfolgreich für alle Besucher aktualisiert!",
+    "save_error": "Fehler beim Speichern der Vorlage",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Klassisch · Espresso & Gold",
+        "description": "Warme Gourmet-Ästhetik mit Espresso-Flächen, Goldakzenten, Work-Sans-Schrift und klassischem Header."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Kulinarik-Magazin · Terrakotta & Serif",
+        "description": "Edler Magazin-Stil mit Playfair-Display-Überschriften, klaren Linien, zentriertem Masthead und 60/40 Split Hero."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Bio-Portal · Smaragd & Manrope",
+        "description": "Frisches Kulinarik-Portal mit fixierter Seitenleiste, Bento Hero, abgerundeten Karten und schwebender Mobil-Leiste."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Kulinarik-Ausgabe",
+      "masthead_tagline": "Ausgewählte Rezepte, saisonale Aromen & Weinempfehlungen",
+      "search_toggle": "Suchen",
+      "menu_label": "Rubriken",
+      "featured_story": "Titelrezept"
+    },
+    "fresh": {
+      "portal_badge": "Frisches Kulinarik-Portal",
+      "sidebar_discover": "Entdecken",
+      "sidebar_kitchen": "Meine Küche",
+      "sidebar_community": "Community & Events",
+      "bento_pantry_title": "Smarte Vorratskammer",
+      "bento_pantry_desc": "Bestände & Haltbarkeit auf einen Blick verfolgen",
+      "bento_ai_title": "Chef AI Assistent",
+      "bento_ai_desc": "Persönliche Rezeptideen aus Ihren Zutaten",
+      "open_pantry": "Zur Vorratskammer",
+      "open_ai": "AI fragen"
+    }
   }
 }

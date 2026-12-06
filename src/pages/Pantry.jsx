@@ -334,7 +334,7 @@ const Pantry = () => {
           <button 
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-[0_4px_12px_rgba(212,175,53,0.15)] cursor-pointer"
+            className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/25 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px] font-black">add</span>
             <span>{t('pantry.add_btn')}</span>
@@ -343,7 +343,7 @@ const Pantry = () => {
             <button 
               type="button"
               onClick={() => navigate('/ai-search')}
-              className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-[0_4px_12px_rgba(212,175,53,0.15)] cursor-pointer"
+              className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/25 cursor-pointer"
               title={t('what_to_cook.header_title')}
             >
               <span className="material-symbols-outlined text-[16px] font-black">restaurant_menu</span>
@@ -353,7 +353,7 @@ const Pantry = () => {
           <button
             type="button"
             onClick={() => navigate('/scanner?mode=receipt')}
-            className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-[0_4px_12px_rgba(212,175,53,0.15)] cursor-pointer"
+            className="w-full justify-center text-xs font-extrabold uppercase tracking-wider bg-primary text-background-dark hover:bg-primary/90 hover:scale-[1.02] transition-all active:scale-95 px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md shadow-primary/25 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px] font-black">receipt_long</span>
             <span>{t('pantry.scan_receipt_btn')}</span>
@@ -476,7 +476,7 @@ const Pantry = () => {
                                 </span>
                               </div>
                               {/* Mini Expiration Progress Line */}
-                              <div className="mt-2 h-1 w-full bg-background-dark/50 rounded-full overflow-hidden border border-white/5 shadow-inner">
+                              <div className="mt-2 h-1 w-full bg-background-dark/50 rounded-full overflow-hidden border border-brand-border/40 shadow-inner">
                                 <div className={`h-full rounded-full transition-all duration-1000 ${isExpired ? 'bg-rose-500 w-full' : isExpiringSoon ? 'bg-amber-500 w-1/4' : 'bg-gradient-to-r from-emerald-600 to-emerald-400 w-3/4'}`}></div>
                               </div>
                             </div>
@@ -512,7 +512,7 @@ const Pantry = () => {
           <button
             type="button"
             onClick={() => navigate('/ai-assistant')}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
             title={t('pantry.chef_ai_btn')}
           >
             <span className="material-symbols-outlined text-base font-black">auto_awesome</span>
@@ -523,9 +523,9 @@ const Pantry = () => {
 
       {/* Add Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 max-w-md mx-auto w-full z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-sm p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative">
-            <button onClick={() => setShowAddModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white bg-background-dark/50 rounded-full p-1 border border-primary/20">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-md p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative">
+            <button onClick={() => setShowAddModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-100 bg-background-dark/50 rounded-full p-1 border border-primary/20 cursor-pointer">
               <span className="material-symbols-outlined text-[18px]">close</span>
             </button>
             <h3 className="text-base font-extrabold text-slate-100 mb-6 flex items-center gap-2 uppercase tracking-tighter">
@@ -556,7 +556,7 @@ const Pantry = () => {
                       <div 
                         key={ing.id} 
                         onClick={() => selectIngredient(ing)}
-                        className="px-4 py-2 hover:bg-primary/20 cursor-pointer flex items-center gap-2 border-b border-white/5 last:border-0"
+                        className="px-4 py-2 hover:bg-primary/20 cursor-pointer flex items-center gap-2 border-b border-brand-border/40 last:border-0"
                       >
                         <span className="material-symbols-outlined text-primary/50 text-[18px]">{getGroupIcon(ing.classification?.main_group)}</span>
                         <span className="text-sm font-bold text-slate-200">{getLocalizedField(ing, 'name', currentLang) || ing.name_bg || ing.name_en || ing.name}</span>
@@ -611,7 +611,6 @@ const Pantry = () => {
                   value={newItem.expirationDate}
                   onChange={e => setNewItem({...newItem, expirationDate: e.target.value})}
                   className="w-full bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 focus:ring-primary focus:border-primary shadow-inner font-bold" 
-                  style={{ colorScheme: 'dark' }}
                   required 
                 />
               </div>
@@ -620,7 +619,7 @@ const Pantry = () => {
                 <button 
                   type="submit"
                   disabled={!selectedIngredient}
-                  className={`w-full py-4 rounded-xl font-black shadow-lg uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${selectedIngredient ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark hover:scale-[1.02] active:scale-95' : 'bg-slate-700 text-slate-400 cursor-not-allowed'}`}
+                  className={`w-full py-4 rounded-xl font-black shadow-lg uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${selectedIngredient ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark hover:scale-[1.02] active:scale-95' : 'bg-brand-surfaceMuted text-brand-muted cursor-not-allowed'}`}
                 >
                   <span className="material-symbols-outlined text-[20px]">inventory_2</span>
                   {t('pantry.save')}
@@ -633,11 +632,11 @@ const Pantry = () => {
 
       {/* Edit Modal */}
       {showEditModal && editingItem && (
-        <div className="fixed inset-0 max-w-md mx-auto w-full z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="bg-surface-dark border border-blue-500/30 rounded-3xl w-full max-w-sm p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative bg-blue-500/5">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className="bg-surface-dark border border-blue-500/30 rounded-3xl w-full max-w-md p-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative bg-blue-500/5">
             <button 
               onClick={() => { setShowEditModal(false); setEditingItem(null); }} 
-              className="absolute top-4 right-4 text-slate-400 hover:text-white bg-background-dark/50 rounded-full p-1 border border-blue-500/20"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-100 bg-background-dark/50 rounded-full p-1 border border-blue-500/20 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
             </button>
@@ -653,7 +652,7 @@ const Pantry = () => {
                   type="text" 
                   value={getItemName(editingItem)}
                   disabled
-                  className="w-full bg-background-dark/50 border border-white/10 rounded-xl p-3 text-slate-400 shadow-inner font-bold cursor-not-allowed opacity-60" 
+                  className="w-full bg-background-dark/50 border border-brand-border rounded-xl p-3 text-slate-400 shadow-inner font-bold cursor-not-allowed opacity-60" 
                 />
               </div>
 
@@ -692,7 +691,6 @@ const Pantry = () => {
                   value={editExpirationDate}
                   onChange={e => setEditExpirationDate(e.target.value)}
                   className="w-full bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 focus:ring-primary focus:border-primary shadow-inner font-bold" 
-                  style={{ colorScheme: 'dark' }}
                   required 
                 />
               </div>

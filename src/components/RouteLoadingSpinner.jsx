@@ -15,7 +15,7 @@ const RouteLoadingSpinner = () => {
           restaurant
         </span>
       </div>
-      <p className="mt-4 text-xs font-medium text-slate-400 dark:text-slate-500 tracking-wider uppercase">
+      <p className="mt-4 text-xs font-medium text-brand-muted tracking-wider uppercase">
         Loading...
       </p>
     </div>

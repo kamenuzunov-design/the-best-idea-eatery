@@ -45,7 +45,7 @@ const AdvertiseInfo = () => {
       <header className="p-6 bg-surface-dark border-b lg:border border-primary/20 lg:rounded-2xl sticky top-0 z-10 flex items-center gap-4 shadow-md">
         <button 
           onClick={() => navigate(-1)} 
-          className="text-primary hover:text-white transition-colors bg-primary/10 size-10 rounded-full flex items-center justify-center border border-primary/30 cursor-pointer"
+          className="text-primary hover:text-[var(--token-text-primary)] hover:bg-primary/20 transition-colors bg-primary/10 size-10 shrink-0 rounded-full flex items-center justify-center border border-primary/30 cursor-pointer"
           aria-label={t('common.buttons.back')}
         >
           <span className="material-symbols-outlined">arrow_back</span>
@@ -67,15 +67,15 @@ const AdvertiseInfo = () => {
           </div>
         ) : (
           <div 
-            className="bg-surface-dark/50 border border-primary/10 rounded-3xl p-6 shadow-xl text-slate-300 leading-relaxed space-y-4
-              [&>h1]:text-2xl [&>h1]:font-black [&>h1]:text-white [&>h1]:mb-6 [&>h1]:tracking-tight
-              [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4
-              [&>h3]:text-lg [&>h3]:font-bold [&>h3]:text-slate-100 [&>h3]:mt-6 [&>h3]:mb-3
+            className="bg-surface-dark/50 border border-primary/10 rounded-3xl p-6 shadow-xl text-slate-300 leading-relaxed space-y-4 break-words
+              [&>h1]:text-2xl [&>h1]:font-black [&>h1]:text-[var(--token-text-primary)] [&>h1]:mb-6 [&>h1]:tracking-tight
+              [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-primary-dark dark:[&>h2]:text-primary [&>h2]:mt-8 [&>h2]:mb-4
+              [&>h3]:text-lg [&>h3]:font-bold [&>h3]:text-[var(--token-text-primary)] [&>h3]:mt-6 [&>h3]:mb-3
               [&>p]:mb-4
               [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&>ul]:mb-6 [&>ul>li::marker]:text-primary
               [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:space-y-2 [&>ol]:mb-6
-              [&>a]:text-primary [&>a]:underline hover:[&>a]:text-white
-              [&>strong]:text-white [&>strong]:font-bold"
+              [&>a]:text-primary-dark dark:[&>a]:text-primary [&>a]:underline hover:[&>a]:text-[var(--token-text-primary)]
+              [&>strong]:text-[var(--token-text-primary)] [&>strong]:font-bold"
             dangerouslySetInnerHTML={{ __html: content }}
           />
         )}

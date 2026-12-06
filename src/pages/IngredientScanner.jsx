@@ -462,7 +462,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
 
       {/* Top Navigation Bar */}
       <div className="flex items-center bg-background-dark/80 backdrop-blur-md p-4 justify-between z-10 border-b border-primary/10 sticky top-0">
-        <button onClick={() => navigate(-1)} className="text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+        <button onClick={() => navigate(-1)} className="text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors cursor-pointer">
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
         <h2 className="text-slate-100 text-sm font-extrabold tracking-widest uppercase flex-1 text-center">
@@ -470,7 +470,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
         </h2>
         <button 
           onClick={() => setShowApiKeyModal(true)} 
-          className="text-slate-400 hover:text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+          className="text-slate-400 hover:text-primary flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors cursor-pointer"
           title={t('ingredient_scanner.api_key_modal_title')}
         >
           <span className="material-symbols-outlined text-[20px]">key</span>
@@ -514,7 +514,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
         <button 
           onClick={handleStartScan}
           disabled={scanning}
-          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer border border-primary/30 disabled:opacity-50"
+          className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer border border-primary/30 disabled:opacity-50"
         >
           <span className="material-symbols-outlined text-[20px]">
             {scanMode === 'receipt' ? 'receipt_long' : 'photo_camera'}
@@ -549,7 +549,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
               <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-primary rounded-br-lg"></div>
               
               {scanning && (
-                <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent shadow-[0_0_15px_#f59e0b] animate-bounce top-1/2"></div>
+                <div className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent shadow-lg shadow-primary/60 animate-bounce top-1/2"></div>
               )}
             </div>
           </div>
@@ -680,10 +680,10 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
                 className={`flex flex-col gap-2 p-2.5 rounded-xl border transition-all ${
                   item.checked
                     ? 'bg-background-dark/80 border-primary/30'
-                    : 'bg-background-dark/30 border-slate-800 opacity-50'
+                    : 'bg-background-dark/30 border-brand-border opacity-50'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => toggleItem(item.id)}
@@ -757,8 +757,8 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
                     onClick={() => toggleItem(mainItem.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-md ${
                       mainItem.checked
-                        ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-primary/30 scale-[1.02] border border-amber-300'
-                        : 'bg-background-dark text-slate-400 border border-slate-700 line-through opacity-60'
+                        ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-primary/30 scale-[1.02] border border-primary-light'
+                        : 'bg-background-dark text-slate-400 border border-brand-border line-through opacity-60'
                     }`}
                   >
                     <span className="material-symbols-outlined text-base">
@@ -802,7 +802,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-sm ${
                         item.checked
                           ? 'bg-background-dark text-slate-200 border border-primary/30 hover:border-primary/50'
-                          : 'bg-background-dark/40 text-slate-500 border border-slate-800 line-through opacity-50'
+                          : 'bg-background-dark/40 text-slate-500 border border-brand-border line-through opacity-50'
                       }`}
                     >
                       <span className="material-symbols-outlined text-[15px] text-slate-400">
@@ -835,7 +835,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
               <button
                 type="button"
                 onClick={() => setShowSearchModal(true)}
-                className="absolute bottom-2.5 right-2.5 size-8 rounded-full bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all cursor-pointer border border-amber-300/40"
+                className="absolute bottom-2.5 right-2.5 size-8 rounded-full bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all cursor-pointer border border-primary-light/40"
                 title={t('ingredient_scanner.add_ingredient_tooltip')}
               >
                 <span className="material-symbols-outlined text-lg font-extrabold">add</span>
@@ -847,23 +847,23 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
 
       {/* 4. Bottom Action Buttons */}
       <div className="bg-surface-dark p-4 pb-3 flex flex-col gap-3 border-t border-primary/20 shadow-2xl">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <button 
             onClick={handleAddToPantry}
             disabled={scanning || addingToPantry || detectedItems.length === 0}
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 border border-primary/30"
+            className="w-full py-3.5 px-2.5 sm:px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 border border-primary/30 min-w-0"
           >
-            <span className="material-symbols-outlined text-[18px]">kitchen</span>
-            <span>{addingToPantry ? t('ingredient_scanner.saving') : t('ingredient_scanner.add_to_pantry_btn')}</span>
+            <span className="material-symbols-outlined text-[18px] shrink-0">kitchen</span>
+            <span className="truncate">{addingToPantry ? t('ingredient_scanner.saving') : t('ingredient_scanner.add_to_pantry_btn')}</span>
           </button>
 
           <button 
             onClick={handleSearchRecipes}
             disabled={scanning || detectedItems.length === 0}
-            className="w-full py-3.5 px-4 rounded-xl bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary font-extrabold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 px-2.5 sm:px-4 rounded-xl bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary font-extrabold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 min-w-0"
           >
-            <span className="material-symbols-outlined text-[18px]">search</span>
-            <span>{t('ingredient_scanner.search_recipes_btn')}</span>
+            <span className="material-symbols-outlined text-[18px] shrink-0">search</span>
+            <span className="truncate">{t('ingredient_scanner.search_recipes_btn')}</span>
           </button>
         </div>
       </div>
@@ -947,7 +947,7 @@ Do NOT include cookware, plates, cutlery, or generic words like "dish" or "food"
                 <button
                   type="button"
                   onClick={() => setShowApiKeyModal(false)}
-                  className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="flex-1 h-10 bg-brand-surfaceMuted hover:bg-primary/10 border border-brand-border text-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer"
                 >
                   {t('common.cancel')}
                 </button>

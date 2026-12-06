@@ -357,7 +357,7 @@ const SeasonalMenu = () => {
     <div className="relative flex flex-1 w-full lg:max-w-[1000px] mx-auto flex-col bg-background-dark font-display pb-4 overflow-x-hidden">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[90] max-w-[380px] w-[90%] bg-emerald-500 text-background-dark px-4 py-3 rounded-2xl font-extrabold text-xs shadow-2xl flex items-center justify-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[90] max-w-[380px] w-[90%] bg-emerald-600 text-white px-4 py-3 rounded-2xl font-extrabold text-xs shadow-2xl flex items-center justify-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-200">
           <span className="material-symbols-outlined text-base font-black">check_circle</span>
           <span className="truncate">{toastMsg}</span>
         </div>
@@ -365,7 +365,7 @@ const SeasonalMenu = () => {
 
       {/* 4-Season Selector Bar (grid-cols-4, fits strictly inside frame without horizontal scrollbar) */}
       <section className="px-4 pt-4 pb-2">
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {SEASON_IDS.map((sId) => {
             const cfg = SEASONS_CONFIG[sId];
             const isSelected = activeSeason === sId;
@@ -379,14 +379,14 @@ const SeasonalMenu = () => {
                 onClick={() => handleSelectSeason(sId)}
                 className={`relative flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border transition-all cursor-pointer ${
                   isSelected
-                    ? `bg-gradient-to-br ${cfg.badgeGradient} text-background-dark border-white/30 shadow-lg scale-[1.02]`
+                    ? `bg-gradient-to-br ${cfg.badgeGradient} text-slate-950 border-primary/40 shadow-lg scale-[1.02]`
                     : 'bg-surface-dark/90 text-slate-300 border-primary/15 hover:border-primary/40 hover:bg-primary/5'
                 }`}
               >
                 {isCurrentCalendar && (
                   <span
                     className={`absolute -top-1.5 right-1.5 size-2.5 rounded-full ring-2 ring-background-dark ${
-                      isSelected ? 'bg-white' : 'bg-emerald-400 animate-pulse'
+                      isSelected ? 'bg-on-primary' : 'bg-emerald-400 animate-pulse'
                     }`}
                     title={t('seasonal_menu.now_in_season')}
                   />
@@ -398,7 +398,7 @@ const SeasonalMenu = () => {
                 <span
                   className={`text-[9px] font-black mt-0.5 px-1.5 py-0.2 rounded-full ${
                     isSelected
-                      ? 'bg-background-dark/25 text-background-dark'
+                      ? 'bg-slate-950/15 text-slate-950'
                       : 'bg-primary/10 text-primary'
                   }`}
                 >
@@ -430,7 +430,7 @@ const SeasonalMenu = () => {
               }}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <span className={`absolute top-3.5 left-3.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-gradient-to-r ${seasonMeta.badgeGradient} text-brand-charcoal shadow-md`}>
+            <span className={`absolute top-3.5 left-3.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-gradient-to-r ${seasonMeta.badgeGradient} text-slate-950 shadow-md`}>
               <span>{seasonMeta.emoji}</span>
               <span>{t('seasonal_menu.page_badge')}</span>
             </span>
@@ -452,7 +452,7 @@ const SeasonalMenu = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-black text-white tracking-tight leading-snug group-hover:text-brand-amber transition-colors">
+                <h2 className="text-2xl font-black text-slate-100 tracking-tight leading-snug group-hover:text-brand-amber transition-colors">
                   {seasonNameLocalized}
                 </h2>
                 <p className={`text-xs font-extrabold italic mt-0.5 ${seasonMeta.accentText}`}>
@@ -493,7 +493,7 @@ const SeasonalMenu = () => {
         </div>
 
         {/* Mobile Hero Card (< lg) */}
-        <div className="lg:hidden relative min-h-[19rem] w-full overflow-hidden rounded-3xl border border-primary/30 shadow-[0_10px_30px_rgba(212,175,53,0.18)] flex flex-col justify-end">
+        <div className="lg:hidden relative min-h-[19rem] w-full overflow-hidden rounded-3xl border border-primary/30 shadow-lg shadow-primary/20 flex flex-col justify-end">
           <img
             src={heroImageUrl}
             alt={seasonNameLocalized}
@@ -507,7 +507,7 @@ const SeasonalMenu = () => {
 
           <div className="relative z-10 p-5 w-full">
             <div className="flex flex-wrap items-center gap-2 mb-2.5">
-              <span className={`inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r ${seasonMeta.badgeGradient} text-background-dark text-[10px] font-black uppercase tracking-widest rounded-full shadow-md`}>
+              <span className={`inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r ${seasonMeta.badgeGradient} text-slate-950 text-[10px] font-black uppercase tracking-widest rounded-full shadow-md`}>
                 <span>{seasonMeta.emoji}</span>
                 <span>{t('seasonal_menu.page_badge')}</span>
               </span>
@@ -522,7 +522,7 @@ const SeasonalMenu = () => {
               </span>
             </div>
 
-            <h2 className="text-white text-2xl font-extrabold leading-tight tracking-tight drop-shadow-md">
+            <h2 className="text-slate-100 text-2xl font-extrabold leading-tight tracking-tight drop-shadow-md">
               {seasonNameLocalized}
             </h2>
             <p className={`text-xs font-extrabold italic mt-0.5 ${seasonMeta.accentText}`}>
@@ -617,7 +617,7 @@ const SeasonalMenu = () => {
           className="p-3 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-surface-dark border border-primary/30 hover:border-primary/60 cursor-pointer transition-all shadow-md flex items-center justify-between gap-3 group"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="size-9 rounded-xl bg-gradient-to-br from-primary to-[#b8860b] text-background-dark flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <div className="size-9 rounded-xl bg-gradient-to-br from-primary to-primary-dark text-background-dark flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-xl font-black">auto_awesome</span>
             </div>
             <div className="min-w-0">
@@ -795,7 +795,7 @@ const SeasonalMenu = () => {
                         className={`absolute top-2.5 left-2.5 size-8 rounded-full backdrop-blur-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border ${
                           isSaved
                             ? 'bg-rose-500 text-white border-rose-400 shadow-md'
-                            : 'bg-background-dark/75 text-slate-200 border-white/15 hover:text-rose-400'
+                            : 'bg-background-dark/80 text-slate-200 border-brand-border/60 hover:text-rose-400'
                         }`}
                         title={t('nav.saved')}
                       >
@@ -838,7 +838,7 @@ const SeasonalMenu = () => {
 
                         {/* Cuisine & Dietary Tags */}
                         <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                          <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-primary to-[#b8860b] text-background-dark text-[9px] font-bold uppercase tracking-tighter">
+                          <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-primary to-primary-dark text-background-dark text-[9px] font-bold uppercase tracking-tighter">
                             {cuisineName}
                           </span>
                           {tags.map((tag) => (
@@ -877,7 +877,7 @@ const SeasonalMenu = () => {
                           )}
                         </div>
 
-                        <span className="size-7 rounded-full bg-gradient-to-r from-primary to-[#b8860b] text-background-dark flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="size-7 rounded-full bg-gradient-to-r from-primary to-primary-dark text-background-dark flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
                           <span className="material-symbols-outlined text-base">play_arrow</span>
                         </span>
                       </div>
@@ -890,13 +890,13 @@ const SeasonalMenu = () => {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-6 pb-2 select-none" data-purpose="pagination">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-6 pb-2 select-none" data-purpose="pagination">
                 {/* Previous Page (<) */}
                 <button
                   type="button"
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-white hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-primary hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   title={t('common.pagination.prev', 'Предишна страница')}
                   aria-label="Previous Page"
                 >
@@ -922,7 +922,7 @@ const SeasonalMenu = () => {
                       className={`size-8 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                         isCurrent
                           ? 'bg-brand-amber text-brand-charcoal font-black shadow-md'
-                          : 'bg-brand-surface border border-brand-border text-brand-cream hover:border-brand-amber/50 hover:text-white'
+                          : 'bg-brand-surface border border-brand-border text-brand-cream hover:border-brand-amber/50 hover:text-primary'
                       }`}
                       aria-current={isCurrent ? 'page' : undefined}
                     >
@@ -936,7 +936,7 @@ const SeasonalMenu = () => {
                   type="button"
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-white hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="size-8 rounded-lg bg-brand-surface border border-brand-border text-brand-muted hover:text-primary hover:border-brand-amber/50 flex items-center justify-center cursor-pointer transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   title={t('common.pagination.next', 'Следваща страница')}
                   aria-label="Next Page"
                 >

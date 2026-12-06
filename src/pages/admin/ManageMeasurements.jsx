@@ -514,19 +514,19 @@ const ManageMeasurements = () => {
 
   return (
     <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 min-h-screen">
-      <div className="sticky top-0 z-10 flex items-center justify-between p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl">
-        <div className="flex items-center">
-          <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors cursor-pointer">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl">
+        <div className="flex items-center min-w-0">
+          <button onClick={() => navigate(-1)} className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors cursor-pointer shrink-0">
             <span className="material-symbols-outlined">arrow_back</span>
           </button>
-          <div>
-            <h1 className="text-xl font-bold text-slate-100">{t('measurements.title')}</h1>
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-slate-100 truncate">{t('measurements.title')}</h1>
             <p className="text-xs font-medium text-primary/70">{t('measurements.count', { count: measurements.length })}</p>
           </div>
         </div>
 
         {/* CSV Export & Import Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {needsImperialSeed && (
             <button
               type="button"
@@ -598,7 +598,7 @@ const ManageMeasurements = () => {
             {t('measurements.add_new_unit', { defaultValue: 'Добави нова мерна единица' })}
           </button>
         ) : (
-          <form onSubmit={handleSaveMeasurement} className={`backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 space-y-4 transition-colors ${editingId ? 'bg-[#b8860b]/10 border-[#b8860b]/40' : 'bg-surface-dark/80 border-primary/20'}`}>
+          <form onSubmit={handleSaveMeasurement} className={`backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 space-y-4 transition-colors ${editingId ? 'bg-primary/10 border-primary/40' : 'bg-surface-dark/80 border-primary/20'}`}>
             <div className="flex justify-between items-center border-b border-primary/10 pb-2">
               <h3 className="font-bold text-slate-100 text-sm uppercase tracking-widest">
                 {editingId 
@@ -613,7 +613,7 @@ const ManageMeasurements = () => {
           {/* Multilingual input fields */}
           {isEn ? (
             /* Single English inputs for EN users */
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-slate-400">{t('measurements.name_en')}</label>
                 <input 
@@ -636,7 +636,7 @@ const ManageMeasurements = () => {
             </div>
           ) : (
             /* Dual Local + English inputs for other languages */
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-slate-400">{t('measurements.name_local', { lang: localLangMeta.name })}</label>
                 <input 
@@ -678,7 +678,7 @@ const ManageMeasurements = () => {
             </div>
           )}
 
-          <div className="border-t border-primary/10 pt-2 grid grid-cols-2 gap-4">
+          <div className="border-t border-primary/10 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-xs text-slate-400">{t('measurements.category')}</label>
               <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none">
@@ -696,7 +696,7 @@ const ManageMeasurements = () => {
             </div>
           </div>
 
-          <div className="border-t border-primary/10 pt-2 grid grid-cols-2 gap-4">
+          <div className="border-t border-primary/10 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-xs text-slate-400">{t('measurements.metric_ml')}</label>
               <input type="number" step="0.01" value={toMl} onChange={(e) => setToMl(e.target.value)} className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none" placeholder="15" />
@@ -707,7 +707,7 @@ const ManageMeasurements = () => {
             </div>
           </div>
 
-          <div className="border-t border-primary/10 pt-2 grid grid-cols-2 gap-4">
+          <div className="border-t border-primary/10 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-xs text-slate-400">{t('measurements.imperial_equiv')}</label>
               <input value={imperialEquivalent} onChange={(e) => setImperialEquivalent(e.target.value)} className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none" placeholder="fl_oz" />
@@ -718,7 +718,7 @@ const ManageMeasurements = () => {
             </div>
           </div>
           
-          <button type="submit" className={`w-full font-bold py-2 rounded-lg transition-colors border mt-2 flex justify-center items-center gap-2 cursor-pointer ${editingId ? 'bg-[#b8860b]/20 hover:bg-[#b8860b]/30 text-[#b8860b] border-[#b8860b]/30' : 'bg-primary/20 hover:bg-primary/30 text-primary border-primary/30'}`}>
+          <button type="submit" className={`w-full font-bold py-2 rounded-lg transition-colors border mt-2 flex justify-center items-center gap-2 cursor-pointer ${editingId ? 'bg-primary/20 hover:bg-primary/30 text-primary border-primary/30' : 'bg-primary/20 hover:bg-primary/30 text-primary border-primary/30'}`}>
             <span className="material-symbols-outlined text-[20px]">{editingId ? 'save' : 'add'}</span>
             {editingId ? t('measurements.save_changes') : t('measurements.add_unit')}
           </button>
@@ -751,12 +751,12 @@ const ManageMeasurements = () => {
               const showSecondary = !isEn && secondaryName && secondaryName !== primaryName;
 
               return (
-              <div key={m.id} className="bg-surface-dark/50 border border-primary/10 rounded-xl p-3 flex justify-between items-center group hover:border-primary/30 transition-colors">
-                <div className="flex gap-3 items-center">
+              <div key={m.id} className="bg-surface-dark/50 border border-primary/10 rounded-xl p-3 flex justify-between items-center gap-2 group hover:border-primary/30 transition-colors">
+                <div className="flex gap-3 items-center min-w-0 flex-1">
                   <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <span className="material-symbols-outlined text-[20px]">{catIcon}</span>
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-slate-100 flex items-baseline gap-2 flex-wrap">
                       <span>
                         {primaryName}
@@ -764,7 +764,7 @@ const ManageMeasurements = () => {
                       </span>
                       {showSecondary && (
                         <>
-                          <span className="text-slate-600 font-normal text-xs">/</span>
+                          <span className="text-brand-muted font-normal text-xs">/</span>
                           <span className="text-slate-400 font-medium text-sm">
                             {secondaryName}
                             {secondaryShort && <span className="text-slate-500 font-normal text-[10px] ml-1">({secondaryShort})</span>}
@@ -783,7 +783,7 @@ const ManageMeasurements = () => {
                     </div>
                   </div>
                 </div>
-                <div className="flex gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-1 opacity-80 group-hover:opacity-100 transition-opacity shrink-0">
                   <button onClick={() => handleEditClick(m)} className="p-2 text-slate-400 hover:text-primary transition-colors bg-background-dark/50 rounded-lg cursor-pointer">
                     <span className="material-symbols-outlined text-[20px]">edit</span>
                   </button>

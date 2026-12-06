@@ -319,7 +319,7 @@ const ManageEvents = () => {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined text-base font-black">add_circle</span>
             <span>{t('gourmet_events.admin.add_event_btn')}</span>
@@ -370,7 +370,7 @@ const ManageEvents = () => {
                             className={`px-2 py-0.5 rounded text-[9px] font-black uppercase ${
                               ev.is_active !== false
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                                : 'bg-slate-700 text-slate-400'
+                                : 'bg-brand-surfaceMuted text-brand-muted border border-brand-border'
                             }`}
                           >
                             {ev.is_active !== false
@@ -458,8 +458,8 @@ const ManageEvents = () => {
             </div>
 
             <form onSubmit={handleSaveEvent} className="p-5 overflow-y-auto space-y-4">
-              {/* 5-Language Tabs */}
-              <div className="grid grid-cols-5 gap-1.5 bg-background-dark p-1.5 rounded-xl border border-primary/20">
+              {/* 6-Language Tabs */}
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 bg-background-dark p-1.5 rounded-xl border border-primary/20">
                 {SUPPORTED_LANGUAGES.map((lng) => (
                   <button
                     key={lng}
@@ -547,7 +547,7 @@ const ManageEvents = () => {
               </div>
 
               {/* Date, Time, Duration */}
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label className="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 block mb-1">
                     {t('gourmet_events.admin.form.date_label')}
@@ -635,7 +635,7 @@ const ManageEvents = () => {
                     <span>{t('gourmet_events.admin.form.online_section_title', 'Онлайн излъчване & Линк за среща')}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                       <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-1">
                         {t('gourmet_events.admin.form.online_platform_label', 'Платформа за излъчване')}
@@ -738,14 +738,14 @@ const ManageEvents = () => {
                 <button
                   type="button"
                   onClick={() => setShowFormModal(false)}
-                  className="flex-1 py-3 rounded-xl border border-slate-600 text-slate-300 font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+                  className="flex-1 py-3 rounded-xl border border-brand-border text-brand-cream hover:bg-brand-surfaceMuted font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors"
                 >
                   {t('gourmet_events.admin.form.cancel_btn')}
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-[1.5] py-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer"
+                  className="flex-[1.5] py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all"
                 >
                   {t('gourmet_events.admin.form.save_btn')}
                 </button>

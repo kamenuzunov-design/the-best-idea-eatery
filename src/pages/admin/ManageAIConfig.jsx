@@ -466,7 +466,7 @@ const ManageAIConfig = () => {
             <button
               type="submit"
               disabled={isSaving || !effectivePrimaryModel}
-              className="flex-1 h-12 bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-extrabold rounded-xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="flex-1 h-12 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold rounded-xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <>
@@ -552,7 +552,7 @@ const ManageAIConfig = () => {
                         className={`px-3 py-1 text-xs rounded-lg border font-bold transition-all ${
                           isPrimary
                             ? 'bg-primary text-background-dark border-primary font-black shadow-sm'
-                            : 'bg-background-dark/40 text-slate-500 border-slate-700/40 opacity-40'
+                            : 'bg-background-dark/40 text-brand-muted border-brand-border opacity-50'
                         }`}
                       >
                         {t('ai_config.badge_primary')}
@@ -561,8 +561,8 @@ const ManageAIConfig = () => {
                       <span
                         className={`px-3 py-1 text-xs rounded-lg border font-bold transition-all ${
                           isFallback
-                            ? 'bg-amber-400 text-background-dark border-amber-400 font-black shadow-sm'
-                            : 'bg-background-dark/40 text-slate-500 border-slate-700/40 opacity-40'
+                            ? 'bg-amber-400 text-slate-950 border-amber-400 font-black shadow-sm'
+                            : 'bg-background-dark/40 text-brand-muted border-brand-border opacity-50'
                         }`}
                       >
                         {t('ai_config.badge_fallback')}
@@ -574,7 +574,7 @@ const ManageAIConfig = () => {
                   <div className="pt-0.5 shrink-0 flex items-center justify-center">
                     {isPerm ? (
                       <span 
-                        className="p-1.5 text-slate-600 cursor-not-allowed select-none" 
+                        className="p-1.5 text-brand-muted cursor-not-allowed select-none" 
                         title={t('ai_config.permanent_tooltip')}
                       >
                         <span className="material-symbols-outlined text-lg">lock</span>
@@ -619,7 +619,7 @@ const ManageAIConfig = () => {
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
                   placeholder="AIzaSy..."
-                  className="flex-1 h-11 bg-background-dark border border-primary/25 rounded-xl px-3.5 text-sm text-slate-200 focus:border-primary focus:outline-none"
+                  className="flex-1 min-w-0 h-11 bg-background-dark border border-primary/25 rounded-xl px-3.5 text-sm text-slate-200 focus:border-primary focus:outline-none"
                 />
                 <button
                   type="button"
@@ -688,7 +688,7 @@ const ManageAIConfig = () => {
                               className={`p-1 rounded-lg transition-colors cursor-pointer ${
                                 isStarred 
                                   ? 'text-amber-400 hover:text-amber-300 hover:bg-amber-400/10' 
-                                  : 'text-slate-500 hover:text-amber-400 hover:bg-slate-700/50'
+                                  : 'text-slate-500 hover:text-amber-400 hover:bg-brand-surfaceMuted'
                               }`}
                               title={isStarred ? t('ai_config.star_active_tooltip') : t('ai_config.star_inactive_tooltip')}
                             >
@@ -717,7 +717,7 @@ const ManageAIConfig = () => {
                               className={`px-3 py-1 text-xs rounded-lg border font-bold transition-all ${
                                 isPrimary 
                                   ? 'bg-primary text-background-dark border-primary font-black shadow-sm' 
-                                  : 'bg-background-dark/40 text-slate-500 border-slate-700/40 opacity-40'
+                                  : 'bg-background-dark/40 text-brand-muted border-brand-border opacity-50'
                               }`}
                             >
                               {t('ai_config.badge_primary')}
@@ -726,8 +726,8 @@ const ManageAIConfig = () => {
                             <span
                               className={`px-3 py-1 text-xs rounded-lg border font-bold transition-all ${
                                 isFallback 
-                                  ? 'bg-amber-400 text-background-dark border-amber-400 font-black shadow-sm' 
-                                  : 'bg-background-dark/40 text-slate-500 border-slate-700/40 opacity-40'
+                                  ? 'bg-amber-400 text-slate-950 border-amber-400 font-black shadow-sm' 
+                                  : 'bg-background-dark/40 text-brand-muted border-brand-border opacity-50'
                               }`}
                             >
                               {t('ai_config.badge_fallback')}
@@ -739,7 +739,7 @@ const ManageAIConfig = () => {
                         <div className="pt-0.5 shrink-0 flex items-center justify-center">
                           {isPerm ? (
                             <span 
-                              className="p-1.5 text-slate-600 cursor-not-allowed select-none" 
+                              className="p-1.5 text-brand-muted cursor-not-allowed select-none" 
                               title={t('ai_config.permanent_tooltip')}
                             >
                               <span className="material-symbols-outlined text-lg">lock</span>

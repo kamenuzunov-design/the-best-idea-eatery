@@ -365,14 +365,14 @@ const BackupRecovery = () => {
         </div>
       </div>
 
-      <div className="p-6 flex flex-col gap-8 overflow-y-auto">
+      <div className="p-4 sm:p-6 flex flex-col gap-6 sm:gap-8 overflow-y-auto">
         {/* Cloud Backups Section */}
-        <section className="bg-surface-dark/50 p-6 rounded-3xl border border-primary/10 shadow-inner">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="size-12 rounded-2xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white shadow-lg">
+        <section className="bg-surface-dark/50 p-4 sm:p-6 rounded-3xl border border-primary/10 shadow-inner">
+          <div className="flex items-center gap-3 sm:gap-4 mb-6">
+            <div className="size-12 rounded-2xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-on-primary shadow-lg shrink-0">
               <span className="material-symbols-outlined text-2xl">cloud_upload</span>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h2 className="text-lg font-bold text-slate-100">{t('backup_recovery.cloud.title')}</h2>
               <p className="text-xs text-slate-400">{t('backup_recovery.cloud.desc')}</p>
             </div>
@@ -400,11 +400,11 @@ const BackupRecovery = () => {
                         currentLang === 'bg' ? 'bg-BG' : currentLang === 'es' ? 'es-ES' : currentLang === 'de' ? 'de-DE' : currentLang === 'it' ? 'it-IT' : currentLang === 'fr' ? 'fr-FR' : 'en-US'
                       ) : t('backup_recovery.cloud.pending')}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
+                    <p className="text-[10px] text-slate-500 font-mono truncate">
                       {(backup.size / 1024).toFixed(1)} KB • {backup.name}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <div className="flex items-center gap-1.5 sm:gap-2 opacity-80 group-hover:opacity-100 transition-opacity shrink-0">
                     {backup.url && (
                       <a 
                         href={backup.url}
@@ -444,12 +444,12 @@ const BackupRecovery = () => {
         </section>
 
         {/* Local Export Section */}
-        <section className="bg-surface-dark/50 p-6 rounded-3xl border border-primary/10 shadow-inner">
+        <section className="bg-surface-dark/50 p-4 sm:p-6 rounded-3xl border border-primary/10 shadow-inner">
           <div className="flex items-center gap-4 mb-4">
-            <div className="size-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-lg">
+            <div className="size-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-lg shrink-0">
               <span className="material-symbols-outlined text-2xl">download</span>
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-bold text-slate-100">{t('backup_recovery.local_export.title')}</h2>
               <p className="text-xs text-slate-400">{t('backup_recovery.local_export.desc')}</p>
             </div>
@@ -470,12 +470,12 @@ const BackupRecovery = () => {
         </section>
 
         {/* Restore Section */}
-        <section className="bg-surface-dark/50 p-6 rounded-3xl border border-rose-500/10 shadow-inner">
+        <section className="bg-surface-dark/50 p-4 sm:p-6 rounded-3xl border border-rose-500/10 shadow-inner">
           <div className="flex items-center gap-4 mb-4">
-            <div className="size-12 rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center text-white shadow-lg">
+            <div className="size-12 rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center text-white shadow-lg shrink-0">
               <span className="material-symbols-outlined text-2xl">upload</span>
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-bold text-slate-100">{t('backup_recovery.local_restore.title')}</h2>
               <p className="text-xs text-rose-400/80 font-bold uppercase tracking-tighter">{t('backup_recovery.local_restore.caution')}</p>
             </div>
@@ -537,7 +537,7 @@ const BackupRecovery = () => {
                 <div className="flex gap-3">
                   <button 
                     onClick={() => setShowConfirmRestore(false)}
-                    className="flex-1 bg-slate-800 text-white font-bold py-3 rounded-xl text-xs cursor-pointer"
+                    className="flex-1 bg-brand-surfaceMuted hover:bg-surface-dark border border-brand-border text-brand-cream font-bold py-3 rounded-xl text-xs cursor-pointer transition-colors"
                   >
                     {t('common.buttons.cancel')}
                   </button>

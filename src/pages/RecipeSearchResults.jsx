@@ -209,7 +209,7 @@ const RecipeSearchResults = () => {
       <header className="flex items-center justify-between px-4 py-4 border-b lg:border border-primary/20 bg-surface-dark/90 backdrop-blur-md sticky top-0 z-10 shadow-md w-full lg:max-w-[1000px] mx-auto lg:mt-4 lg:rounded-2xl">
         <button 
           onClick={() => navigate(-1)} 
-          className="text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+          className="text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
@@ -357,9 +357,9 @@ const RecipeSearchResults = () => {
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-primary/10 text-xs">
-                    <div className="flex items-center gap-1.5 text-slate-300 font-bold">
-                      <span className="material-symbols-outlined text-primary text-sm">person</span>
-                      <span className="truncate max-w-[200px]">{getRecipeAuthorName(recipe)}</span>
+                    <div className="flex items-center gap-1.5 text-slate-300 font-bold min-w-0 flex-1">
+                      <span className="material-symbols-outlined text-primary text-sm shrink-0">person</span>
+                      <span className="truncate">{getRecipeAuthorName(recipe)}</span>
                     </div>
                   </div>
                 </div>
@@ -369,7 +369,7 @@ const RecipeSearchResults = () => {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-4 pb-0 select-none" data-purpose="pagination">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-4 pb-0 select-none" data-purpose="pagination">
                 <button
                   type="button"
                   onClick={() => handlePageChange(safePage - 1)}

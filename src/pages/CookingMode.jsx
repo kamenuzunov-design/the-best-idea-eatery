@@ -910,7 +910,7 @@ const CookingMode = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background-dark flex flex-col items-center justify-center p-6 text-slate-100 font-display">
+      <div className="min-h-[60vh] flex-1 bg-background-dark flex flex-col items-center justify-center p-6 text-slate-100 font-display">
         <span className="material-symbols-outlined text-primary text-5xl animate-spin mb-3">sync</span>
         <p className="text-sm font-bold tracking-widest uppercase">{t('cooking_mode.loading')}</p>
       </div>
@@ -930,7 +930,7 @@ const CookingMode = () => {
           <div className="flex items-center gap-2.5 min-w-0 w-full lg:flex-1">
             <button 
               onClick={() => navigate(-1)} 
-              className="text-slate-100 flex size-9 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+              className="text-slate-100 flex size-9 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-xl font-bold">close</span>
             </button>
@@ -950,7 +950,7 @@ const CookingMode = () => {
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] lg:text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md min-w-0 ${
                   isVoiceActive
                     ? 'bg-rose-500/20 text-rose-400 border border-rose-500/60 shadow-[0_0_12px_rgba(244,63,94,0.4)] animate-pulse'
-                    : 'bg-surface-dark text-slate-300 border border-primary/30 hover:border-primary hover:text-white'
+                    : 'bg-surface-dark text-slate-300 border border-primary/30 hover:border-primary hover:text-primary'
                 }`}
                 title={isVoiceActive ? t('cooking_mode.voice_listening') : t('cooking_mode.voice_control_btn')}
               >
@@ -990,7 +990,7 @@ const CookingMode = () => {
 
         {/* Active Voice Listening Banner */}
         {isVoiceActive && (
-          <div className="bg-gradient-to-r from-rose-950/80 via-surface-dark to-rose-950/80 border-y border-rose-500/30 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shadow-inner">
+          <div className="bg-gradient-to-r from-rose-500/15 via-surface-dark to-rose-500/15 border-y border-rose-500/30 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shadow-inner">
             <div className="flex items-center gap-2 text-rose-300">
               <span className="size-2 rounded-full bg-rose-500 animate-ping inline-block" />
               <span className="font-bold">{t('cooking_mode.voice_listening')}</span>
@@ -1020,7 +1020,7 @@ const CookingMode = () => {
           </div>
           <div className="w-full h-2 bg-background-dark rounded-full overflow-hidden shadow-inner border border-primary/10">
             <div 
-              className="h-full bg-gradient-to-r from-primary to-[#b8860b] rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(212,175,53,0.6)]" 
+              className="h-full bg-gradient-to-r from-primary to-primary-dark rounded-full transition-all duration-500 shadow-md shadow-primary/40" 
               style={{ width: `${((currentStepIndex + 1) / totalSteps) * 100}%` }}
             />
           </div>
@@ -1034,10 +1034,10 @@ const CookingMode = () => {
               onClick={() => handleGoToStep(idx)}
               className={`w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all text-left flex items-center justify-between cursor-pointer border ${
                 idx === currentStepIndex
-                  ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-md border-amber-300 font-black scale-[1.01]'
+                  ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-md border-primary-light font-black scale-[1.01]'
                   : idx < currentStepIndex
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/40 hover:bg-emerald-500/20'
-                  : 'bg-surface-dark/90 text-slate-300 border-primary/35 hover:border-primary hover:text-white hover:bg-primary/10'
+                  : 'bg-surface-dark/90 text-slate-300 border-primary/35 hover:border-primary hover:text-primary hover:bg-primary/10'
               }`}
             >
               <span className="truncate">{st.phase}</span>
@@ -1075,8 +1075,8 @@ const CookingMode = () => {
       <main className="flex-1 w-full max-w-3xl lg:max-w-[1000px] mx-auto flex flex-col justify-between p-4 gap-4">
         <div className="space-y-4">
           {/* Main Step Visual Container */}
-          <div className="relative group rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.6)] border border-primary/20 bg-surface-dark">
-            <div className="aspect-video w-full relative overflow-hidden bg-neutral-950">
+          <div className="relative group rounded-3xl overflow-hidden shadow-xl border border-primary/20 bg-surface-dark">
+            <div className="aspect-video w-full relative overflow-hidden bg-background-dark">
               <img 
                 src={currentStep.image || getRecipeImageUrl(recipe)} 
                 alt={currentStep.phase}
@@ -1166,7 +1166,7 @@ const CookingMode = () => {
           {currentStepIndex < totalSteps - 1 ? (
             <button 
               onClick={() => handleGoToStep(currentStepIndex + 1)}
-              className="flex-[1.5] flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-95 transition-all cursor-pointer border border-amber-300/40"
+              className="flex-[1.5] flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-95 transition-all cursor-pointer border border-primary-light/40"
             >
               <span>{t('cooking_mode.next_step_btn')}</span>
               <span className="material-symbols-outlined text-xl font-extrabold">arrow_forward</span>
@@ -1174,7 +1174,7 @@ const CookingMode = () => {
           ) : (
             <button 
               onClick={handleFinishCooking}
-              className="flex-[1.5] flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-background-dark font-black text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-95 transition-all cursor-pointer border border-emerald-300/40"
+              className="flex-[1.5] flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-black text-xs uppercase tracking-widest shadow-xl hover:scale-[1.02] active:scale-95 transition-all cursor-pointer border border-emerald-400/40"
             >
               <span className="material-symbols-outlined text-xl font-extrabold">task_alt</span>
               <span>{t('cooking_mode.finish_cooking_btn')}</span>
@@ -1212,7 +1212,7 @@ const CookingMode = () => {
                 </div>
                 <button
                   onClick={() => setIsIngredientsDrawerOpen(false)}
-                  className="size-9 rounded-full hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  className="size-9 rounded-full hover:bg-primary/10 flex items-center justify-center text-slate-300 hover:text-primary transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-2xl">close</span>
                 </button>
@@ -1256,7 +1256,7 @@ const CookingMode = () => {
                             type="button"
                             className={`size-6 rounded-lg border flex items-center justify-center transition-colors shrink-0 ${
                               isChecked
-                                ? 'bg-emerald-500 border-emerald-400 text-background-dark'
+                                ? 'bg-emerald-600 border-emerald-500 text-white'
                                 : 'border-primary/40 bg-primary/5 text-transparent'
                             }`}
                           >
@@ -1278,7 +1278,7 @@ const CookingMode = () => {
                         {(amount !== '' || unit !== '') && (
                           <span className={`px-2.5 py-1 rounded-xl text-xs font-black shrink-0 ${
                             isChecked
-                              ? 'bg-white/5 text-slate-400'
+                              ? 'bg-brand-surfaceMuted text-brand-muted'
                               : 'bg-primary/15 text-primary border border-primary/30'
                           }`}>
                             {amount} {unit}

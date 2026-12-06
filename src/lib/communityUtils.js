@@ -675,6 +675,49 @@ Return ONLY valid JSON:
  * when a recipe is created as approved or approved by a Moderator/Admin/Owner.
  * Prevents duplicate announcements for the same recipeId.
  */
+async function resolveRecipeAnnouncementAuthor(recipeData, fallbackAuthor = {}) {
+  const authorId =
+    recipeData.publisher_id ||
+    recipeData.author_id ||
+    recipeData.created_by ||
+    recipeData.userId ||
+    recipeData.authorId ||
+    fallbackAuthor.uid ||
+    'chef_author';
+
+  let authorName =
+    recipeData.original_author ||
+    recipeData.publisher_name ||
+    recipeData.authorName ||
+    (authorId === fallbackAuthor.uid ? (fallbackAuthor.displayName || fallbackAuthor.email) : '') ||
+    '';
+
+  let authorAvatar = authorId === fallbackAuthor.uid ? (fallbackAuthor.photoURL || '') : '';
+
+  if (authorId && authorId !== 'chef_author' && (!authorName || !authorAvatar)) {
+    try {
+      const userSnap = await getDoc(doc(db, 'users', authorId));
+      if (userSnap.exists()) {
+        const uData = userSnap.data() || {};
+        if (!authorName) {
+          authorName = uData.displayName || uData.name || uData.email || '';
+        }
+        if (!authorAvatar) {
+          authorAvatar = uData.photoURL || uData.avatar || '';
+        }
+      }
+    } catch {
+      // Non-fatal: keep resolved fallback values
+    }
+  }
+
+  return {
+    authorId,
+    authorName: authorName || 'Chef',
+    authorAvatar: authorAvatar || ''
+  };
+}
+
 export async function publishNewRecipeAnnouncement(recipeData, recipeId, fallbackAuthor = {}) {
   if (!recipeData || !recipeId) return null;
 
@@ -720,9 +763,7 @@ export async function publishNewRecipeAnnouncement(recipeData, recipeId, fallbac
       de: { title: titleObj.de, caption: descObj.de }
     };
 
-    const authorId = recipeData.publisher_id || fallbackAuthor.uid || 'chef_author';
-    const authorName = recipeData.original_author || recipeData.publisher_name || fallbackAuthor.displayName || fallbackAuthor.email || 'Chef';
-    const authorAvatar = fallbackAuthor.photoURL || '';
+    const { authorId, authorName, authorAvatar } = await resolveRecipeAnnouncementAuthor(recipeData, fallbackAuthor);
 
     const newPost = {
       id: `post_new_recipe_${recipeId}_${Date.now()}`,
@@ -814,6 +855,20 @@ export async function syncRecipeCommunityPost(recipeData, recipeId) {
       }
 
       if (isAnnouncement) {
+        const recipeOwnerId =
+          recipeData.publisher_id ||
+          recipeData.author_id ||
+          recipeData.created_by ||
+          recipeData.userId ||
+          recipeData.authorId;
+        if (recipeOwnerId && post.authorId !== recipeOwnerId) {
+          const resolvedAuthor = await resolveRecipeAnnouncementAuthor(recipeData);
+          patch.authorId = resolvedAuthor.authorId;
+          patch.authorName = resolvedAuthor.authorName;
+          if (resolvedAuthor.authorAvatar) {
+            patch.authorAvatar = resolvedAuthor.authorAvatar;
+          }
+        }
         if (titleObj.bg || titleObj.en) {
           patch.title = titleObj.bg || titleObj.en;
         }

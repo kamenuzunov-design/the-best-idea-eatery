@@ -272,7 +272,7 @@ const MeasurementIdMigrationModal = ({ isOpen, onClose, measurements, onSuccess 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
+      <div className="bg-surface-dark border border-primary/30 rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl relative overflow-hidden">
         
         {/* Header */}
         <div className="p-6 border-b border-primary/20 flex justify-between items-center bg-background-dark/50">
@@ -293,7 +293,7 @@ const MeasurementIdMigrationModal = ({ isOpen, onClose, measurements, onSuccess 
             type="button" 
             onClick={handleModalClose}
             disabled={isMigrating}
-            className="text-slate-400 hover:text-white bg-background-dark/50 rounded-full p-2 border border-primary/20 transition-colors disabled:opacity-50"
+            className="text-slate-400 hover:text-primary bg-background-dark/50 rounded-full p-2 border border-primary/20 transition-colors disabled:opacity-50"
           >
             <span className="material-symbols-outlined text-lg">close</span>
           </button>
@@ -427,7 +427,7 @@ const MeasurementIdMigrationModal = ({ isOpen, onClose, measurements, onSuccess 
                                   disabled={isMigrating}
                                   placeholder="e.g. teacup"
                                   className={`w-36 px-2.5 py-1.5 bg-background-dark border rounded-xl text-xs font-mono font-bold outline-none transition-all shadow-inner ${
-                                    isChanged ? 'border-primary text-primary focus:ring-1 focus:ring-primary' : 'border-slate-700 text-slate-400'
+                                    isChanged ? 'border-primary text-primary focus:ring-1 focus:ring-primary' : 'border-brand-border text-brand-muted'
                                   }`}
                                 />
                                 {isChanged && (
@@ -489,7 +489,7 @@ const MeasurementIdMigrationModal = ({ isOpen, onClose, measurements, onSuccess 
               type="button"
               onClick={handleModalClose}
               disabled={isMigrating}
-              className="px-5 py-2.5 bg-transparent border border-primary/20 text-slate-300 hover:text-white rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 bg-transparent border border-primary/20 text-slate-300 hover:text-slate-100 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
             >
               {t('measurements.migration.close', 'Затвори')}
             </button>
@@ -499,7 +499,7 @@ const MeasurementIdMigrationModal = ({ isOpen, onClose, measurements, onSuccess 
                 type="button"
                 onClick={handleExecuteMigration}
                 disabled={isMigrating || isScanning}
-                className="px-6 py-2.5 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:scale-100"
+                className="px-6 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-xs rounded-xl shadow-lg hover:brightness-110 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:scale-100"
               >
                 {isMigrating ? (
                   <>

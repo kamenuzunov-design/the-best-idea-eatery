@@ -724,8 +724,8 @@ const WeeklyMenuPlanner = () => {
       </header>
 
       {/* 7-Day Selector Grid (No Horizontal Scrollbar) */}
-      <div className="bg-surface-dark border-b border-primary/15 px-4 py-3.5 shadow-inner">
-        <div className="w-full grid grid-cols-7 gap-1.5">
+      <div className="bg-surface-dark border-b border-primary/15 px-2.5 sm:px-4 py-3.5 shadow-inner">
+        <div className="w-full grid grid-cols-7 gap-1 sm:gap-1.5">
           {days.map(day => {
             const isActive = activeDay === day.id;
             const daySlots = weeklyMenu[day.id] || {};
@@ -737,9 +737,9 @@ const WeeklyMenuPlanner = () => {
               <button
                 key={day.id}
                 onClick={() => setActiveDay(day.id)}
-                className={`flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl transition-all cursor-pointer relative ${
+                className={`min-w-0 flex flex-col items-center justify-center py-2 sm:py-2.5 px-0.5 sm:px-1 rounded-xl sm:rounded-2xl transition-all cursor-pointer relative ${
                   isActive
-                    ? 'bg-gradient-to-b from-primary to-[#b8860b] text-background-dark shadow-lg'
+                    ? 'bg-gradient-to-b from-primary to-primary-dark text-background-dark shadow-lg'
                     : day.isToday
                     ? 'border-2 border-primary/60 bg-background-dark text-slate-100'
                     : 'border border-primary/25 bg-background-dark text-slate-300 hover:border-primary/50'
@@ -975,7 +975,7 @@ const WeeklyMenuPlanner = () => {
         <div className="mt-4 flex flex-col gap-2.5">
           <button
             onClick={() => handleOpenShoppingModal('week')}
-            className="w-full py-4 px-4 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-2xl flex items-center justify-center gap-2.5 transition-transform active:scale-95 shadow-[0_10px_30px_rgba(212,175,53,0.25)] hover:opacity-95 cursor-pointer"
+            className="w-full py-4 px-4 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold rounded-2xl flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-lg shadow-primary/25 cursor-pointer"
           >
             <span className="material-symbols-outlined text-2xl">shopping_cart</span>
             <span className="text-sm sm:text-base uppercase tracking-wider">
@@ -1015,7 +1015,7 @@ const WeeklyMenuPlanner = () => {
               </h3>
               <button
                 onClick={() => setPickerSlot(null)}
-                className="size-8 rounded-full bg-background-dark text-slate-300 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                className="size-8 rounded-full bg-background-dark text-slate-300 hover:text-primary flex items-center justify-center cursor-pointer shrink-0"
               >
                 <span className="material-symbols-outlined text-lg">close</span>
               </button>
@@ -1130,7 +1130,7 @@ const WeeklyMenuPlanner = () => {
               </div>
               <button
                 onClick={() => setShoppingModalOpen(false)}
-                className="size-8 rounded-full bg-background-dark text-slate-300 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                className="size-8 rounded-full bg-background-dark text-slate-300 hover:text-primary flex items-center justify-center cursor-pointer shrink-0"
               >
                 <span className="material-symbols-outlined text-lg">close</span>
               </button>
@@ -1164,7 +1164,7 @@ const WeeklyMenuPlanner = () => {
                       className={`flex items-center justify-between gap-3 p-2.5 rounded-xl border transition-all cursor-pointer ${
                         item.checked
                           ? 'bg-background-dark border-primary/35 text-slate-100'
-                          : 'bg-background-dark/40 border-white/5 text-slate-500'
+                          : 'bg-background-dark/40 border-brand-border/40 text-slate-500'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -1176,7 +1176,7 @@ const WeeklyMenuPlanner = () => {
                               prev.map((c, i) => (i === idx ? { ...c, checked: !c.checked } : c))
                             )
                           }
-                          className="size-4 accent-[#d4af35] rounded cursor-pointer shrink-0"
+                          className="size-4 accent-primary rounded cursor-pointer shrink-0"
                         />
                         <div className="flex flex-col min-w-0">
                           <span className="text-xs sm:text-sm font-bold truncate">{item.name}</span>
@@ -1209,7 +1209,7 @@ const WeeklyMenuPlanner = () => {
                   <button
                     onClick={handleConfirmAddToShoppingList}
                     disabled={shoppingCandidates.filter(c => c.checked).length === 0}
-                    className="w-full py-3.5 px-3 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold rounded-2xl text-xs sm:text-sm uppercase tracking-wider disabled:opacity-40 cursor-pointer shadow-lg"
+                    className="w-full py-3.5 px-3 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold rounded-2xl text-xs sm:text-sm uppercase tracking-wider disabled:opacity-40 cursor-pointer shadow-lg"
                   >
                     {t('weekly_planner.confirm_add_to_cart', {
                       count: shoppingCandidates.filter(c => c.checked).length

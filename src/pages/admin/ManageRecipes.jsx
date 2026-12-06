@@ -1005,10 +1005,20 @@ const ManageRecipes = () => {
         await updateDoc(doc(db, 'recipes', editingId), recipeData);
         await logActivity(user.uid, user.email, 'edit_recipe', `Edited recipe: ${finalTitleObj.en}`);
 
-        // Sync community post if it exists (update image, titles, caption), or announce if newly approved
-        await syncRecipeCommunityPost({ ...recipeData, id: editingId, slug: editingId }, editingId);
+        // Sync community post if it exists (update image, titles, caption, author), or announce if newly approved
+        const fullRecipeForCommunity = {
+          ...(existingRecipe || {}),
+          ...recipeData,
+          id: editingId,
+          slug: existingRecipe?.slug || editingId
+        };
+        await syncRecipeCommunityPost(fullRecipeForCommunity, editingId);
         if (recipeData.is_active && recipeData.status === 'approved') {
-          await publishNewRecipeAnnouncement(recipeData, editingId, user);
+          await publishNewRecipeAnnouncement(
+            fullRecipeForCommunity,
+            editingId,
+            existingRecipe?.publisher_id ? {} : user
+          );
         }
       } else {
         recipeData.createdAt = new Date().toISOString();
@@ -1660,7 +1670,11 @@ const ManageRecipes = () => {
         publish_date: recipeObj.publish_date || nowIso,
         updatedAt: nowIso
       });
-      await publishNewRecipeAnnouncement({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id, user);
+      await publishNewRecipeAnnouncement(
+        { ...recipeObj, is_active: true, status: 'approved' },
+        recipeObj.id,
+        recipeObj.publisher_id ? {} : user
+      );
       await syncRecipeCommunityPost({ ...recipeObj, is_active: true, status: 'approved' }, recipeObj.id);
       await logActivity(user.uid, user.email, 'activate_recipe', `Activated recipe ${recipeObj.id}`);
       alert(t('recipes.activated_published_alert', 'Рецептата е активирана и вече е видима на началната страница (Hero)!'));
@@ -1937,7 +1951,7 @@ const ManageRecipes = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 h-screen">
+    <div className="flex-1 min-h-0 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24">
       <div className="sticky top-0 z-10 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl space-y-3">
         {/* Header Block: Mobile 3 rows / Desktop 2 rows */}
         <div className="flex flex-col space-y-2 lg:space-y-1">
@@ -2059,13 +2073,13 @@ const ManageRecipes = () => {
           const pendingCount = recipes.filter(r => (r.status === 'pending' || r.is_active === false) && !r.is_deleted).length;
           return (isAdmin || isOwner || isModerator) && (
             <div className="flex gap-2 text-xs font-bold overflow-x-auto hide-scrollbar pb-1">
-              <button onClick={() => { setStatusFilter('all'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 text-center py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'all' ? 'bg-primary text-background-dark border-primary' : 'bg-surface-dark text-slate-400 border-primary/30 hover:bg-primary/10'}`}>{t('recipes.filter_all')}</button>
-              <button onClick={() => { setStatusFilter('pending'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 text-center py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'pending' ? 'bg-amber-500 text-background-dark border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}>
+              <button onClick={() => { setStatusFilter('all'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 min-w-0 text-center px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'all' ? 'bg-primary text-background-dark border-primary' : 'bg-surface-dark text-slate-400 border-primary/30 hover:bg-primary/10'}`}>{t('recipes.filter_all')}</button>
+              <button onClick={() => { setStatusFilter('pending'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 min-w-0 text-center px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'pending' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}>
                 {t('recipes.filter_pending')} {pendingCount > 0 && `(${pendingCount})`}
               </button>
-              <button onClick={() => { setStatusFilter('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 text-center py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'active' ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-surface-dark text-slate-400 border-emerald-500/30 hover:bg-emerald-500/10'}`}>{t('recipes.filter_active')}</button>
-              <button onClick={() => { setStatusFilter('deactivated'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 text-center py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-background-dark border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}>{t('recipes.filter_deactivated')}</button>
-              <button onClick={() => { setStatusFilter('deleted'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 text-center py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deleted' ? 'bg-rose-500 text-white border-rose-500' : 'bg-surface-dark text-slate-400 border-rose-500/30 hover:bg-rose-500/10'}`}>{t('recipes.filter_deleted')}</button>
+              <button onClick={() => { setStatusFilter('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 min-w-0 text-center px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'active' ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-surface-dark text-slate-400 border-emerald-500/30 hover:bg-emerald-500/10'}`}>{t('recipes.filter_active')}</button>
+              <button onClick={() => { setStatusFilter('deactivated'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 min-w-0 text-center px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deactivated' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-surface-dark text-slate-400 border-amber-500/30 hover:bg-amber-500/10'}`}>{t('recipes.filter_deactivated')}</button>
+              <button onClick={() => { setStatusFilter('deleted'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex-1 min-w-0 text-center px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap border ${statusFilter === 'deleted' ? 'bg-rose-500 text-white border-rose-500' : 'bg-surface-dark text-slate-400 border-rose-500/30 hover:bg-rose-500/10'}`}>{t('recipes.filter_deleted')}</button>
             </div>
           );
         })()}
@@ -2131,7 +2145,7 @@ const ManageRecipes = () => {
                   type="button"
                   onClick={handleSeedRecipes}
                   disabled={seedStatus === 'running'}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-background-dark font-bold text-xs shadow-md transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-bold text-xs shadow-md transition-colors"
                 >
                   <span className="material-symbols-outlined text-base">
                     {seedStatus === 'running' ? 'sync' : 'cloud_upload'}
@@ -2165,7 +2179,7 @@ const ManageRecipes = () => {
           <form onSubmit={handleSaveQuickDraft} className="backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 transition-colors bg-surface-dark/80 border-primary/20 space-y-4">
             <div className="flex flex-wrap justify-between items-center gap-2 border-b border-primary/10 pb-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-bold text-sm uppercase tracking-widest text-[#b8860b]">
+                <h3 className="font-bold text-sm uppercase tracking-widest text-primary">
                   {editingDraftId ? t('recipes.edit_recipe') : t('recipes.new_recipe')}
                 </h3>
                 {!editingDraftId && (
@@ -2252,7 +2266,7 @@ const ManageRecipes = () => {
             <button
               type="submit"
               disabled={isSavingDraft}
-              className="w-full font-extrabold py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-[0_0_20px_rgba(212,175,53,0.25)] hover:brightness-110 active:scale-[0.99] transition-all flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full font-extrabold py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-lg shadow-primary/25 hover:brightness-110 active:scale-[0.99] transition-all flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span className={`material-symbols-outlined text-[20px] ${isSavingDraft ? 'animate-spin' : ''}`}>
                 {isSavingDraft ? 'sync' : 'send'}
@@ -2265,10 +2279,10 @@ const ManageRecipes = () => {
             </button>
           </form>
         ) : (
-        <form onSubmit={handleSaveRecipe} className={`backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 transition-colors ${editingId ? 'bg-[#b8860b]/10 border-[#b8860b]/40' : 'bg-surface-dark/80 border-primary/20'}`}>
+        <form onSubmit={handleSaveRecipe} className={`backdrop-blur-md border rounded-2xl p-4 shadow-lg mb-6 transition-colors ${editingId ? 'bg-primary/10 border-primary/40' : 'bg-surface-dark/80 border-primary/20'}`}>
           <div className="flex flex-wrap justify-between items-center gap-2 border-b border-primary/10 pb-2 mb-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="font-bold text-slate-100 text-sm uppercase tracking-widest text-[#b8860b]">
+              <h3 className="font-bold text-sm uppercase tracking-widest text-primary">
                 {editingId ? t('recipes.edit_recipe') : t('recipes.new_recipe')}
               </h3>
               {!editingId && (
@@ -2307,7 +2321,7 @@ const ManageRecipes = () => {
                 <button
                   type="button"
                   onClick={() => handleActivateRecipe(editingRecipeObj)}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-background-dark font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <span className="material-symbols-outlined text-[16px]">publish</span>
                   <span>{t('recipes.activate_recipe_btn', 'Активирай рецептата')}</span>
@@ -2317,10 +2331,10 @@ const ManageRecipes = () => {
           })()}
 
           <div className="flex gap-2 border-b border-primary/20 mb-4 overflow-x-auto hide-scrollbar">
-            <button type="button" onClick={() => setActiveTab('basic')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'basic' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_basic')}</button>
-            <button type="button" onClick={() => setActiveTab('media')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'media' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_media')}</button>
-            <button type="button" onClick={() => setActiveTab('ingredients')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'ingredients' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_ingredients')}</button>
-            <button type="button" onClick={() => setActiveTab('steps')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'steps' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_steps')}</button>
+            <button type="button" onClick={() => setActiveTab('basic')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'basic' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_basic')}</button>
+            <button type="button" onClick={() => setActiveTab('media')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'media' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_media')}</button>
+            <button type="button" onClick={() => setActiveTab('ingredients')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'ingredients' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_ingredients')}</button>
+            <button type="button" onClick={() => setActiveTab('steps')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'steps' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipes.tab_steps')}</button>
           </div>
 
           {activeTab === 'basic' && (
@@ -2334,7 +2348,7 @@ const ManageRecipes = () => {
                       onChange={handleTitleEnChange}
                       required
                       placeholder="e.g. Classic Beef Burger"
-                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none"
+                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none"
                     />
                   </div>
                 ) : (
@@ -2344,7 +2358,7 @@ const ManageRecipes = () => {
                       value={currentLocalTitle}
                       onChange={handleLocalTitleChange}
                       required
-                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none"
+                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none"
                     />
                   </div>
                 )}
@@ -2362,7 +2376,7 @@ const ManageRecipes = () => {
                       value={currentEnDesc}
                       onChange={handleDescEnChange}
                       rows="4"
-                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none resize-none"
+                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none resize-none"
                     ></textarea>
                   </div>
                 ) : (
@@ -2372,14 +2386,14 @@ const ManageRecipes = () => {
                       value={currentLocalDesc}
                       onChange={handleLocalDescChange}
                       rows="4"
-                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none resize-none"
+                      className="w-full bg-background-dark border border-primary/30 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none resize-none"
                     ></textarea>
                   </div>
                 )}
               </div>
 
-              <div className="grid grid-cols-4 gap-4">
-                <div className="col-span-4">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div className="sm:col-span-4">
                   <label className="text-[10px] text-slate-400 uppercase">{t('recipes.cuisine')}</label>
                   <select value={cuisineId} onChange={(e) => setCuisineId(e.target.value)} className="w-full bg-background-dark border border-primary/20 rounded p-1.5 text-slate-100 text-sm outline-none">
                     <option value="">{t('recipes.select_cuisine')}</option>
@@ -2399,7 +2413,7 @@ const ManageRecipes = () => {
                       {t('recipes.categories_label')}
                     </label>
                     {categoryIds.length > 0 && (
-                      <span className="text-[10px] font-bold text-[#b8860b] bg-[#b8860b]/10 px-2 py-0.5 rounded-full border border-[#b8860b]/20">
+                      <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
                         {t('recipes.categories_selected', { count: categoryIds.length })}
                       </span>
                     )}
@@ -2416,7 +2430,7 @@ const ManageRecipes = () => {
                             isPrimary
                               ? 'bg-primary/20 border-primary text-primary-light shadow-sm'
                               : isSelected
-                                ? 'bg-[#b8860b]/15 border-[#b8860b]/60 text-slate-100 hover:border-[#b8860b]'
+                                ? 'bg-primary/15 border-primary/60 text-slate-100 hover:border-primary'
                                 : 'bg-background-dark/80 border-primary/20 text-slate-400 hover:text-slate-200 hover:border-primary/40'
                           }`}
                         >
@@ -2468,7 +2482,7 @@ const ManageRecipes = () => {
                     value={subCategoryId}
                     onChange={(e) => setSubCategoryId(e.target.value)}
                     disabled={!categoryIds.length && !categoryId}
-                    className="w-full bg-background-dark border border-primary/20 rounded p-1.5 text-slate-100 text-sm outline-none focus:border-[#b8860b] disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-background-dark border border-primary/20 rounded p-1.5 text-slate-100 text-sm outline-none focus:border-primary disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <option value="">{t('recipes.select_sub_category')}</option>
                     {getSubCategories(categoryIds[0] || categoryId).map(c => (
@@ -2506,7 +2520,7 @@ const ManageRecipes = () => {
               <div className="grid grid-cols-3 gap-2">
                 {/* Main Image */}
                 <div className="flex flex-col gap-1">
-                  <label className="text-[10px] text-slate-400 uppercase text-center font-bold text-[#b8860b]">{t('recipes.main_image')}</label>
+                  <label className="text-[10px] uppercase text-center font-bold text-primary">{t('recipes.main_image')}</label>
                   <div className="aspect-square bg-background-dark border border-primary/20 rounded-lg flex items-center justify-center overflow-hidden relative group">
                     {mainImageUrl ? <img src={mainImageUrl} alt="Main" className="w-full h-full object-cover" /> : <span className="material-symbols-outlined text-slate-500 text-3xl">add_photo_alternate</span>}
                     <input type="file" accept="image/*" onChange={(e) => handleImageChange(e, 'main')} className="absolute inset-0 opacity-0 cursor-pointer" />
@@ -2535,7 +2549,7 @@ const ManageRecipes = () => {
                 <input value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} type="url" className="w-full bg-background-dark border border-primary/20 rounded p-1.5 text-slate-100 text-sm" placeholder="https://..." />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 border-t border-primary/10 pt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-primary/10 pt-4">
                 <div>
                   <label className="text-[10px] text-slate-400 uppercase">{t('recipes.original_author')}</label>
                   <input value={originalAuthor} onChange={(e) => setOriginalAuthor(e.target.value)} className="w-full bg-background-dark border border-primary/20 rounded p-1.5 text-slate-100 text-sm" placeholder="Gordon Ramsay" />
@@ -2581,7 +2595,7 @@ const ManageRecipes = () => {
                   <button 
                     type="button" 
                     onClick={() => handleOpenIngModal(null)} 
-                    className="flex-1 text-xs font-bold text-[#b8860b] bg-[#b8860b]/10 border border-[#b8860b]/30 px-2.5 py-2 rounded-lg hover:bg-[#b8860b]/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 text-xs font-bold text-primary bg-primary/10 border border-primary/30 px-2.5 py-2 rounded-lg hover:bg-primary/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[16px]">add_circle</span> 
                     {t('recipes.add_ingredient')}
@@ -2618,15 +2632,15 @@ const ManageRecipes = () => {
                   : (getLocalizedText(ing.name, currentLang) || (currentLang === 'bg' ? ing.ingredient_bg : ing.ingredient_en) || (isSubRecipe ? t('recipes.sub_recipe_placeholder') : t('recipes.ingredient_placeholder')));
 
                 return (
-                  <div key={ing.id} className={`bg-background-dark border rounded p-1.5 flex flex-col gap-1.5 relative group ${isSubRecipe ? 'border-primary/40 bg-primary/5' : 'border-primary/10'}`}>
-                    <div className="flex gap-1.5 items-center">
+                  <div key={ing.id} className={`bg-background-dark border rounded p-1.5 flex flex-col gap-1.5 relative group min-w-0 ${isSubRecipe ? 'border-primary/40 bg-primary/5' : 'border-primary/10'}`}>
+                    <div className="flex gap-1.5 items-center min-w-0">
                       <span className="text-xs text-slate-500 w-4 font-bold shrink-0">{idx + 1}.</span>
                       {/* Ingredient selector - Search Modal trigger */}
                       {isSubRecipe ? (
                         <button
                           type="button"
                           onClick={() => handleOpenSubRecipeModal(ing.id)}
-                          className="w-32 sm:w-[152px] bg-primary/15 border border-primary/40 rounded px-1.5 py-1 text-[11px] text-left flex items-center justify-between shrink-0 transition-colors cursor-pointer text-primary-light font-bold"
+                          className="flex-1 min-w-0 sm:flex-none sm:w-[152px] bg-primary/15 border border-primary/40 rounded px-1.5 py-1 text-[11px] text-left flex items-center justify-between transition-colors cursor-pointer text-primary-light font-bold"
                           title={t('recipes.change_sub_recipe_tooltip')}
                         >
                           <div className="flex items-center gap-1.5 truncate min-w-0">
@@ -2641,11 +2655,11 @@ const ManageRecipes = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenIngModal(ing.id)}
-                          className={`w-32 sm:w-[152px] border rounded px-1.5 py-1 text-[11px] text-left flex items-center justify-between shrink-0 transition-colors cursor-pointer ${
+                          className={`flex-1 min-w-0 sm:flex-none sm:w-[152px] border rounded px-1.5 py-1 text-[11px] text-left flex items-center justify-between transition-colors cursor-pointer ${
                             isUnlinked
                               ? 'border-amber-500/80 bg-amber-500/10 text-amber-200 font-bold'
                               : ing.ingredient_id
-                                ? 'bg-surface-dark border-[#b8860b]/50 text-slate-100 font-bold bg-[#b8860b]/5'
+                                ? 'bg-surface-dark border-primary/50 text-slate-100 font-bold bg-primary/5'
                                 : 'bg-surface-dark border-primary/20 text-slate-400 hover:border-primary/50'
                           }`}
                           title={isUnlinked ? t('recipes.unlinked_ingredient_tooltip') : t('recipes.select_ingredient_tooltip')}
@@ -2680,11 +2694,11 @@ const ManageRecipes = () => {
                         title={unitDisabled ? t('recipes.select_ingredient_first') : ''}
                         className={`w-20 sm:w-22 bg-surface-dark border rounded px-1.5 py-1 text-[11px] transition-colors shrink-0 ${
                           unitDisabled
-                            ? 'border-primary/10 text-slate-600 cursor-not-allowed opacity-50'
+                            ? 'border-primary/10 text-brand-muted cursor-not-allowed opacity-50'
                             : isSubRecipe
                               ? 'border-primary/40 text-primary-light font-medium'
                               : mappedUnitIds
-                                ? 'border-[#b8860b]/40 text-slate-100'
+                                ? 'border-primary/40 text-slate-100'
                                 : 'border-primary/20 text-slate-100'
                         }`}
                       >
@@ -2763,7 +2777,7 @@ const ManageRecipes = () => {
                         <button
                           type="button"
                           onClick={() => handleQuickCreateProduct(ing)}
-                          className="px-2 py-0.5 rounded bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 border border-amber-500/50 text-[10px] font-extrabold transition-all shrink-0 cursor-pointer flex items-center gap-1 shadow-sm active:scale-95"
+                          className="px-2 py-0.5 rounded bg-amber-500/25 hover:bg-amber-500/40 text-amber-700 dark:text-amber-200 border border-amber-500/50 text-[10px] font-extrabold transition-all shrink-0 cursor-pointer flex items-center gap-1 shadow-sm active:scale-95"
                           title={t('recipes.create_in_products_tooltip')}
                         >
                           <span className="material-symbols-outlined text-[13px]">add_circle</span>
@@ -2781,7 +2795,7 @@ const ManageRecipes = () => {
             <div className="space-y-2">
               <div className="flex justify-between items-center mb-2">
                 <p className="text-xs text-slate-400">{t('recipes.steps_subtitle')}</p>
-                <button type="button" onClick={addStepRow} className="text-xs font-bold text-[#b8860b] bg-[#b8860b]/10 px-3 py-1.5 rounded hover:bg-[#b8860b]/20 transition-colors flex items-center gap-1">
+                <button type="button" onClick={addStepRow} className="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded hover:bg-primary/20 transition-colors flex items-center gap-1">
                   <span className="material-symbols-outlined text-[16px]">add</span> {t('common.buttons.add')}
                 </button>
               </div>
@@ -2790,7 +2804,7 @@ const ManageRecipes = () => {
                 <div key={step.id} className="bg-background-dark border border-primary/10 rounded p-3 relative flex flex-col gap-2 group">
                   <div className="flex justify-between items-center mb-1">
                     <div className="flex items-center gap-3">
-                      <span className="text-[10px] font-black text-[#b8860b] uppercase tracking-widest">{t('recipes.step_label')} {idx + 1}</span>
+                      <span className="text-[10px] font-black text-primary uppercase tracking-widest">{t('recipes.step_label')} {idx + 1}</span>
                       
                       <div className="flex items-center gap-1 bg-surface-dark border border-primary/10 rounded px-2 py-0.5">
                         <span className="material-symbols-outlined text-[14px] text-primary">schedule</span>
@@ -2815,7 +2829,7 @@ const ManageRecipes = () => {
                         onChange={(e) => updateStepRow(step.id, 'instruction_en', e.target.value)} 
                         placeholder={t('recipes.instruction_en_placeholder')} 
                         rows="4" 
-                        className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-[#b8860b] transition-colors"
+                        className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-primary transition-colors"
                       ></textarea>
                     ) : (
                       <textarea 
@@ -2823,7 +2837,7 @@ const ManageRecipes = () => {
                         onChange={(e) => updateStepRow(step.id, 'instruction_local', e.target.value)} 
                         placeholder={t('recipes.instruction_local_placeholder', { lang: localLangMeta.label })} 
                         rows="4" 
-                        className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-[#b8860b] transition-colors"
+                        className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-primary transition-colors"
                       ></textarea>
                     )}
                   </div>
@@ -2839,7 +2853,7 @@ const ManageRecipes = () => {
                 type="button"
                 disabled={isSavingRecipe}
                 onClick={(e) => handleSaveRecipe(e, true)}
-                className="w-full font-extrabold py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-[0_0_20px_rgba(212,175,53,0.25)] hover:shadow-[0_0_25px_rgba(212,175,53,0.4)] hover:brightness-110 active:scale-[0.99] transition-all flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full font-extrabold py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:brightness-110 active:scale-[0.99] transition-all flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span className={`material-symbols-outlined text-[20px] ${isTranslatingAndSaving ? 'animate-spin' : ''}`}>
                   {isTranslatingAndSaving ? 'sync' : 'auto_awesome'}
@@ -2859,7 +2873,7 @@ const ManageRecipes = () => {
               onClick={(e) => handleSaveRecipe(e, false)}
               className={`w-full font-bold py-3 px-4 rounded-xl transition-all border flex justify-center items-center gap-2 cursor-pointer disabled:opacity-50 ${
                 editingId
-                  ? 'bg-surface-dark border-[#b8860b]/40 hover:bg-[#b8860b]/10 text-slate-100 hover:border-[#b8860b]'
+                  ? 'bg-surface-dark border-primary/40 hover:bg-primary/10 text-slate-100 hover:border-primary'
                   : 'bg-surface-dark border-primary/40 hover:bg-primary/10 text-slate-100 hover:border-primary'
               }`}
             >
@@ -2888,7 +2902,7 @@ const ManageRecipes = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-surface-dark border border-primary/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none focus:border-[#b8860b] transition-colors cursor-pointer"
+                className="bg-surface-dark border border-primary/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none focus:border-primary transition-colors cursor-pointer"
               >
                 <option value="newest">{t('recipes.sort_newest')}</option>
                 <option value="oldest">{t('recipes.sort_oldest')}</option>
@@ -2931,7 +2945,7 @@ const ManageRecipes = () => {
             <select
               value={selectedCategory || ''}
               onChange={(e) => setSelectedCategory(e.target.value || null)}
-              className="bg-surface-dark border border-primary/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none focus:border-[#b8860b] transition-colors cursor-pointer"
+              className="bg-surface-dark border border-primary/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none focus:border-primary transition-colors cursor-pointer min-w-0 max-w-full"
             >
               <option value="">🍽️ {t('recipes.all_categories')}</option>
               {getRootCategories().map(cat => (
@@ -2951,7 +2965,7 @@ const ManageRecipes = () => {
             value={searchTerm} 
             onChange={(e) => setSearchTerm(e.target.value)} 
             placeholder={t('recipes.search_placeholder')} 
-            className="w-full bg-surface-dark/80 backdrop-blur-md border border-primary/20 rounded-xl py-3 pl-10 pr-10 text-slate-100 focus:outline-none focus:border-[#b8860b] text-sm" 
+            className="w-full bg-surface-dark/80 backdrop-blur-md border border-primary/20 rounded-xl py-3 pl-10 pr-10 text-slate-100 focus:outline-none focus:border-primary text-sm" 
           />
           {searchTerm && (
             <button
@@ -3039,7 +3053,7 @@ const ManageRecipes = () => {
                     <div className="h-28 w-full relative overflow-hidden bg-background-dark">
                       <img src={getRecipeImageUrl(r)} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = placeholderImg; }} alt={rName} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute inset-0 bg-gradient-to-t from-surface-dark via-surface-dark/40 to-transparent"></div>
-                      {!isActive && !isDeleted && <div className="absolute top-2 right-2 px-2 py-0.5 bg-amber-500 text-background-dark text-[10px] font-bold rounded-full shadow">{user?.role === ROLES.USER ? t('recipes.badge_pending') : t('recipes.badge_inactive')}</div>}
+                      {!isActive && !isDeleted && <div className="absolute top-2 right-2 px-2 py-0.5 bg-amber-500 text-slate-950 text-[10px] font-bold rounded-full shadow">{user?.role === ROLES.USER ? t('recipes.badge_pending') : t('recipes.badge_inactive')}</div>}
                       {r.needs_translation && (
                         <div className="absolute top-2 left-2 px-2 py-0.5 bg-blue-500/90 text-white text-[10px] font-bold rounded-full shadow">
                           {t('recipes.badge_translation')}
@@ -3083,17 +3097,17 @@ const ManageRecipes = () => {
                       const placeholderImg = "/images/recipe-placeholder.png";
 
                       return (
-                        <tr key={r.id} className={`border-b border-primary/5 hover:bg-[#b8860b]/5 transition-colors ${isDeleted ? 'opacity-60' : !isActive ? 'opacity-75' : ''}`}>
+                        <tr key={r.id} className={`border-b border-primary/5 hover:bg-primary/5 transition-colors ${isDeleted ? 'opacity-60' : !isActive ? 'opacity-75' : ''}`}>
                           <td className="px-3 py-2">
                             <div className="size-8 rounded overflow-hidden">
                               <img src={getRecipeImageUrl(r)} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = placeholderImg; }} className="w-full h-full object-cover" alt="r" />
                             </div>
                           </td>
                           <td className="px-3 py-2">
-                            <button onClick={() => handleEditClick(r)} className="font-bold text-slate-200 hover:text-[#b8860b] transition-colors text-left text-[12px] flex items-center gap-1.5 line-clamp-2">
+                            <button onClick={() => handleEditClick(r)} className="font-bold text-slate-200 hover:text-primary transition-colors text-left text-[12px] flex items-center gap-1.5 line-clamp-2">
                               {!isActive && !isDeleted && <span className="size-1.5 shrink-0 bg-amber-500 rounded-full inline-block"></span>}
                               {r.needs_translation && (
-                                <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
+                                <span className="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-500/30 text-[9px] font-bold shrink-0">
                                   {t('recipes.badge_trans_short')}
                                 </span>
                               )}
@@ -3104,7 +3118,7 @@ const ManageRecipes = () => {
                               </div>
                           </td>
                           <td className="px-3 py-2 text-[10px] text-center whitespace-nowrap">
-                            <div className="flex items-center justify-center gap-1 text-[#b8860b]"><span className="material-symbols-outlined text-[12px]">star</span>{r.rating || 0}</div>
+                            <div className="flex items-center justify-center gap-1 text-primary"><span className="material-symbols-outlined text-[12px]">star</span>{r.rating || 0}</div>
                             <div className="text-slate-500">{r.views_count || 0} v</div>
                           </td>
                           <td className="px-3 py-2">
@@ -3155,7 +3169,7 @@ const ManageRecipes = () => {
               
               <button 
                 onClick={() => executeImport('cancel')}
-                className="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-xl font-bold transition-all"
+                className="w-full bg-brand-surfaceMuted hover:bg-surface-dark border border-brand-border text-brand-cream py-3 rounded-xl font-bold transition-all cursor-pointer"
               >
                 {t('common.buttons.cancel')}
               </button>
@@ -3362,7 +3376,7 @@ const ManageRecipes = () => {
                 type="button"
                 disabled={missingAuditModal.isGenerating}
                 onClick={handleGenerateModerationList}
-                className="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+                className="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
               >
                 <span className={`material-symbols-outlined text-base ${missingAuditModal.isGenerating ? 'animate-spin' : ''}`}>
                   {missingAuditModal.isGenerating ? 'sync' : 'playlist_add_check'}

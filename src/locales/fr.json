@@ -1002,7 +1002,9 @@
     "ai_config_title": "Configuration IA et Modèles",
     "ai_config_desc": "Gestion des modèles Google Gemini et paramètres API",
     "update_prices_title": "Mettre à jour les prix",
-    "update_prices_desc": "Mettre à jour les prix moyens européens des ingrédients (EUR) avec l’IA."
+    "update_prices_desc": "Mettre à jour les prix moyens européens des ingrédients (EUR) avec l’IA.",
+    "appearance_title": "Apparence et Modèles",
+    "appearance_desc": "Modèle CMS global et identité visuelle du site"
   },
   "ai_config": {
     "title": "Configuration IA et Modèles",
@@ -2407,5 +2409,74 @@
     "never_updated": "Pas encore mis à jour",
     "saved_in_db": "Enregistrés dans la base",
     "partial_error": "Certains lots ont échoué ({{error}}). Enregistrés dans Firestore : {{count}}."
+  },
+  "appearance": {
+    "title": "Apparence et Modèles",
+    "subtitle": "Sélection globale de l'interface CMS pour tous les visiteurs",
+    "global_notice_short": "Paramètre Global",
+    "global_scope_title": "Modèle Global Unique",
+    "global_scope_desc": "Le modèle choisi s'applique en temps réel à tous les utilisateurs et invités. Chaque visiteur conserve son choix personnel de thème Sombre ou Clair.",
+    "last_updated_by": "Dernière mise à jour par",
+    "choose_template": "Choisir un modèle CMS",
+    "active_badge": "Actif",
+    "selected_badge": "Sélectionné",
+    "fonts_label": "Polices",
+    "dark_short": "Sombre",
+    "light_short": "Clair",
+    "live_preview_title": "Aperçu Interactif en Direct",
+    "preview_meta": "Modèle : {{name}} · Mise en page : {{layout}}",
+    "preview_dark": "Mode Sombre",
+    "preview_light": "Mode Clair",
+    "preview_edition": "Aperçu Culinaire",
+    "preview_hero_title": "Risotto aux Cèpes et Huile de Truffe Noire",
+    "preview_hero_desc": "Une suggestion gastronomique aromatique adaptée aux produits de saison de votre garde-manger.",
+    "preview_card_title": "Tartelettes aux Figues et Mascarpone",
+    "layout_classic": "En-tête Classique + Grille 4 Colonnes",
+    "layout_editorial": "En-tête Magazine Centré + Split Hero",
+    "layout_sidebar": "Barre Latérale Fixe + Cartes Bento",
+    "unsaved_hint": "Le modèle « {{name}} » est sélectionné. Cliquez sur « Enregistrer » pour l'activer globalement.",
+    "synced_hint": "Le modèle global actuellement actif est « {{name}} ».",
+    "save_btn": "Enregistrer",
+    "saving_btn": "Enregistrement...",
+    "save_success": "Le modèle global a été mis à jour pour tous les visiteurs !",
+    "save_error": "Erreur lors de l'enregistrement du modèle",
+    "templates": {
+      "artisan_gold": {
+        "name": "Artisan Gold",
+        "tagline": "Classique · Espresso et Or",
+        "description": "Esthétique gastronomique chaleureuse avec tons espresso, touches dorées, police Work Sans et en-tête classique."
+      },
+      "editorial_bistro": {
+        "name": "Editorial Bistro",
+        "tagline": "Magazine Culinaire · Terracotta et Serif",
+        "description": "Style éditorial raffiné avec titres Playfair Display, lignes nettes, en-tête centré et Split Hero 60/40."
+      },
+      "fresh_market": {
+        "name": "Fresh Market",
+        "tagline": "Portail Bio · Émeraude et Manrope",
+        "description": "Portail culinaire frais avec barre latérale fixe, Bento Hero, cartes arrondies et barre mobile flottante."
+      }
+    }
+  },
+  "shells": {
+    "editorial": {
+      "edition_label": "Édition Culinaire",
+      "masthead_tagline": "Recettes choisies, saveurs de saison et accords mets-vins",
+      "search_toggle": "Rechercher",
+      "menu_label": "Rubriques",
+      "featured_story": "Recette à la Une"
+    },
+    "fresh": {
+      "portal_badge": "Portail Culinaire Frais",
+      "sidebar_discover": "Découvrir",
+      "sidebar_kitchen": "Ma Cuisine",
+      "sidebar_community": "Communauté & Événements",
+      "bento_pantry_title": "Garde-manger Intelligent",
+      "bento_pantry_desc": "Suivez vos stocks et dates limites en un clin d'œil",
+      "bento_ai_title": "Assistant Chef AI",
+      "bento_ai_desc": "Idées sur mesure à partir de vos ingrédients",
+      "open_pantry": "Ouvrir le Garde-manger",
+      "open_ai": "Demander à l'AI"
+    }
   }
 }

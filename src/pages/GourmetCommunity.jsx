@@ -28,11 +28,11 @@ import {
 } from '../lib/communityUtils';
 
 const BADGE_OPTIONS = [
-  { id: 'masterpiece', icon: 'workspace_premium', color: 'from-primary to-[#b8860b] text-background-dark' },
+  { id: 'masterpiece', icon: 'workspace_premium', color: 'from-primary to-primary-dark text-background-dark' },
   { id: 'homemade', icon: 'home_iot_device', color: 'from-emerald-500 to-teal-600 text-white' },
   { id: 'quick', icon: 'bolt', color: 'from-sky-500 to-indigo-600 text-white' },
   { id: 'custom', icon: 'auto_fix_high', color: 'from-purple-500 to-fuchsia-600 text-white' },
-  { id: 'new_recipe', icon: 'new_releases', color: 'from-amber-400 to-orange-500 text-background-dark' }
+  { id: 'new_recipe', icon: 'new_releases', color: 'from-amber-400 to-orange-500 text-slate-950' }
 ];
 
 const LANG_FLAGS = {
@@ -1027,7 +1027,7 @@ const GourmetCommunity = () => {
     <div className="relative flex min-h-screen w-full lg:max-w-[800px] mx-auto flex-col bg-background-dark font-display pb-32 lg:pb-8 overflow-x-hidden">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[90] bg-primary text-background-dark font-extrabold text-xs px-4 py-2.5 rounded-full shadow-[0_8px_25px_rgba(212,175,53,0.45)] flex items-center gap-2 animate-bounce">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[90] bg-primary text-background-dark font-extrabold text-xs px-4 py-2.5 rounded-full shadow-lg shadow-primary/35 flex items-center gap-2 animate-bounce">
           <span className="material-symbols-outlined text-base">check_circle</span>
           <span>{toastMsg}</span>
         </div>
@@ -1045,9 +1045,9 @@ const GourmetCommunity = () => {
               <span className="material-symbols-outlined text-xl">arrow_back</span>
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="text-slate-100 text-lg font-extrabold leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+              <h1 className="text-slate-100 text-lg font-extrabold leading-tight tracking-tight flex items-center gap-1.5 min-w-0">
                 <span className="material-symbols-outlined text-primary text-xl shrink-0">groups</span>
-                <span>{t('gourmet_community.title', 'Гурме Общност')}</span>
+                <span className="truncate">{t('gourmet_community.title', 'Гурме Общност')}</span>
               </h1>
               <p className="text-xs text-slate-400 font-medium mt-0.5">
                 {t('gourmet_community.subtitle', 'Споделени ястия, отзиви и нови рецепти')}
@@ -1057,7 +1057,7 @@ const GourmetCommunity = () => {
 
           <button
             onClick={handleOpenCreateModal}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-md hover:brightness-110 transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">add_a_photo</span>
             <span>{t('gourmet_community.share_dish_btn', 'Сподели ястие')}</span>
@@ -1098,7 +1098,7 @@ const GourmetCommunity = () => {
               onClick={() => setActiveFilter(tab.id)}
               className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer border ${
                 activeFilter === tab.id
-                  ? 'bg-primary text-background-dark border-primary shadow-[0_0_12px_rgba(212,175,53,0.3)]'
+                  ? 'bg-primary text-background-dark border-primary shadow-md shadow-primary/25'
                   : 'bg-background-dark/70 text-slate-300 border-primary/15 hover:border-primary/40'
               }`}
             >
@@ -1162,7 +1162,7 @@ const GourmetCommunity = () => {
           </div>
 
           {isTopChefsExpanded && (
-            <div className="grid grid-cols-3 gap-2.5 px-4 mt-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 px-4 mt-3">
               {displayedChefs.map((chef) => {
                 const isSelected = selectedChefId === chef.id;
                 return (
@@ -1171,7 +1171,7 @@ const GourmetCommunity = () => {
                     onClick={() => setSelectedChefId(isSelected ? null : chef.id)}
                     className={`relative flex flex-col items-center text-center p-3 rounded-2xl border cursor-pointer transition-all shadow-md ${
                       isSelected
-                        ? 'bg-primary/15 border-primary shadow-[0_0_15px_rgba(212,175,53,0.3)]'
+                        ? 'bg-primary/15 border-primary shadow-md shadow-primary/25'
                         : 'bg-surface-dark/85 border-primary/20 hover:border-primary/50 hover:bg-surface-dark'
                     }`}
                   >
@@ -1192,7 +1192,7 @@ const GourmetCommunity = () => {
                     <div
                       className={`size-14 p-0.5 rounded-full mb-2 ${
                         isSelected
-                          ? 'bg-gradient-to-tr from-primary to-[#b8860b]'
+                          ? 'bg-gradient-to-tr from-primary to-primary-dark'
                           : 'border border-primary/40 bg-background-dark'
                       }`}
                     >
@@ -1842,7 +1842,7 @@ const GourmetCommunity = () => {
                                     onClick={() =>
                                       setHiddenCommentsMap(prev => ({ ...prev, [cmtKey]: true }))
                                     }
-                                    className="text-slate-500 hover:text-slate-300 p-1 rounded-lg hover:bg-white/5 cursor-pointer"
+                                    className="text-slate-500 hover:text-slate-300 p-1 rounded-lg hover:bg-primary/10 cursor-pointer"
                                     title={t('gourmet_community.moderation.hide_comment_local', 'Скрий коментара за мен')}
                                   >
                                     <span className="material-symbols-outlined text-sm">visibility_off</span>
@@ -1956,7 +1956,7 @@ const GourmetCommunity = () => {
         <div className="px-4 pt-2 pb-8 flex justify-center">
           <button
             onClick={() => navigate('/ai-assistant')}
-            className="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black text-sm tracking-wide shadow-[0_8px_25px_rgba(212,175,53,0.35)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-gradient-to-r from-primary to-primary-dark text-background-dark font-black text-sm tracking-wide shadow-lg shadow-primary/30 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>✨ Chef AI</span>
           </button>
@@ -2160,7 +2160,7 @@ const GourmetCommunity = () => {
                 <button
                   type="submit"
                   disabled={isPublishing}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer disabled:opacity-50"
                 >
                   {isPublishing
                     ? t('gourmet_community.publishing_btn', 'Публикуване и превод...')
@@ -2272,7 +2272,7 @@ const GourmetCommunity = () => {
                 <button
                   type="submit"
                   disabled={isSubmittingReport}
-                  className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-background-dark font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer disabled:opacity-50"
                 >
                   {isSubmittingReport
                     ? t('common.loading', 'Изпращане...')

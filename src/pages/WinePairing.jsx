@@ -505,7 +505,7 @@ const WinePairing = () => {
         </p>
         <button
           onClick={() => navigate('/')}
-          className="bg-primary hover:bg-[#b8860b] text-background-dark font-extrabold px-6 py-3 rounded-xl transition-transform active:scale-95 text-xs uppercase tracking-widest shadow-lg"
+          className="bg-primary hover:bg-primary-dark text-background-dark font-extrabold px-6 py-3 rounded-xl transition-transform active:scale-95 text-xs uppercase tracking-widest shadow-lg"
         >
           {t('wine_pairing.browse_recipes')}
         </button>
@@ -527,7 +527,7 @@ const WinePairing = () => {
         </p>
         <button
           onClick={() => navigate(`/recipe/${recipe.id}`)}
-          className="bg-primary hover:bg-[#b8860b] text-background-dark font-extrabold px-6 py-3 rounded-xl transition-transform active:scale-95 text-xs uppercase tracking-widest shadow-lg"
+          className="bg-primary hover:bg-primary-dark text-background-dark font-extrabold px-6 py-3 rounded-xl transition-transform active:scale-95 text-xs uppercase tracking-widest shadow-lg"
         >
           {t('wine_pairing.back_to_recipe')}
         </button>
@@ -611,7 +611,7 @@ const WinePairing = () => {
               )}
             </div>
 
-            <h2 className="text-white text-lg sm:text-xl font-extrabold leading-tight truncate group-hover:text-primary transition-colors">
+            <h2 className="text-slate-100 text-lg sm:text-xl font-extrabold leading-tight truncate group-hover:text-primary transition-colors">
               {recipeTitle}
             </h2>
 
@@ -657,9 +657,9 @@ const WinePairing = () => {
             {/* Tab: Gold */}
             <button
               onClick={() => setSelectedRole('gold')}
-              className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
+              className={`min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
                 selectedRole === 'gold'
-                  ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black shadow-lg scale-[1.02]'
+                  ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark font-black shadow-lg scale-[1.02]'
                   : 'hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-bold'
               }`}
             >
@@ -678,7 +678,7 @@ const WinePairing = () => {
             {/* Tab: Alternative */}
             <button
               onClick={() => setSelectedRole('alternative')}
-              className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
+              className={`min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
                 selectedRole === 'alternative'
                   ? 'bg-gradient-to-r from-rose-600 to-rose-800 text-white font-black shadow-lg scale-[1.02]'
                   : 'hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-bold'
@@ -699,7 +699,7 @@ const WinePairing = () => {
             {/* Tab: Wildcard */}
             <button
               onClick={() => setSelectedRole('wildcard')}
-              className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
+              className={`min-w-0 flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all relative ${
                 selectedRole === 'wildcard'
                   ? 'bg-gradient-to-r from-amber-500 via-purple-600 to-pink-600 text-white font-black shadow-lg scale-[1.02]'
                   : 'hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-bold'
@@ -736,7 +736,7 @@ const WinePairing = () => {
                 <div
                   className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest uppercase shadow-lg border flex items-center gap-1.5 ${
                     selectedRole === 'gold'
-                      ? 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark border-amber-300/40'
+                      ? 'bg-gradient-to-r from-primary to-primary-dark text-background-dark border-amber-300/40'
                       : selectedRole === 'alternative'
                       ? 'bg-gradient-to-r from-rose-600 to-rose-800 text-white border-rose-400/50'
                       : 'bg-gradient-to-r from-purple-700 via-purple-600 to-pink-600 text-white border-purple-400/50'
@@ -789,7 +789,7 @@ const WinePairing = () => {
               {/* Title & Harmony Pill inside Bottom Cover */}
               <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4">
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white dark:drop-shadow-md leading-tight break-words">
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-100 dark:drop-shadow-md leading-tight break-words">
                     {wineTitle(activeWine)}
                   </h3>
                 </div>
@@ -838,7 +838,7 @@ const WinePairing = () => {
                   {wineNotes(activeWine).map((note, idx) => (
                     <span
                       key={idx}
-                      className="bg-surface-dark border border-primary/25 hover:border-primary/60 text-slate-200 hover:text-white px-3 py-1 rounded-xl text-xs font-bold transition-colors shadow-sm flex items-center gap-1"
+                      className="bg-surface-dark border border-primary/25 hover:border-primary/60 text-slate-200 hover:text-primary px-3 py-1 rounded-xl text-xs font-bold transition-colors shadow-sm flex items-center gap-1"
                     >
                       <span className="size-1 rounded-full bg-primary" />
                       {note}
@@ -849,7 +849,7 @@ const WinePairing = () => {
 
               {/* 5C. Sensory Profile Meters (Body, Sweetness, Acidity, Tannins, Alcohol) */}
               <div className="bg-background-dark/70 rounded-2xl p-4 sm:p-5 border border-primary/15 space-y-3.5">
-                <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                <div className="flex items-center justify-between border-b border-brand-border/40 pb-2">
                   <h4 className="text-slate-300 text-xs font-black uppercase tracking-widest flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-primary text-base">tune</span>
                     {t('wine_pairing.sensory_profile')}
@@ -909,7 +909,7 @@ const WinePairing = () => {
               {/* 5D. Sommelier Serving Guide (Temperature, Decanting, Glassware) */}
               <div className="grid grid-cols-3 gap-3">
                 {/* Temp */}
-                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm">
+                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm min-w-0">
                   <span className="material-symbols-outlined text-primary text-xl mb-1">thermostat</span>
                   <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
                     {t('wine_pairing.serving_temp')}
@@ -920,7 +920,7 @@ const WinePairing = () => {
                 </div>
 
                 {/* Decanting */}
-                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm">
+                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm min-w-0">
                   <span className="material-symbols-outlined text-primary text-xl mb-1">timer</span>
                   <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
                     {t('wine_pairing.decanting')}
@@ -931,7 +931,7 @@ const WinePairing = () => {
                 </div>
 
                 {/* Glass */}
-                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm">
+                <div className="bg-surface-dark border border-primary/20 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm min-w-0">
                   <span className="material-symbols-outlined text-primary text-xl mb-1">
                     {activeWine.glass_icon || 'wine_bar'}
                   </span>
@@ -951,7 +951,7 @@ const WinePairing = () => {
                   className={`flex-1 py-3.5 px-5 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all active:scale-95 shadow-xl ${
                     addedToast === activeWine.id
                       ? 'bg-emerald-600 text-white shadow-emerald-500/25 scale-[1.01]'
-                      : 'bg-gradient-to-r from-primary via-[#b8860b] to-primary hover:brightness-110 text-background-dark shadow-[0_5px_25px_rgba(212,175,53,0.3)]'
+                      : 'bg-gradient-to-r from-primary via-primary-dark to-primary hover:brightness-110 text-background-dark shadow-lg shadow-primary/25'
                   }`}
                 >
                   <span className="material-symbols-outlined text-xl">
@@ -969,7 +969,7 @@ const WinePairing = () => {
                   className={`p-3.5 rounded-2xl border transition-all active:scale-95 flex items-center justify-center ${
                     favorites.includes(activeWine.id)
                       ? 'bg-rose-500/20 border-rose-500/60 text-rose-400'
-                      : 'bg-surface-dark border-slate-700/50 text-slate-400 hover:text-white'
+                      : 'bg-surface-dark border-brand-border text-slate-400 hover:text-primary'
                   }`}
                   aria-label="Toggle favorite"
                 >
@@ -1019,7 +1019,7 @@ const WinePairing = () => {
                         <span className="text-[10px] font-bold text-primary block uppercase tracking-wider">
                           {t(`wine_pairing.roles.${role}`)}
                         </span>
-                        <h5 className="text-white text-sm font-extrabold truncate group-hover:text-primary transition-colors">
+                        <h5 className="text-slate-100 text-sm font-extrabold truncate group-hover:text-primary transition-colors">
                           {wineTitle(cWine)}
                         </h5>
                         <p className="text-slate-500 dark:text-slate-400 text-[11px] truncate mt-0.5 flex items-center gap-1.5 font-medium">
@@ -1102,7 +1102,7 @@ const WinePairing = () => {
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
                   {t('wine_pairing.sponsored_tag')}
                 </span>
-                <h4 className="text-white text-base sm:text-lg font-black leading-snug group-hover:text-primary transition-colors break-words">
+                <h4 className="text-slate-100 text-base sm:text-lg font-black leading-snug group-hover:text-primary transition-colors break-words">
                   {getLocalizedField(activeAd, 'title', currentLang) || (isBg ? activeAd.title_bg : activeAd.title_en)}
                 </h4>
                 {(() => {

@@ -862,7 +862,7 @@ const AIIngredientsSearch = () => {
           </div>
           <button
             onClick={() => navigate('/ai-assistant')}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] hover:from-[#e6c863] text-background-dark font-black text-xs shrink-0 shadow-md active:scale-95 transition-all cursor-pointer flex items-center gap-1"
+            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black text-xs shrink-0 shadow-md active:scale-95 transition-all cursor-pointer flex items-center gap-1"
           >
             <span>{t('what_to_cook.chef_ai_banner_btn')}</span>
             <span className="material-symbols-outlined text-sm">arrow_forward</span>

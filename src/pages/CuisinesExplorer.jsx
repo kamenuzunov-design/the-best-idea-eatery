@@ -416,7 +416,7 @@ const CuisinesExplorer = () => {
               const crumbName = getLocalizedCuisine(crumb.id, currentLang, cuisinesList);
               return (
                 <React.Fragment key={crumb.id}>
-                  <span className="text-slate-600 font-bold">›</span>
+                  <span className="text-brand-muted font-bold">›</span>
                   {isLast ? (
                     <span className="text-primary font-extrabold">{crumbName}</span>
                   ) : (
@@ -445,7 +445,7 @@ const CuisinesExplorer = () => {
                 <span className="material-symbols-outlined text-xs">restaurant</span>
                 <span>{formatRecipesCount(count)}</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-white drop-shadow-md tracking-tight break-words max-w-full">
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-100 drop-shadow-md tracking-tight break-words max-w-full">
                 {localizedTitle}
               </h2>
               <button
@@ -479,7 +479,7 @@ const CuisinesExplorer = () => {
                 <div className="w-full px-3.5 py-2 rounded-xl bg-primary text-background-dark text-xs font-extrabold shadow-sm text-center">
                   {t('cuisines_explorer.all_subcuisines_chip', { count })}
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(visibleChildren.length > 0 ? visibleChildren : children).map(child => {
                     const childCount = cuisineStats[child.id]?.count || 0;
                     return (
@@ -539,7 +539,7 @@ const CuisinesExplorer = () => {
                   className={`w-full px-2.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 border transition-all cursor-pointer text-center ${
                     sortBy === opt.key
                       ? 'bg-primary/20 border-primary text-primary shadow-sm'
-                      : 'bg-surface-dark border-primary/15 text-slate-300 hover:text-white hover:border-primary/40'
+                      : 'bg-surface-dark border-primary/15 text-slate-300 hover:text-primary hover:border-primary/40'
                   }`}
                 >
                   <span className="material-symbols-outlined text-sm shrink-0">{opt.icon}</span>
@@ -578,7 +578,7 @@ const CuisinesExplorer = () => {
                     onClick={() => navigate(`/recipe/${recipe.id}`)}
                     className="group bg-surface-dark border border-primary/20 rounded-2xl overflow-hidden shadow-lg hover:border-primary/50 transition-all cursor-pointer flex flex-col"
                   >
-                    <div className="relative h-48 w-full overflow-hidden bg-neutral-900">
+                    <div className="relative h-48 w-full overflow-hidden bg-brand-surfaceMuted">
                       <img
                         src={getRecipeImageUrl(recipe)}
                         alt={
@@ -631,9 +631,9 @@ const CuisinesExplorer = () => {
                       </div>
 
                       <div className="flex items-center justify-between pt-2.5 border-t border-primary/10 text-xs">
-                        <div className="flex items-center gap-1.5 text-slate-300 font-bold">
-                          <span className="material-symbols-outlined text-primary text-sm">person</span>
-                          <span className="truncate max-w-[200px]">{getRecipeAuthorName(recipe)}</span>
+                        <div className="flex items-center gap-1.5 text-slate-300 font-bold min-w-0 flex-1">
+                          <span className="material-symbols-outlined text-primary text-sm shrink-0">person</span>
+                          <span className="truncate">{getRecipeAuthorName(recipe)}</span>
                         </div>
                         <span className="text-primary text-xs font-extrabold flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
                           <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -714,7 +714,7 @@ const CuisinesExplorer = () => {
         {/* Search & Catalog Filter Controls */}
         <div className="flex flex-col gap-3">
           {/* Row 1: Full-width Search Bar */}
-          <div className="w-full flex items-stretch rounded-2xl h-13 bg-surface-dark border border-primary/25 focus-within:border-primary focus-within:shadow-[0_0_15px_rgba(212,175,53,0.25)] transition-all shadow-md">
+          <div className="w-full flex items-stretch rounded-2xl h-13 bg-surface-dark border border-primary/25 focus-within:border-primary focus-within:shadow-md focus-within:shadow-primary/25 transition-all shadow-md">
             <div className="text-primary/70 flex items-center justify-center pl-4">
               <span className="material-symbols-outlined text-xl">search</span>
             </div>
@@ -770,7 +770,7 @@ const CuisinesExplorer = () => {
                   className={`w-full px-3.5 py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 border transition-all cursor-pointer text-center ${
                     isActive
                       ? 'bg-primary/20 border-primary text-primary shadow-sm'
-                      : 'bg-surface-dark/80 border-primary/15 text-slate-300 hover:border-primary/40 hover:text-white'
+                      : 'bg-surface-dark/80 border-primary/15 text-slate-300 hover:border-primary/40 hover:text-primary'
                   }`}
                 >
                   <span className="material-symbols-outlined text-base shrink-0">{tab.icon}</span>
@@ -812,7 +812,7 @@ const CuisinesExplorer = () => {
                         </span>
                       )}
                       <div className="flex justify-between items-end gap-2">
-                        <h3 className="text-white text-lg font-extrabold drop-shadow-md leading-snug">
+                        <h3 className="text-slate-100 text-lg font-extrabold drop-shadow-md leading-snug">
                           {getLocalizedCuisine(c.id, currentLang, cuisinesList)}
                         </h3>
                         <span className="bg-background-dark/80 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-primary/35 shrink-0">
@@ -885,7 +885,7 @@ const CuisinesExplorer = () => {
                               {parentName}
                             </p>
                           )}
-                          <h3 className="text-white text-base sm:text-xl font-extrabold drop-shadow-md leading-tight">
+                          <h3 className="text-slate-100 text-base sm:text-xl font-extrabold drop-shadow-md leading-tight">
                             {getLocalizedCuisine(c.id, currentLang, cuisinesList)}
                           </h3>
                         </div>
@@ -933,7 +933,7 @@ const CuisinesExplorer = () => {
                               <span className="material-symbols-outlined text-2xl">{rootIcon}</span>
                             </div>
                             <div className="min-w-0">
-                              <h3 className="text-base sm:text-xl font-black text-white group-hover:text-primary transition-colors truncate">
+                              <h3 className="text-base sm:text-xl font-black text-slate-100 group-hover:text-primary transition-colors truncate">
                                 {getLocalizedCuisine(root.id, currentLang, cuisinesList)}
                               </h3>
                               <p className="text-xs font-bold text-primary/90 mt-0.5">

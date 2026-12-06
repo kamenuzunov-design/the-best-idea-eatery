@@ -231,7 +231,7 @@ const DietaryProfileEdit = () => {
             <button
               disabled={loading}
               type="submit"
-              className="w-full h-14 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold text-lg rounded-xl shadow-[0_10px_30px_rgba(212,175,53,0.3)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100"
+              className="w-full h-14 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold text-lg rounded-xl shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100"
             >
               {loading ? (
                 <span className="material-symbols-outlined animate-spin">refresh</span>

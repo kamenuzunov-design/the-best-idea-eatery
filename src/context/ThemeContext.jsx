@@ -1,13 +1,19 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { doc, updateDoc } from 'firebase/firestore';
+import { doc, updateDoc, onSnapshot } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { useAuth } from './AuthContext';
 import { ROLES } from '../constants/roles';
+import {
+  DEFAULT_TEMPLATE_ID,
+  normalizeTemplateId,
+  getTemplateMeta,
+} from '../templates/registry';
 
 const ThemeContext = createContext();
 
 const STORAGE_KEY = 'app_theme';
+const TEMPLATE_STORAGE_KEY = 'app_template';
 
 export const ThemeProvider = ({ children }) => {
   const { user } = useAuth();
@@ -27,6 +33,18 @@ export const ThemeProvider = ({ children }) => {
       // ignore storage errors
     }
     return 'dark';
+  });
+
+  const [templateId, setTemplateId] = useState(() => {
+    try {
+      const saved = localStorage.getItem(TEMPLATE_STORAGE_KEY);
+      if (saved) {
+        return normalizeTemplateId(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_TEMPLATE_ID;
   });
 
   // Track previous user UID and Firestore profile theme to adjust state during render
@@ -56,6 +74,37 @@ export const ThemeProvider = ({ children }) => {
     }
   }
 
+  // Real-time Firestore listener for global CMS template (settings/appearance)
+  useEffect(() => {
+    const appearanceRef = doc(db, 'settings', 'appearance');
+    const unsubscribe = onSnapshot(
+      appearanceRef,
+      (snap) => {
+        if (snap.exists()) {
+          const nextId = normalizeTemplateId(snap.data()?.templateId);
+          setTemplateId(nextId);
+          try {
+            localStorage.setItem(TEMPLATE_STORAGE_KEY, nextId);
+          } catch {
+            // ignore storage errors
+          }
+        } else if (!snap.metadata?.fromCache) {
+          setTemplateId(DEFAULT_TEMPLATE_ID);
+          try {
+            localStorage.setItem(TEMPLATE_STORAGE_KEY, DEFAULT_TEMPLATE_ID);
+          } catch {
+            // ignore storage errors
+          }
+        }
+      },
+      (err) => {
+        console.warn('Could not sync global appearance template:', err?.message || err);
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
+
   // Apply theme class to <html> element
   useEffect(() => {
     const root = document.documentElement;
@@ -67,6 +116,11 @@ export const ThemeProvider = ({ children }) => {
       root.classList.add('dark');
     }
   }, [theme]);
+
+  // Apply template data attribute to <html> element
+  useEffect(() => {
+    document.documentElement.dataset.template = templateId;
+  }, [templateId]);
 
   const setTheme = async (nextTheme) => {
     const normalized = nextTheme === 'light' ? 'light' : 'dark';
@@ -92,6 +146,8 @@ export const ThemeProvider = ({ children }) => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
+  const templateMeta = getTemplateMeta(templateId);
+
   return (
     <ThemeContext.Provider
       value={{
@@ -99,7 +155,9 @@ export const ThemeProvider = ({ children }) => {
         isDark: theme === 'dark',
         isLight: theme === 'light',
         setTheme,
-        toggleTheme
+        toggleTheme,
+        templateId,
+        templateMeta
       }}
     >
       {children}
@@ -115,7 +173,9 @@ export const useTheme = () => {
       isDark: true,
       isLight: false,
       setTheme: () => {},
-      toggleTheme: () => {}
+      toggleTheme: () => {},
+      templateId: DEFAULT_TEMPLATE_ID,
+      templateMeta: getTemplateMeta(DEFAULT_TEMPLATE_ID)
     };
   }
   return ctx;

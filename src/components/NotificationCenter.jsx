@@ -140,7 +140,7 @@ const NotificationCenter = () => {
 
       {/* Notifications Dropdown Panel */}
       {isOpen && (
-        <div className="absolute -right-20 top-12 z-[70] w-[calc(100vw-2rem)] max-w-[350px] sm:max-w-[380px] rounded-2xl bg-surface-dark border border-primary/30 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-x-4 top-16 mx-auto sm:mx-0 sm:inset-x-auto sm:absolute sm:right-0 sm:top-12 z-[70] sm:w-[380px] max-w-[380px] rounded-2xl bg-surface-dark border border-primary/30 shadow-2xl backdrop-blur-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Header */}
           <div className="p-3.5 border-b border-primary/20 flex items-center justify-between bg-surface-dark/95">
             <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ const NotificationCenter = () => {
           <div className="max-h-80 overflow-y-auto divide-y divide-primary/10">
             {notifications.length === 0 ? (
               <div className="py-10 px-4 text-center text-slate-400">
-                <span className="material-symbols-outlined text-4xl text-slate-600 mb-2 block">
+                <span className="material-symbols-outlined text-4xl text-brand-muted mb-2 block">
                   notifications_paused
                 </span>
                 <p className="text-xs font-semibold">
@@ -186,7 +186,7 @@ const NotificationCenter = () => {
                   onClick={() => handleOpenNotification(item)}
                   className={`p-3.5 transition-colors cursor-pointer flex items-start gap-3 relative group ${
                     item.isRead 
-                      ? 'bg-transparent hover:bg-white/5 opacity-75' 
+                      ? 'bg-transparent hover:bg-primary/10 opacity-75' 
                       : 'bg-primary/5 hover:bg-primary/10'
                   }`}
                 >

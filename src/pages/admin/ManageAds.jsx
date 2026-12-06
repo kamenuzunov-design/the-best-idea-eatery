@@ -953,7 +953,7 @@ const ManageAds = () => {
             </div>
           ) : sortedAds.length === 0 ? (
             <div className="text-center py-16 bg-background-dark/40 rounded-2xl border border-primary/10 flex flex-col items-center justify-center p-4">
-              <span className="material-symbols-outlined text-5xl text-slate-700 mb-2">campaign</span>
+              <span className="material-symbols-outlined text-5xl text-brand-muted mb-2">campaign</span>
               <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">{t('manage_ads.ads_list.empty')}</p>
             </div>
           ) : (
@@ -982,7 +982,7 @@ const ManageAds = () => {
                                   <span className="material-symbols-outlined text-2xl pl-0.5">play_arrow</span>
                                 </div>
                               </div>
-                              <div className="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md px-1.5 py-0.5 rounded text-[8px] font-bold text-rose-400 border border-rose-500/30 flex items-center gap-1 z-10">
+                              <div className="absolute top-2.5 right-2.5 bg-rose-600/90 backdrop-blur-md px-1.5 py-0.5 rounded text-[8px] font-bold text-white border border-rose-500/40 flex items-center gap-1 z-10 shadow-sm">
                                 <span className="material-symbols-outlined text-[11px]">smart_display</span>
                                 <span>YouTube</span>
                               </div>
@@ -990,12 +990,12 @@ const ManageAds = () => {
                           );
                         }
                         return (
-                          <div className="w-full h-full flex items-center justify-center bg-slate-900">
+                          <div className="w-full h-full flex items-center justify-center bg-brand-surfaceMuted">
                             <span className="material-symbols-outlined text-4xl text-rose-500">videocam</span>
                           </div>
                         );
                       })() : (
-                        <div className="w-full h-full flex items-center justify-center bg-slate-900 p-4 overflow-hidden italic text-[10px] text-slate-500">
+                        <div className="w-full h-full flex items-center justify-center bg-brand-surfaceMuted p-4 overflow-hidden italic text-[10px] text-brand-muted">
                           {ad.contentUrl}
                         </div>
                       )}
@@ -1020,8 +1020,8 @@ const ManageAds = () => {
                     </div>
 
                     <div className="p-4 flex flex-col gap-2">
-                      <div className="flex justify-between items-start">
-                        <div>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="min-w-0">
                           <h3 
                             onClick={() => handleEdit(ad)}
                             className="font-bold text-slate-100 text-sm sm:text-base cursor-pointer hover:text-primary transition-colors inline-block"
@@ -1033,7 +1033,7 @@ const ManageAds = () => {
                             {currentLang === 'bg' ? (ad.description_bg || ad.description_en) : (ad.description_en || ad.description_bg)}
                           </p>
                         </div>
-                        <div className={`px-2.5 py-0.5 rounded text-[9px] font-black uppercase shrink-0 ${ad.isActive ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-700 text-slate-400'}`}>
+                        <div className={`px-2.5 py-0.5 rounded text-[9px] font-black uppercase shrink-0 ${ad.isActive ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-brand-surfaceMuted text-brand-muted border border-brand-border'}`}>
                           {ad.isActive ? t('manage_ads.status.active') : t('manage_ads.status.paused')}
                         </div>
                       </div>
@@ -1125,7 +1125,7 @@ const ManageAds = () => {
 
           {sortedCampaigns.length === 0 ? (
             <div className="text-center py-12 bg-background-dark/40 rounded-2xl border border-amber-500/10 flex flex-col items-center justify-center p-4">
-              <span className="material-symbols-outlined text-4xl text-slate-600 mb-1">folder_off</span>
+              <span className="material-symbols-outlined text-4xl text-brand-muted mb-1">folder_off</span>
               <p className="text-slate-400 text-xs font-bold">{t('manage_ads.campaigns_list.empty')}</p>
               <button 
                 onClick={() => handleOpenCampaignModal()}
@@ -1171,7 +1171,7 @@ const ManageAds = () => {
                         <button
                           onClick={() => handleToggleCampaignStatus(c)}
                           className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase cursor-pointer transition-all ${
-                            c.isActive ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border border-emerald-500/30' : 'bg-slate-700 text-slate-300 hover:bg-slate-600 border border-slate-600'
+                            c.isActive ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border border-emerald-500/30' : 'bg-brand-surfaceMuted text-brand-cream hover:bg-surface-dark border border-brand-border'
                           }`}
                         >
                           {c.isActive ? t('manage_ads.status.active') : t('manage_ads.status.paused')}
@@ -1180,7 +1180,7 @@ const ManageAds = () => {
                       <div className="flex items-center gap-1.5 ml-auto">
                         <button 
                           onClick={() => handleOpenCampaignModal(c)} 
-                          className="size-7 rounded-lg bg-background-dark/80 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-background-dark flex items-center justify-center transition-all cursor-pointer shadow-sm" 
+                          className="size-7 rounded-lg bg-background-dark/80 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-sm" 
                           title={t('manage_ads.card.edit_campaign_tooltip')}
                         >
                           <span className="material-symbols-outlined text-sm">edit</span>
@@ -1213,7 +1213,7 @@ const ManageAds = () => {
                           </span>
                         </div>
 
-                        <span className="text-slate-600 font-bold">|</span>
+                        <span className="text-brand-muted font-bold">|</span>
 
                         {/* Clicks */}
                         <div className="flex items-center gap-1.5">
@@ -1231,14 +1231,14 @@ const ManageAds = () => {
                         <div className="grid grid-cols-2 gap-2 pt-0.5">
                           <div>
                             {viewsPct !== null && (
-                              <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden" title={`${viewsPct}%`}>
+                              <div className="w-full bg-brand-surfaceMuted rounded-full h-1.5 overflow-hidden" title={`${viewsPct}%`}>
                                 <div className="bg-primary h-full rounded-full transition-all" style={{ width: `${viewsPct}%` }}></div>
                               </div>
                             )}
                           </div>
                           <div>
                             {clicksPct !== null && (
-                              <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden" title={`${clicksPct}%`}>
+                              <div className="w-full bg-brand-surfaceMuted rounded-full h-1.5 overflow-hidden" title={`${clicksPct}%`}>
                                 <div className="bg-amber-500 h-full rounded-full transition-all" style={{ width: `${clicksPct}%` }}></div>
                               </div>
                             )}
@@ -1270,7 +1270,7 @@ const ManageAds = () => {
               <h2 className="text-primary font-black uppercase tracking-tighter text-xl">
                 {editingCampaign ? t('manage_ads.campaign_modal.edit_title') : t('manage_ads.campaign_modal.new_title')}
               </h2>
-              <button onClick={() => setIsCampaignModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer" aria-label={t('common.buttons.close')}>
+              <button onClick={() => setIsCampaignModalOpen(false)} className="text-slate-400 hover:text-slate-100 cursor-pointer" aria-label={t('common.buttons.close')}>
                 <span className="material-symbols-outlined text-3xl">close</span>
               </button>
             </div>
@@ -1341,7 +1341,7 @@ const ManageAds = () => {
                         >
                           {t('manage_ads.campaign_modal.select_all')}
                         </button>
-                        <span className="text-slate-600">|</span>
+                        <span className="text-brand-muted">|</span>
                         <button
                           type="button"
                           onClick={handleDeselectAllAdsForCampaign}
@@ -1385,7 +1385,7 @@ const ManageAds = () => {
                           <div className="flex items-center gap-2.5 min-w-0">
                             {/* Checkbox indicator */}
                             <div className={`size-4 rounded flex items-center justify-center shrink-0 transition-colors ${
-                              isSelected ? 'bg-amber-500 text-background-dark font-black' : 'border border-slate-600 bg-background-dark'
+                              isSelected ? 'bg-amber-500 text-slate-950 font-black' : 'border border-brand-border bg-background-dark'
                             }`}>
                               {isSelected && <span className="material-symbols-outlined text-[13px] font-black">check</span>}
                             </div>
@@ -1433,7 +1433,7 @@ const ManageAds = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between px-1">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('manage_ads.campaign_modal.start_date')}</label>
@@ -1449,7 +1449,7 @@ const ManageAds = () => {
                       </button>
                     )}
                   </div>
-                  <input type="date" value={campaignFormData.startDate} onChange={e => setCampaignFormData({...campaignFormData, startDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary [color-scheme:dark]" />
+                  <input type="date" value={campaignFormData.startDate} onChange={e => setCampaignFormData({...campaignFormData, startDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between px-1">
@@ -1466,7 +1466,7 @@ const ManageAds = () => {
                       </button>
                     )}
                   </div>
-                  <input type="date" value={campaignFormData.endDate} onChange={e => setCampaignFormData({...campaignFormData, endDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary [color-scheme:dark]" />
+                  <input type="date" value={campaignFormData.endDate} onChange={e => setCampaignFormData({...campaignFormData, endDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary" />
                 </div>
               </div>
 
@@ -1528,7 +1528,7 @@ const ManageAds = () => {
                 <button 
                   type="button" 
                   onClick={() => setCampaignFormData({...campaignFormData, isActive: !campaignFormData.isActive})}
-                  className={`w-12 h-6 rounded-full relative transition-all cursor-pointer ${campaignFormData.isActive ? 'bg-primary' : 'bg-slate-700'}`}
+                  className={`w-12 h-6 rounded-full relative transition-all cursor-pointer ${campaignFormData.isActive ? 'bg-primary' : 'bg-brand-surfaceMuted border border-brand-border'}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${campaignFormData.isActive ? 'right-1' : 'left-1'}`} />
                 </button>
@@ -1537,7 +1537,7 @@ const ManageAds = () => {
               <button 
                 disabled={savingCampaign} 
                 type="submit" 
-                className="w-full py-4 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-4 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {savingCampaign && <span className="material-symbols-outlined animate-spin text-lg">progress_activity</span>}
                 <span>{savingCampaign ? t('manage_ads.campaign_modal.saving_ai') : t('manage_ads.campaign_modal.save_btn')}</span>
@@ -1555,7 +1555,7 @@ const ManageAds = () => {
               <h2 className="text-primary font-black uppercase tracking-tighter text-xl">
                 {editingAd ? t('manage_ads.ad_modal.edit_title') : t('manage_ads.ad_modal.new_title')}
               </h2>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer" aria-label={t('common.buttons.close')}>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-100 cursor-pointer" aria-label={t('common.buttons.close')}>
                 <span className="material-symbols-outlined text-3xl">close</span>
               </button>
             </div>
@@ -1622,7 +1622,7 @@ const ManageAds = () => {
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">{t('manage_ads.ad_modal.ad_type')}</label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {['image', 'video', 'html', 'native'].map(tType => (
                     <button key={tType} type="button" onClick={() => setFormData({...formData, type: tType})} className={`py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer ${formData.type === tType ? 'bg-primary text-background-dark' : 'bg-background-dark text-slate-500 border border-primary/10'}`}>
                       {tType}
@@ -1724,7 +1724,7 @@ const ManageAds = () => {
                           <span className="material-symbols-outlined text-2xl pl-0.5">play_arrow</span>
                         </div>
                       </div>
-                      <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-md p-1.5 rounded-lg text-[10px] text-slate-200 truncate">
+                      <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-md p-1.5 rounded-lg text-[10px] text-white truncate">
                         {formData.title_local || formData.title_en || 'Заглавие на видеото'}
                       </div>
                     </div>
@@ -1741,14 +1741,14 @@ const ManageAds = () => {
                   <button 
                     type="button" 
                     onClick={() => setFormData({...formData, isLocalLink: !formData.isLocalLink})}
-                    className={`w-10 h-5 rounded-full relative transition-all cursor-pointer ${formData.isLocalLink ? 'bg-primary' : 'bg-slate-700'}`}
+                    className={`w-10 h-5 rounded-full relative transition-all cursor-pointer ${formData.isLocalLink ? 'bg-primary' : 'bg-brand-surfaceMuted border border-brand-border'}`}
                   >
                     <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${formData.isLocalLink ? 'right-0.5' : 'left-0.5'}`} />
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between px-1">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{t('manage_ads.ad_modal.start_date')}</label>
@@ -1764,7 +1764,7 @@ const ManageAds = () => {
                       </button>
                     )}
                   </div>
-                  <input type="date" value={formData.startDate} onChange={e => setFormData({...formData, startDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary [color-scheme:dark]" />
+                  <input type="date" value={formData.startDate} onChange={e => setFormData({...formData, startDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between px-1">
@@ -1781,7 +1781,7 @@ const ManageAds = () => {
                       </button>
                     )}
                   </div>
-                  <input type="date" value={formData.endDate} onChange={e => setFormData({...formData, endDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary [color-scheme:dark]" />
+                  <input type="date" value={formData.endDate} onChange={e => setFormData({...formData, endDate: e.target.value})} className="bg-background-dark border border-primary/20 rounded-xl p-3 text-slate-100 text-sm outline-none focus:border-primary" />
                 </div>
               </div>
 
@@ -1806,7 +1806,7 @@ const ManageAds = () => {
                 <button 
                   type="button" 
                   onClick={() => setFormData({...formData, isActive: !formData.isActive})}
-                  className={`w-12 h-6 rounded-full relative transition-all cursor-pointer ${formData.isActive ? 'bg-primary' : 'bg-slate-700'}`}
+                  className={`w-12 h-6 rounded-full relative transition-all cursor-pointer ${formData.isActive ? 'bg-primary' : 'bg-brand-surfaceMuted border border-brand-border'}`}
                 >
                   <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${formData.isActive ? 'right-1' : 'left-1'}`} />
                 </button>
@@ -1815,7 +1815,7 @@ const ManageAds = () => {
               <button 
                 disabled={uploading || savingAd} 
                 type="submit" 
-                className="w-full py-4 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-4 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {savingAd && <span className="material-symbols-outlined animate-spin text-lg">progress_activity</span>}
                 <span>{savingAd ? t('manage_ads.ad_modal.saving_ai') : t('manage_ads.ad_modal.save_btn')}</span>
@@ -1833,7 +1833,7 @@ const ManageAds = () => {
               <h2 className="text-primary font-black uppercase tracking-tighter text-xl">
                 {t('manage_ads.settings_modal.title')}
               </h2>
-              <button onClick={() => setIsSettingsModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer" aria-label={t('common.buttons.close')}>
+              <button onClick={() => setIsSettingsModalOpen(false)} className="text-slate-400 hover:text-slate-100 cursor-pointer" aria-label={t('common.buttons.close')}>
                 <span className="material-symbols-outlined text-3xl">close</span>
               </button>
             </div>
@@ -1875,7 +1875,7 @@ const ManageAds = () => {
               <button 
                 disabled={loadingSettings} 
                 type="submit" 
-                className="w-full py-4 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 bg-gradient-to-r from-primary to-primary-dark hover:brightness-110 text-background-dark font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest cursor-pointer flex items-center justify-center gap-2"
               >
                 {loadingSettings && (
                   <span className="material-symbols-outlined animate-spin text-lg">refresh</span>

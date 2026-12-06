@@ -441,7 +441,7 @@ Return ONLY valid JSON with this exact structure:
         </div>
         <div className="flex flex-col items-center flex-1 mx-2">
           <h2 className="text-slate-100 text-base font-bold leading-tight tracking-tight text-center">{t('recipe_customization.title')}</h2>
-          <span className="text-[9px] uppercase tracking-widest text-[#b8860b] font-semibold text-center line-clamp-1">
+          <span className="text-[9px] uppercase tracking-widest text-primary font-semibold text-center line-clamp-1">
             {getLocalizedField(originalRecipe, 'title', currentLang) || originalRecipe?.title_bg || originalRecipe?.title_en || ''}
           </span>
         </div>
@@ -449,11 +449,11 @@ Return ONLY valid JSON with this exact structure:
       </div>
 
       <div className="mx-4 mt-4">
-        <form onSubmit={(e) => { e.preventDefault(); handleSave(); }} className="bg-[#b8860b]/10 border border-[#b8860b]/40 rounded-2xl p-4 shadow-lg mb-2 transition-colors">
+        <form onSubmit={(e) => { e.preventDefault(); handleSave(); }} className="bg-primary/10 border border-primary/40 rounded-2xl p-4 shadow-lg mb-2 transition-colors">
           
           {/* Form Header */}
           <div className="flex justify-between items-center border-b border-primary/10 pb-2 mb-4">
-            <h3 className="font-bold text-slate-100 text-sm uppercase tracking-widest text-[#b8860b]">
+            <h3 className="font-bold text-sm uppercase tracking-widest text-primary">
               {t('recipe_customization.form_title')}
             </h3>
             <button type="button" onClick={() => navigate(-1)} className="text-xs text-slate-400 hover:text-slate-200 uppercase font-bold bg-background-dark px-3 py-1 rounded">
@@ -463,9 +463,9 @@ Return ONLY valid JSON with this exact structure:
 
           {/* Form Tabs */}
           <div className="flex gap-2 border-b border-primary/20 mb-4 overflow-x-auto hide-scrollbar">
-            <button type="button" onClick={() => setActiveTab('basic')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'basic' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_basic')}</button>
-            <button type="button" onClick={() => setActiveTab('ingredients')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'ingredients' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_ingredients')}</button>
-            <button type="button" onClick={() => setActiveTab('steps')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'steps' ? 'border-[#b8860b] text-[#b8860b]' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_steps')}</button>
+            <button type="button" onClick={() => setActiveTab('basic')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'basic' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_basic')}</button>
+            <button type="button" onClick={() => setActiveTab('ingredients')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'ingredients' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_ingredients')}</button>
+            <button type="button" onClick={() => setActiveTab('steps')} className={`px-3 py-2 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'steps' ? 'border-primary text-primary' : 'border-transparent text-slate-400'}`}>{t('recipe_customization.tab_steps')}</button>
           </div>
 
           {/* TAB 1: Basic Info */}
@@ -479,7 +479,7 @@ Return ONLY valid JSON with this exact structure:
                       value={titleLocal} 
                       onChange={e => setTitleLocal(e.target.value)} 
                       required 
-                      className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none" 
+                      className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none" 
                     />
                   </div>
                 ) : (
@@ -489,7 +489,7 @@ Return ONLY valid JSON with this exact structure:
                       value={titleEn} 
                       onChange={e => setTitleEn(e.target.value)} 
                       required 
-                      className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-[#b8860b] outline-none" 
+                      className="w-full bg-background-dark border border-primary/20 rounded p-2 text-slate-100 text-sm focus:border-primary outline-none" 
                     />
                   </div>
                 )}
@@ -506,7 +506,7 @@ Return ONLY valid JSON with this exact structure:
                       onChange={e => setIsPublic(e.target.checked)} 
                       className="sr-only peer" 
                     />
-                    <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#b8860b]"></div>
+                    <div className="w-11 h-6 bg-brand-surfaceMuted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                   </div>
                 </label>
               </div>
@@ -540,7 +540,7 @@ Return ONLY valid JSON with this exact structure:
                 <button 
                   type="button" 
                   onClick={addIngredientRow} 
-                  className="text-xs font-bold text-[#b8860b] bg-[#b8860b]/10 px-3 py-1.5 rounded hover:bg-[#b8860b]/20 transition-colors flex items-center gap-1 shrink-0"
+                  className="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded hover:bg-primary/20 transition-colors flex items-center gap-1 shrink-0"
                 >
                   <span className="material-symbols-outlined text-[16px]">add</span> {t('recipe_customization.add_ingredient_btn')}
                 </button>
@@ -577,7 +577,7 @@ Return ONLY valid JSON with this exact structure:
                             updateIngredientRow(ing.id, 'ingredient_en', selectedDbIng?.name_en || '');
                             updateIngredientRow(ing.id, 'unit_id', '');
                           }}
-                          className="w-32 sm:w-36 bg-surface-dark border border-primary/20 rounded p-1.5 text-slate-100 text-[11px] shrink-0 outline-none"
+                          className="flex-1 min-w-0 sm:flex-none sm:w-36 bg-surface-dark border border-primary/20 rounded p-1.5 text-slate-100 text-[11px] outline-none"
                         >
                           <option value="">-- {t('recipe_customization.select_ingredient_placeholder')} --</option>
                           {Object.entries(groupedIngredients).map(([groupName, ings]) => (
@@ -607,9 +607,9 @@ Return ONLY valid JSON with this exact structure:
                           title={unitDisabled ? t('recipe_customization.select_ingredient_first') : ''}
                           className={`w-20 sm:w-24 bg-surface-dark border rounded p-1.5 text-[11px] transition-colors shrink-0 outline-none ${
                             unitDisabled
-                              ? 'border-primary/10 text-slate-600 cursor-not-allowed opacity-50'
+                              ? 'border-primary/10 text-brand-muted cursor-not-allowed opacity-50'
                               : mappedUnitIds
-                                ? 'border-[#b8860b]/40 text-slate-100'
+                                ? 'border-primary/40 text-slate-100'
                                 : 'border-primary/20 text-slate-100'
                           }`}
                         >
@@ -693,7 +693,7 @@ Return ONLY valid JSON with this exact structure:
                 <button 
                   type="button" 
                   onClick={addStepRow} 
-                  className="text-xs font-bold text-[#b8860b] bg-[#b8860b]/10 px-3 py-1.5 rounded hover:bg-[#b8860b]/20 transition-colors flex items-center gap-1 shrink-0"
+                  className="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded hover:bg-primary/20 transition-colors flex items-center gap-1 shrink-0"
                 >
                   <span className="material-symbols-outlined text-[16px]">add</span> {t('recipe_customization.add_step_btn')}
                 </button>
@@ -710,7 +710,7 @@ Return ONLY valid JSON with this exact structure:
                   <div key={step.id} className="bg-background-dark border border-primary/10 rounded p-3 relative flex flex-col gap-2 group">
                     <div className="flex justify-between items-center mb-1">
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] font-black text-[#b8860b] uppercase tracking-widest">{t('recipe_customization.step_label', { step: idx + 1 })}</span>
+                        <span className="text-[10px] font-black text-primary uppercase tracking-widest">{t('recipe_customization.step_label', { step: idx + 1 })}</span>
                         
                         <div className="flex items-center gap-1 bg-surface-dark border border-primary/10 rounded px-2 py-0.5">
                           <span className="material-symbols-outlined text-[14px] text-primary">schedule</span>
@@ -745,7 +745,7 @@ Return ONLY valid JSON with this exact structure:
                           }} 
                           placeholder={t('recipe_customization.instruction_local_placeholder', { lang: localLangName })} 
                           rows="2" 
-                          className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-[#b8860b] transition-colors lg:min-h-[112px]"
+                          className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-primary transition-colors lg:min-h-[112px]"
                         ></textarea>
                       ) : (
                         <textarea 
@@ -753,7 +753,7 @@ Return ONLY valid JSON with this exact structure:
                           onChange={(e) => updateStepRow(step.id, 'instruction_en', e.target.value)} 
                           placeholder={t('recipe_customization.instruction_en_placeholder')} 
                           rows="2" 
-                          className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-[#b8860b] transition-colors lg:min-h-[112px]"
+                          className="w-full bg-surface-dark border border-primary/20 rounded p-2 text-slate-100 text-xs resize-none outline-none focus:border-primary transition-colors lg:min-h-[112px]"
                         ></textarea>
                       )}
                     </div>
@@ -767,7 +767,7 @@ Return ONLY valid JSON with this exact structure:
           <button 
             type="submit" 
             disabled={isSaving} 
-            className="w-full font-bold py-3 rounded-lg transition-colors border mt-4 flex justify-center items-center gap-2 bg-[#b8860b]/20 hover:bg-[#b8860b]/30 text-[#b8860b] border-[#b8860b]/30 disabled:opacity-50"
+            className="w-full font-bold py-3 rounded-lg transition-colors border mt-4 flex justify-center items-center gap-2 bg-primary/20 hover:bg-primary/30 text-primary border-primary/30 disabled:opacity-50"
           >
             {isSaving ? (
               <>

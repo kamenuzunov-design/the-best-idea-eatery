@@ -67,8 +67,9 @@ const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl p-4 justify-between border-b border-primary/20 shadow-sm">
+      <header className="sticky top-0 z-50 flex items-center bg-background-dark/90 backdrop-blur-xl px-3 sm:px-4 py-3.5 justify-between gap-2 border-b border-primary/20 shadow-sm">
         <button 
+          type="button"
           onClick={() => setIsMenuOpen(true)}
           className="text-primary flex size-10 shrink-0 items-center justify-center hover:bg-primary/10 rounded-full cursor-pointer transition-colors"
           title={t('nav.open_menu')}
@@ -79,29 +80,29 @@ const Header = () => {
 
         <div 
           id="app-top-anchor"
-          className="flex flex-col items-center flex-1 cursor-pointer" 
+          className="flex flex-col items-center flex-1 min-w-0 cursor-pointer" 
           onClick={() => {
             navigate('/');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <h1 className="text-primary text-xl font-bold leading-tight tracking-tight italic drop-shadow-md">
+          <h1 className="text-primary text-lg sm:text-xl font-bold leading-tight tracking-tight italic drop-shadow-md truncate max-w-full">
             {t('app.title')}
           </h1>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-primary/70 font-semibold">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-primary/70 font-semibold truncate max-w-full">
             {t('app.subtitle')}
           </p>
         </div>
 
         {/* Actions: Notifications + Multi-language Selector */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <NotificationCenter />
 
           <div className="relative flex items-center justify-end" ref={langMenuRef}>
             <button 
               type="button"
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-              className="flex items-center gap-1.5 px-3 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary border border-primary/30 hover:scale-105 active:scale-95 transition-all shadow-inner cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary border border-primary/30 hover:scale-105 active:scale-95 transition-all shadow-inner cursor-pointer"
               title={t('nav.switch_language')}
               aria-label={t('nav.switch_language')}
               aria-expanded={isLangMenuOpen}
@@ -121,7 +122,7 @@ const Header = () => {
 
             {/* Language Dropdown Menu */}
             {isLangMenuOpen && (
-              <div className="absolute right-0 top-12 z-[60] w-32 bg-surface-dark border border-primary/30 rounded-2xl p-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.8)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 space-y-1">
+              <div className="absolute right-0 top-12 z-[60] w-32 bg-surface-dark border border-primary/30 rounded-2xl p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 space-y-1">
                 {SUPPORTED_LANGUAGES.map((langKey) => {
                   const meta = LANGUAGE_LABELS[langKey] || { name: langKey.toUpperCase() };
                   const isSelected = currentLang === langKey;
@@ -160,7 +161,7 @@ const Header = () => {
 
       {/* Mobile Navigation Drawer Modal */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-[70] max-w-md mx-auto flex overflow-hidden">
+        <div className="fixed inset-0 z-[70] flex overflow-hidden">
           {/* Backdrop Overlay */}
           <div 
             className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
@@ -304,7 +305,7 @@ const Header = () => {
                   <NavLink 
                     to="/admin/recipes" 
                     onClick={closeMenu}
-                    className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-background-dark text-xs font-black uppercase tracking-wider shadow-lg shadow-amber-500/20 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                    className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-on-primary text-xs font-black uppercase tracking-wider shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-xl font-bold">add_circle</span>
                     <span>{t('nav.add_recipe')}</span>
@@ -341,14 +342,14 @@ const Header = () => {
                 <div
                   className={`w-10 h-5 rounded-full relative transition-all duration-300 ${
                     isDark
-                      ? 'bg-gradient-to-r from-primary to-[#b8860b]'
+                      ? 'bg-gradient-to-r from-primary to-primary-dark'
                       : 'bg-primary/25 border border-primary/40'
                   }`}
                 >
                   <div
                     className={`absolute top-0.5 w-3.5 h-3.5 rounded-full shadow-sm transition-all duration-300 ${
                       isDark
-                        ? 'right-0.5 bg-[#1a1812]'
+                        ? 'right-0.5 bg-on-primary'
                         : 'left-0.5 bg-primary'
                     }`}
                   />
@@ -379,7 +380,7 @@ const Header = () => {
                       onClick={() => selectLanguage(code)}
                       className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition-colors ${
                         isSelected 
-                          ? 'bg-primary text-background-dark shadow-sm' 
+                          ? 'bg-primary text-on-primary shadow-sm' 
                           : 'bg-surface-dark/80 text-slate-300 hover:text-primary hover:bg-primary/10'
                       }`}
                       title={meta.fullName || meta.name}

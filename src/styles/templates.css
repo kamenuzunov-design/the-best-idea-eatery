@@ -1,0 +1,175 @@
+/* ==========================================================================
+   CMS Template Tokens: 3 Templates x 2 Themes (Dark / Light)
+   ========================================================================== */
+
+:root,
+html[data-template="artisan-gold"].dark {
+  --token-bg-main: #1a1812;
+  --token-bg-surface: #2a261a;
+  --token-bg-elevated: #221d12;
+  --token-primary: #d4af35;
+  --token-primary-dark: #b8860b;
+  --token-primary-light: #e6c863;
+  --token-primary-hover: #f5c94d;
+  --token-on-primary: #1a1812;
+  --token-secondary: #00a878;
+  --token-secondary-bg: #09291e;
+  --token-text-primary: #f1f5f9;
+  --token-text-secondary: #d8d0c0;
+  --token-text-muted: #9c917a;
+  --token-border: #3a311e;
+  --token-border-strong: #4a3f29;
+  --token-font-body: 'Work Sans', sans-serif;
+  --token-font-heading: 'Work Sans', sans-serif;
+  --token-radius-card: 1rem;
+  --token-radius-btn: 0.75rem;
+  --token-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+html[data-template="artisan-gold"].light {
+  --token-bg-main: #faf8f3;
+  --token-bg-surface: #ffffff;
+  --token-bg-elevated: #f3efe6;
+  --token-primary: #c79a20;
+  --token-primary-dark: #967316;
+  --token-primary-light: #f3cc54;
+  --token-primary-hover: #d4af35;
+  --token-on-primary: #1a1812;
+  --token-secondary: #047857;
+  --token-secondary-bg: #e6f4ef;
+  --token-text-primary: #1c1917;
+  --token-text-secondary: #44403c;
+  --token-text-muted: #655e55;
+  --token-border: #e2d9c5;
+  --token-border-strong: #c79a20;
+  --token-font-body: 'Work Sans', sans-serif;
+  --token-font-heading: 'Work Sans', sans-serif;
+  --token-radius-card: 1rem;
+  --token-radius-btn: 0.75rem;
+  --token-shadow-card: 0 6px 22px rgba(180, 145, 55, 0.08);
+}
+
+/* Editorial Bistro (Culinary Magazine) */
+html[data-template="editorial-bistro"].dark {
+  --token-bg-main: #121417;
+  --token-bg-surface: #1a1d22;
+  --token-bg-elevated: #22262c;
+  --token-primary: #e06d53;
+  --token-primary-dark: #c4543c;
+  --token-primary-light: #ee8a73;
+  --token-primary-hover: #eb7e65;
+  --token-on-primary: #121417;
+  --token-secondary: #6ea07d;
+  --token-secondary-bg: #17271d;
+  --token-text-primary: #f3f1ec;
+  --token-text-secondary: #d2cec4;
+  --token-text-muted: #9397a0;
+  --token-border: #2c3038;
+  --token-border-strong: #424854;
+  --token-font-body: 'Inter', sans-serif;
+  --token-font-heading: 'Playfair Display', Georgia, serif;
+  --token-radius-card: 0.125rem;
+  --token-radius-btn: 0.125rem;
+  --token-shadow-card: none;
+}
+
+html[data-template="editorial-bistro"].light {
+  --token-bg-main: #fbf9f5;
+  --token-bg-surface: #ffffff;
+  --token-bg-elevated: #f2efe8;
+  --token-primary: #c84b31;
+  --token-primary-dark: #a63a24;
+  --token-primary-light: #df6d55;
+  --token-primary-hover: #b33f27;
+  --token-on-primary: #ffffff;
+  --token-secondary: #4a6b53;
+  --token-secondary-bg: #e9f0eb;
+  --token-text-primary: #141413;
+  --token-text-secondary: #3a3936;
+  --token-text-muted: #6b6860;
+  --token-border: #e3ded4;
+  --token-border-strong: #c9c2b4;
+  --token-font-body: 'Inter', sans-serif;
+  --token-font-heading: 'Playfair Display', Georgia, serif;
+  --token-radius-card: 0.125rem;
+  --token-radius-btn: 0.125rem;
+  --token-shadow-card: none;
+}
+
+/* Fresh Market (Modern Organic Portal) */
+html[data-template="fresh-market"].dark {
+  --token-bg-main: #0d1512;
+  --token-bg-surface: #15221c;
+  --token-bg-elevated: #1c2e26;
+  --token-primary: #34d399;
+  --token-primary-dark: #10b981;
+  --token-primary-light: #6ee7b7;
+  --token-primary-hover: #4adeaa;
+  --token-on-primary: #0d1512;
+  --token-secondary: #fbbf24;
+  --token-secondary-bg: #2e240d;
+  --token-text-primary: #ecfdf5;
+  --token-text-secondary: #cbd9d2;
+  --token-text-muted: #86a396;
+  --token-border: #23382e;
+  --token-border-strong: #34d399;
+  --token-font-body: 'Manrope', sans-serif;
+  --token-font-heading: 'Manrope', sans-serif;
+  --token-radius-card: 1.5rem;
+  --token-radius-btn: 9999px;
+  --token-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html[data-template="fresh-market"].light {
+  --token-bg-main: #ffffff;
+  --token-bg-surface: #f3f7f4;
+  --token-bg-elevated: #e8f1eb;
+  --token-primary: #15803d;
+  --token-primary-dark: #166534;
+  --token-primary-light: #22c55e;
+  --token-primary-hover: #166534;
+  --token-on-primary: #ffffff;
+  --token-secondary: #d97706;
+  --token-secondary-bg: #fef3c7;
+  --token-text-primary: #0f1f17;
+  --token-text-secondary: #304b3d;
+  --token-text-muted: #5b7667;
+  --token-border: #d5e5db;
+  --token-border-strong: #15803d;
+  --token-font-body: 'Manrope', sans-serif;
+  --token-font-heading: 'Manrope', sans-serif;
+  --token-radius-card: 1.5rem;
+  --token-radius-btn: 9999px;
+  --token-shadow-card: 0 12px 32px rgba(21, 128, 61, 0.08);
+}
+
+/* Template Shape Helper Classes */
+.tpl-card {
+  border-radius: var(--token-radius-card);
+  box-shadow: var(--token-shadow-card);
+}
+
+.tpl-btn {
+  border-radius: var(--token-radius-btn);
+}
+
+/* Scoped Editorial Bistro Serif Typography & Crisp Dividers */
+html[data-template="editorial-bistro"] h1,
+html[data-template="editorial-bistro"] h2,
+html[data-template="editorial-bistro"] h3,
+html[data-template="editorial-bistro"] h4,
+html[data-template="editorial-bistro"] .font-heading {
+  font-family: var(--token-font-heading);
+  letter-spacing: -0.01em;
+}
+
+html[data-template="editorial-bistro"] .editorial-divider {
+  border-color: var(--token-border);
+  border-top-width: 1px;
+}
+
+html[data-template="editorial-bistro"] .tpl-card {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--token-border);
+}

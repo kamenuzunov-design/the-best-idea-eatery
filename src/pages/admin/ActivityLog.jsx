@@ -149,18 +149,18 @@ const ActivityLog = () => {
 
   return (
     <div className="flex-1 flex flex-col w-full lg:max-w-[1000px] mx-auto lg:pt-5 bg-background-dark pb-24 min-h-screen">
-      <div className="sticky top-0 z-10 flex items-center justify-between p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl">
-        <div className="flex items-center">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 p-4 bg-surface-dark/90 backdrop-blur-md border-b lg:border border-primary/20 lg:rounded-2xl">
+        <div className="flex items-center min-w-0">
           <button 
             onClick={() => navigate(-1)} 
             aria-label={t('common.buttons.back')}
-            className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors"
+            className="p-2 mr-2 text-slate-400 hover:text-primary transition-colors shrink-0"
           >
             <span className="material-symbols-outlined">arrow_back</span>
           </button>
-          <h1 className="text-xl font-bold text-slate-100">{t('activity_log.title')}</h1>
+          <h1 className="text-xl font-bold text-slate-100 truncate">{t('activity_log.title')}</h1>
         </div>
-        <div className="flex gap-2 items-center">
+        <div className="flex gap-1.5 sm:gap-2 items-center shrink-0">
           <div className="flex bg-background-dark border border-primary/20 rounded-lg p-0.5 mr-2">
             <button 
               onClick={() => setViewMode('grid')} 
@@ -189,15 +189,15 @@ const ActivityLog = () => {
       <div className="p-4 overflow-y-auto">
         {filterKey && (
           <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary/10 border border-primary/30 rounded-xl p-3">
-            <div className="flex items-center gap-2 text-sm text-primary">
+            <div className="flex items-center gap-2 text-sm text-primary flex-wrap min-w-0">
               <button 
                 onClick={() => { searchParams.delete('action'); searchParams.delete('email'); setSearchParams(searchParams); }}
-                className="flex items-center justify-center p-1 rounded hover:bg-primary/20 hover:text-rose-500 transition-colors"
+                className="flex items-center justify-center p-1 rounded hover:bg-primary/20 hover:text-rose-500 transition-colors shrink-0"
                 title={t('activity_log.actions.clear_filter')}
               >
                 <span className="material-symbols-outlined text-[18px]">filter_alt_off</span>
               </button>
-              <span>{t('activity_log.filter_label')} <strong className="font-mono bg-background-dark px-2 py-1 rounded ml-1">{filterKey || filterEmail}</strong></span>
+              <span className="min-w-0 break-all">{t('activity_log.filter_label')} <strong className="font-mono bg-background-dark px-2 py-1 rounded ml-1 break-all">{filterKey || filterEmail}</strong></span>
               <span className="text-xs ml-2 opacity-70">({displayedLogs.length} {t('activity_log.records')})</span>
             </div>
             <div className="flex gap-2 items-center">
@@ -221,15 +221,15 @@ const ActivityLog = () => {
 
         {filterEmail && !filterKey && (
           <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary/10 border border-primary/30 rounded-xl p-3">
-            <div className="flex items-center gap-2 text-sm text-primary">
+            <div className="flex items-center gap-2 text-sm text-primary flex-wrap min-w-0">
               <button 
                 onClick={() => { searchParams.delete('email'); setSearchParams(searchParams); }}
-                className="flex items-center justify-center p-1 rounded hover:bg-primary/20 hover:text-rose-500 transition-colors"
+                className="flex items-center justify-center p-1 rounded hover:bg-primary/20 hover:text-rose-500 transition-colors shrink-0"
                 title={t('activity_log.actions.clear_filter')}
               >
                 <span className="material-symbols-outlined text-[18px]">filter_alt_off</span>
               </button>
-              <span>{t('activity_log.user_filter_label')} <strong className="font-mono bg-background-dark px-2 py-1 rounded ml-1">{filterEmail}</strong></span>
+              <span className="min-w-0 break-all">{t('activity_log.user_filter_label')} <strong className="font-mono bg-background-dark px-2 py-1 rounded ml-1 break-all">{filterEmail}</strong></span>
               <span className="text-xs ml-2 opacity-70">({displayedLogs.length} {t('activity_log.records')})</span>
             </div>
             <div className="flex gap-2 items-center">
@@ -272,13 +272,13 @@ const ActivityLog = () => {
                     </button>
                     <span className="text-[10px] text-slate-500">{formatDate(log.timestamp)}</span>
                   </div>
-                  <p className="text-sm text-slate-200 mb-1">{safeStr(log.details)}</p>
-                  <p className="text-xs text-slate-500 font-mono flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px]">person</span>
+                  <p className="text-sm text-slate-200 mb-1 break-words">{safeStr(log.details)}</p>
+                  <p className="text-xs text-slate-500 font-mono flex items-center gap-1 min-w-0">
+                    <span className="material-symbols-outlined text-[14px] shrink-0">person</span>
                     <button 
                       onClick={() => { searchParams.set('email', safeStr(log.userEmail)); setSearchParams(searchParams); }}
                       title={t('activity_log.actions.filter_by_user')}
-                      className="hover:text-primary transition-colors hover:underline"
+                      className="hover:text-primary transition-colors hover:underline truncate"
                     >
                       {safeStr(log.userEmail)}
                     </button>

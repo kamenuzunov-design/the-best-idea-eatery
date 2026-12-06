@@ -930,13 +930,13 @@ const RecipeDetail = () => {
   };
 
   if (loading) return (
-    <div className="flex h-screen w-full items-center justify-center bg-background-dark text-primary">
+    <div className="flex flex-1 min-h-[60vh] w-full items-center justify-center bg-background-dark text-primary">
       <span className="material-symbols-outlined animate-spin text-4xl">refresh</span>
     </div>
   );
 
   if (!recipe) return (
-    <div className="flex h-screen w-full flex-col items-center justify-center bg-background-dark text-slate-400 gap-4">
+    <div className="flex flex-1 min-h-[60vh] w-full flex-col items-center justify-center bg-background-dark text-slate-400 gap-4">
       <span className="material-symbols-outlined text-6xl opacity-20">sentiment_very_dissatisfied</span>
       <p>{t('recipe_detail.not_found')}</p>
       <button onClick={() => navigate('/')} className="text-primary font-bold uppercase tracking-widest text-xs border-b border-primary pb-1">
@@ -1020,14 +1020,14 @@ const RecipeDetail = () => {
                 <button
                   type="button"
                   onClick={() => setActiveImageIndex((prev) => (prev === 0 ? allImages.length - 1 : prev - 1))}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 flex size-9 items-center justify-center rounded-full bg-background-dark/65 border border-brand-amber/30 text-brand-amber hover:bg-background-dark/90 hover:text-white transition-all cursor-pointer shadow-md"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 flex size-9 items-center justify-center rounded-full bg-background-dark/65 border border-brand-amber/30 text-brand-amber hover:bg-background-dark/90 hover:text-slate-100 transition-all cursor-pointer shadow-md"
                 >
                   <span className="material-symbols-outlined select-none text-lg">chevron_left</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveImageIndex((prev) => (prev === allImages.length - 1 ? 0 : prev + 1))}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 flex size-9 items-center justify-center rounded-full bg-background-dark/65 border border-brand-amber/30 text-brand-amber hover:bg-background-dark/90 hover:text-white transition-all cursor-pointer shadow-md"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 flex size-9 items-center justify-center rounded-full bg-background-dark/65 border border-brand-amber/30 text-brand-amber hover:bg-background-dark/90 hover:text-slate-100 transition-all cursor-pointer shadow-md"
                 >
                   <span className="material-symbols-outlined select-none text-lg">chevron_right</span>
                 </button>
@@ -1067,7 +1067,7 @@ const RecipeDetail = () => {
                 <span className="text-xs text-brand-cream font-medium">⏱ {prepTime} мин</span>
               </div>
 
-              <h1 className="text-2xl font-black text-white tracking-tight leading-snug">
+              <h1 className="text-2xl font-black text-slate-100 tracking-tight leading-snug">
                 {title}
               </h1>
 
@@ -1110,7 +1110,7 @@ const RecipeDetail = () => {
                     );
                   })}
                 </div>
-                <span className="text-xs text-white font-extrabold">{(recipe.rating || 0).toFixed(1)}</span>
+                <span className="text-xs text-slate-100 font-extrabold">{(recipe.rating || 0).toFixed(1)}</span>
                 <span className="text-[11px] text-brand-muted">
                   ({recipe.votes_count || 0} {t('recipe_detail.rating.votes')})
                 </span>
@@ -1125,7 +1125,7 @@ const RecipeDetail = () => {
 
               <div className="flex items-center gap-1.5 text-xs font-bold text-brand-cream" title={t('home.views_title', 'Брой гледания')}>
                 <span className="material-symbols-outlined text-[15px] text-brand-amber">visibility</span>
-                <span className="text-white font-extrabold">{recipe.views_count || 0}</span>
+                <span className="text-slate-100 font-extrabold">{recipe.views_count || 0}</span>
                 <span className="text-brand-muted font-normal text-[11px]">{t('home.views_label', 'гледания')}</span>
               </div>
 
@@ -1178,13 +1178,13 @@ const RecipeDetail = () => {
           <>
             <button
               onClick={() => setActiveImageIndex((prev) => (prev === 0 ? allImages.length - 1 : prev - 1))}
-              className="absolute left-4 top-1/3 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-background-dark/50 border border-primary/20 text-primary hover:bg-background-dark/80 hover:text-white transition-all cursor-pointer shadow-md"
+              className="absolute left-4 top-1/3 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-background-dark/50 border border-primary/20 text-primary hover:bg-background-dark/80 hover:text-slate-100 transition-all cursor-pointer shadow-md"
             >
               <span className="material-symbols-outlined select-none">chevron_left</span>
             </button>
             <button
               onClick={() => setActiveImageIndex((prev) => (prev === allImages.length - 1 ? 0 : prev + 1))}
-              className="absolute right-20 top-1/3 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-background-dark/50 border border-primary/20 text-primary hover:bg-background-dark/80 hover:text-white transition-all cursor-pointer shadow-md"
+              className="absolute right-20 top-1/3 -translate-y-1/2 z-20 flex size-10 items-center justify-center rounded-full bg-background-dark/50 border border-primary/20 text-primary hover:bg-background-dark/80 hover:text-slate-100 transition-all cursor-pointer shadow-md"
             >
               <span className="material-symbols-outlined select-none">chevron_right</span>
             </button>
@@ -1208,7 +1208,7 @@ const RecipeDetail = () => {
       <div className="px-6 pt-6 pb-2 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2 py-1 rounded bg-gradient-to-r from-primary to-[#b8860b] text-background-dark text-[10px] font-bold uppercase tracking-tighter shadow-md">
+            <span className="px-2 py-1 rounded bg-gradient-to-r from-primary to-primary-dark text-background-dark text-[10px] font-bold uppercase tracking-tighter shadow-md">
               {cuisineName}
             </span>
             {tags.map(tag => (
@@ -1257,7 +1257,7 @@ const RecipeDetail = () => {
           </div>
         </div>
 
-        <h1 className="text-white text-3xl font-extrabold leading-tight">
+        <h1 className="text-slate-100 text-3xl font-extrabold leading-tight">
           {title}
         </h1>
 
@@ -1288,7 +1288,7 @@ const RecipeDetail = () => {
           )}
           <button 
             onClick={() => navigate(`/recipe/${id}/customize`)} 
-            className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/40 text-primary py-3 rounded-xl hover:from-primary hover:to-[#b8860b] hover:text-background-dark transition-all shadow-md group active:scale-95 cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/40 text-primary py-3 rounded-xl hover:from-primary hover:to-primary-dark hover:text-background-dark transition-all shadow-md group active:scale-95 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">alt_route</span>
             <span className="text-xs font-bold uppercase tracking-widest">{t('recipe_detail.actions.my_version')}</span>
@@ -1298,7 +1298,7 @@ const RecipeDetail = () => {
         <div className="flex gap-2.5 lg:contents">
           <button 
             onClick={handleToggleSave} 
-            className={`flex-1 flex items-center justify-center gap-2 border py-3 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer ${isSaved ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/30' : 'bg-surface-dark border-slate-500/30 text-slate-400 hover:bg-slate-800'}`}
+            className={`flex-1 flex items-center justify-center gap-2 border py-3 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer ${isSaved ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/30' : 'bg-surface-dark border-brand-border text-slate-400 hover:bg-brand-surfaceMuted'}`}
           >
             <span className={`material-symbols-outlined text-[20px] ${isSaved ? 'font-black' : ''}`}>bookmark</span>
             <span className="text-xs font-bold uppercase tracking-widest">{isSaved ? t('recipe_detail.actions.saved') : t('recipe_detail.actions.save')}</span>
@@ -1503,7 +1503,7 @@ const RecipeDetail = () => {
                       <button
                         type="button"
                         onClick={() => handleOpenSubRecipePreview(ing)}
-                        className="text-[10px] text-primary hover:text-[#b8860b] underline font-bold inline-flex items-center gap-0.5 cursor-pointer ml-1"
+                        className="text-[10px] text-primary hover:text-primary-dark underline font-bold inline-flex items-center gap-0.5 cursor-pointer ml-1"
                         title={t('recipe_detail.ingredients.view_sub_recipe_tooltip')}
                       >
                         <span>{t('recipe_detail.ingredients.view_sub_recipe')}</span>
@@ -1585,7 +1585,7 @@ const RecipeDetail = () => {
         {!isReady && isPantryActive && (
           <button 
             onClick={handleAddMissingToShoppingList}
-            className="w-full mt-6 flex items-center justify-center gap-2 bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/40 text-primary py-3 rounded-xl font-bold uppercase tracking-widest hover:from-primary hover:to-[#b8860b] hover:text-background-dark transition-all shadow-md active:scale-95 cursor-pointer"
+            className="w-full mt-6 flex items-center justify-center gap-2 bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/40 text-primary py-3 rounded-xl font-bold uppercase tracking-widest hover:from-primary hover:to-primary-dark hover:text-background-dark transition-all shadow-md active:scale-95 cursor-pointer"
           >
             <span className="material-symbols-outlined">add_shopping_cart</span>
             {t('recipe_detail.ingredients.add_missing_to_list')}
@@ -1602,7 +1602,7 @@ const RecipeDetail = () => {
           <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/20 to-transparent"></div>
           {recipe.steps?.map((step, idx) => (
             <div key={idx} className="relative pl-12">
-              <div className="absolute left-[9px] top-0 size-5 rounded-full bg-primary border-4 border-background-dark shadow-[0_0_10px_rgba(212,175,53,0.5)]"></div>
+              <div className="absolute left-[9px] top-0 size-5 rounded-full bg-primary border-4 border-background-dark shadow-md shadow-primary/40"></div>
               <div className="flex items-center justify-between mb-2">
                 <p className="text-primary font-extrabold text-xs uppercase tracking-widest">
                   {t('recipe_detail.steps.step')} {idx + 1}
@@ -1644,14 +1644,14 @@ const RecipeDetail = () => {
                 className="relative shrink-0 cursor-pointer group/avatar"
                 title={t('recipe_detail.author.view_profile_tooltip')}
               >
-                <div className="size-16 rounded-full border-2 border-primary shadow-[0_0_15px_rgba(212,175,53,0.3)] bg-background-dark overflow-hidden flex items-center justify-center">
+                <div className="size-16 rounded-full border-2 border-primary shadow-lg shadow-primary/25 bg-background-dark overflow-hidden flex items-center justify-center">
                   {authorData.profile?.avatar ? (
                     <img src={authorData.profile.avatar} alt="Avatar" className="w-full h-full object-cover group-hover/avatar:scale-105 transition-transform" />
                   ) : (
                     <span className="material-symbols-outlined text-3xl text-primary/40">person</span>
                   )}
                 </div>
-                <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-primary to-[#b8860b] text-background-dark rounded-full size-5 flex items-center justify-center shadow-lg">
+                <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-primary to-primary-dark text-background-dark rounded-full size-5 flex items-center justify-center shadow-lg">
                   <span className="material-symbols-outlined text-[13px] font-bold">verified</span>
                 </div>
               </div>
@@ -1695,7 +1695,7 @@ const RecipeDetail = () => {
                 <span className="text-primary">{repScore % 1000} / 1000 XP</span>
               </div>
               <div className="h-1.5 w-full bg-background-dark rounded-full overflow-hidden border border-primary/10">
-                <div className="h-full bg-gradient-to-r from-primary to-[#b8860b] rounded-full" style={{ width: `${xpPct}%` }}></div>
+                <div className="h-full bg-gradient-to-r from-primary to-primary-dark rounded-full" style={{ width: `${xpPct}%` }}></div>
               </div>
             </div>
 
@@ -1718,7 +1718,7 @@ const RecipeDetail = () => {
 
               <button
                 onClick={handleOpenChefModal}
-                className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-primary to-[#b8860b] text-background-dark text-xs font-extrabold transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+                className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-primary to-primary-dark text-background-dark text-xs font-extrabold transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
               >
                 <span className="material-symbols-outlined text-[16px]">military_tech</span>
                 <span>{t('recipe_detail.author.full_progress')}</span>
@@ -1797,7 +1797,7 @@ const RecipeDetail = () => {
           className={`w-full font-extrabold py-4 rounded-2xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer ${
             isSaved 
               ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 shadow-[0_10px_30px_rgba(16,185,129,0.2)] hover:bg-emerald-500/30' 
-              : 'bg-gradient-to-r from-primary to-[#b8860b] text-background-dark shadow-[0_10px_30px_rgba(212,175,53,0.3)]'
+              : 'bg-gradient-to-r from-primary to-primary-dark text-background-dark shadow-lg shadow-primary/25'
           }`}
         >
           <span className={`material-symbols-outlined text-xl ${isSaved ? 'font-black' : ''}`}>
@@ -1827,8 +1827,8 @@ const RecipeDetail = () => {
 
       {/* Repeating Products Confirmation Modal */}
       {showRepeatModal && (
-        <div className="fixed inset-0 max-w-md mx-auto w-full z-[100] flex items-center justify-center p-4 bg-background-dark/80 backdrop-blur-sm">
-          <div className="bg-surface-dark border border-primary/20 rounded-2xl w-full max-w-sm p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background-dark/80 backdrop-blur-sm">
+          <div className="bg-surface-dark border border-primary/20 rounded-2xl w-full max-w-md p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3 border-b border-primary/10 pb-3 mb-4">
               <span className="material-symbols-outlined text-amber-500 text-3xl">shopping_cart_checkout</span>
               <div>
@@ -1922,7 +1922,7 @@ const RecipeDetail = () => {
             <div className="flex gap-3">
               <button 
                 onClick={handleConfirmAddRepeats}
-                className="flex-1 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-extrabold py-3 rounded-xl hover:scale-[1.02] active:scale-95 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-1 shadow-md"
+                className="flex-1 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-extrabold py-3 rounded-xl hover:scale-[1.02] active:scale-95 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-1 shadow-md"
               >
                 <span className="material-symbols-outlined text-sm">add_shopping_cart</span>
                 {t('recipe_detail.repeating_modal.add_btn')}
@@ -2024,7 +2024,7 @@ const RecipeDetail = () => {
                     setPreviewSubRecipe(null);
                     navigate(`/recipe/${targetId}`);
                   }}
-                  className="w-full bg-gradient-to-r from-primary to-[#b8860b] text-background-dark py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+                  className="w-full bg-gradient-to-r from-primary to-primary-dark text-background-dark py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-opacity cursor-pointer"
                 >
                   <span>{t('recipe_detail.sub_recipe_modal.open_full_recipe')}</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>

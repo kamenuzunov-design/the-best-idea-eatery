@@ -226,14 +226,14 @@ const CookingProgress = () => {
             <section className="p-6 bg-gradient-to-b from-surface-dark to-transparent border-b border-primary/10">
               <div className="flex items-center gap-5 mb-5">
                 <div className="relative shrink-0">
-                  <div className="size-20 rounded-full border-2 border-primary shadow-[0_0_20px_rgba(212,175,53,0.3)] bg-background-dark overflow-hidden flex items-center justify-center">
+                  <div className="size-20 rounded-full border-2 border-primary shadow-lg shadow-primary/25 bg-background-dark overflow-hidden flex items-center justify-center">
                     {chefAvatar ? (
                       <img src={chefAvatar} alt={chefName} className="size-full rounded-full object-cover" />
                     ) : (
                       <span className="material-symbols-outlined text-4xl text-primary/40">person</span>
                     )}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-primary to-[#b8860b] text-background-dark rounded-full size-6 flex items-center justify-center shadow-lg" title={t('cooking_progress.verified_chef')}>
+                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-primary to-primary-dark text-background-dark rounded-full size-6 flex items-center justify-center shadow-lg" title={t('cooking_progress.verified_chef')}>
                     <span className="material-symbols-outlined text-[16px] font-bold">verified</span>
                   </div>
                 </div>
@@ -273,7 +273,7 @@ const CookingProgress = () => {
                   <span className="text-xs font-extrabold text-primary">{currentXP} / 1000 XP</span>
                 </div>
                 <div className="h-2.5 w-full bg-background-dark rounded-full overflow-hidden border border-primary/10 p-0.5">
-                  <div className="h-full bg-gradient-to-r from-primary to-[#b8860b] rounded-full shadow-[0_0_10px_rgba(212,175,53,0.8)] transition-all duration-500" style={{ width: `${xpPercentage}%` }}></div>
+                  <div className="h-full bg-gradient-to-r from-primary to-primary-dark rounded-full shadow-md shadow-primary/50 transition-all duration-500" style={{ width: `${xpPercentage}%` }}></div>
                 </div>
               </div>
             </section>
@@ -306,7 +306,7 @@ const CookingProgress = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/orders')}
-                  className="mt-4 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-primary/15 to-[#b8860b]/15 hover:from-primary/25 hover:to-[#b8860b]/25 border border-primary/30 text-primary font-extrabold text-xs uppercase tracking-wider flex items-center justify-between shadow-md active:scale-[0.98] transition-all cursor-pointer group"
+                  className="mt-4 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-primary/15 to-primary-dark/15 hover:from-primary/25 hover:to-primary-dark/25 border border-primary/30 text-primary font-extrabold text-xs uppercase tracking-wider flex items-center justify-between shadow-md active:scale-[0.98] transition-all cursor-pointer group"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="material-symbols-outlined text-lg text-primary">menu_book</span>
@@ -354,8 +354,8 @@ const CookingProgress = () => {
                       <div className="relative mb-2">
                         <div className={`size-16 sm:size-20 rounded-full p-[2px] group-hover:scale-105 transition-transform ${
                           ach.isUnlocked
-                            ? 'bg-gradient-to-tr from-amber-400 via-primary to-yellow-600 shadow-[0_5px_15px_rgba(212,175,53,0.4)] border border-amber-300'
-                            : 'bg-surface-dark border border-slate-600/80 shadow-sm'
+                            ? 'bg-gradient-to-tr from-amber-400 via-primary to-yellow-600 shadow-lg shadow-primary/30 border border-amber-300'
+                            : 'bg-surface-dark border border-brand-border shadow-sm'
                         }`}>
                           <div className={`size-full rounded-full flex items-center justify-center ${
                             ach.isUnlocked ? 'bg-background-dark' : 'bg-background-dark/90'
@@ -372,7 +372,7 @@ const CookingProgress = () => {
                         <div className={`absolute -bottom-0.5 -right-0.5 rounded-full size-5 sm:size-6 flex items-center justify-center text-[10px] font-bold shadow-md border ${
                           ach.isUnlocked 
                             ? 'bg-emerald-500 text-white border-emerald-400' 
-                            : 'bg-slate-800 text-slate-400 border-slate-600'
+                            : 'bg-brand-surfaceMuted text-brand-muted border-brand-border'
                         }`}>
                           <span className="material-symbols-outlined text-[12px] sm:text-[14px]">
                             {ach.isUnlocked ? 'check' : 'lock'}
@@ -650,8 +650,8 @@ const CookingProgress = () => {
             <div className="flex justify-center my-3">
               <div className={`size-24 rounded-full p-[3px] flex items-center justify-center ${
                 selectedAchievement.isUnlocked 
-                  ? 'bg-gradient-to-tr from-amber-400 via-primary to-yellow-600 shadow-[0_0_30px_rgba(212,175,53,0.5)] border-2 border-amber-300'
-                  : 'bg-surface-dark border border-slate-600 grayscale opacity-60'
+                  ? 'bg-gradient-to-tr from-amber-400 via-primary to-yellow-600 shadow-xl shadow-primary/40 border-2 border-amber-300'
+                  : 'bg-surface-dark border border-brand-border grayscale opacity-60'
               }`}>
                 <div className="size-full rounded-full bg-background-dark flex items-center justify-center">
                   <span className={`material-symbols-outlined text-5xl ${
@@ -667,7 +667,7 @@ const CookingProgress = () => {
               <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 ${
                 selectedAchievement.isUnlocked 
                   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
-                  : 'bg-slate-800 text-slate-400 border border-slate-700'
+                  : 'bg-brand-surfaceMuted text-brand-muted border border-brand-border'
               }`}>
                 <span className="material-symbols-outlined text-xs">
                   {selectedAchievement.isUnlocked ? 'verified' : 'lock'}
@@ -716,7 +716,7 @@ const CookingProgress = () => {
 
             <button
               onClick={() => setSelectedAchievement(null)}
-              className="w-full py-3 bg-gradient-to-r from-primary to-[#b8860b] text-background-dark font-black rounded-xl text-xs uppercase tracking-wider cursor-pointer shadow-lg hover:scale-[1.02] active:scale-95 transition-all"
+              className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-background-dark font-black rounded-xl text-xs uppercase tracking-wider cursor-pointer shadow-lg hover:scale-[1.02] active:scale-95 transition-all"
             >
               {t('cooking_progress.modal_close')}
             </button>
