@@ -379,7 +379,7 @@ const EditorialMobileShell = ({ children = null }) => {
 
       {/* Clean Crisp Editorial Bottom Navigation Bar */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-dark border-t border-brand-border rounded-none max-w-md mx-auto">
-        <div className="grid grid-cols-6 divide-x divide-brand-border">
+        <div className="grid grid-cols-5 divide-x divide-brand-border">
           <NavLink
             to="/"
             end
@@ -426,28 +426,6 @@ const EditorialMobileShell = ({ children = null }) => {
             <span className="material-symbols-outlined text-xl">qr_code_scanner</span>
             <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
               {t('nav.scanner')}
-            </span>
-          </NavLink>
-
-          <NavLink
-            to="/shopping-list"
-            onClick={scrollToTop}
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 py-2.5 px-0.5 min-w-0 transition-colors ${
-                isActive ? 'text-primary bg-primary/10' : 'text-brand-muted hover:text-primary'
-              }`
-            }
-          >
-            <span className="relative inline-flex items-center justify-center">
-              <span className="material-symbols-outlined text-xl">shopping_cart</span>
-              {shoppingList.length > 0 && (
-                <span className="absolute -top-1 -right-2 min-w-[14px] h-3.5 px-1 bg-primary text-on-primary text-[8px] font-black flex items-center justify-center leading-none">
-                  {shoppingList.length > 99 ? '99+' : shoppingList.length}
-                </span>
-              )}
-            </span>
-            <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight sm:tracking-wider truncate max-w-full">
-              {t('nav.shopping_list_short', 'Shop')}
             </span>
           </NavLink>
 

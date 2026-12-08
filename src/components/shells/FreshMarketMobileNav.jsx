@@ -418,28 +418,6 @@ const FreshMarketMobileNav = () => {
           </NavLink>
 
           <NavLink
-            to="/shopping-list"
-            onClick={scrollToTop}
-            className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 min-w-0 flex-1 py-1 rounded-full transition-colors ${
-                isActive ? 'text-primary' : 'text-brand-muted hover:text-primary'
-              }`
-            }
-          >
-            <span className="relative inline-flex items-center justify-center">
-              <span className="material-symbols-outlined text-xl">shopping_cart</span>
-              {shoppingList.length > 0 && (
-                <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-primary text-on-primary text-[8px] font-black flex items-center justify-center leading-none shadow-sm">
-                  {shoppingList.length > 99 ? '99+' : shoppingList.length}
-                </span>
-              )}
-            </span>
-            <span className="text-[8px] sm:text-[9px] font-extrabold truncate max-w-full">
-              {t('nav.shopping_list_short', 'Shop')}
-            </span>
-          </NavLink>
-
-          <NavLink
             to="/saved"
             onClick={scrollToTop}
             className={({ isActive }) =>

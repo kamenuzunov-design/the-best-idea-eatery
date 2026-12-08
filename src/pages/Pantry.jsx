@@ -29,7 +29,7 @@ const getGroupIcon = (val) => {
 
 const Pantry = () => {
   const { user } = useAuth();
-  const { pantry, addPantryItem, upsertPantryItem, updatePantryItem, removePantryItem } = useAppContext();
+  const { pantry, addPantryItem, upsertPantryItem, updatePantryItem, removePantryItem, shoppingList = [] } = useAppContext();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const currentLang = i18n.language || 'bg';
@@ -507,8 +507,8 @@ const Pantry = () => {
           );
         })()}
 
-        {/* Large Full-Width Chef AI Button at Bottom (below available products) */}
-        <div className="pt-2">
+        {/* Large Full-Width Chef AI & Shopping List Buttons at Bottom (below available products) */}
+        <div className="pt-2 space-y-2.5">
           <button
             type="button"
             onClick={() => navigate('/ai-assistant')}
@@ -517,6 +517,20 @@ const Pantry = () => {
           >
             <span className="material-symbols-outlined text-base font-black">auto_awesome</span>
             <span>{t('pantry.chef_ai_btn')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/shopping-list')}
+            className="w-full py-3 px-4 rounded-xl bg-surface-dark border border-primary/30 hover:border-primary hover:bg-primary/10 text-primary font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer"
+            title={t('nav.shopping_list', 'Списък за пазаруване')}
+          >
+            <span className="material-symbols-outlined text-base font-black">shopping_cart</span>
+            <span>{t('nav.shopping_list', 'Списък за пазаруване')}</span>
+            {shoppingList.length > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-primary text-on-primary text-[10px] font-black leading-none">
+                {shoppingList.length}
+              </span>
+            )}
           </button>
         </div>
       </div>
