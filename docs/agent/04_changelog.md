@@ -3,6 +3,12 @@
 Всички забележителни промени в проекта "The Best Idea Eatery" ще бъдат документирани в този файл.
 Файловият формат е базиран на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-12-08] - Козметични корекции по темата Fresh Market и цената в Hero
+### Променено / Поправено (Changed / Fixed)
+- **Уеднаквено закръгляне на бутоните при `fresh-market` (`src/styles/templates.css`, `src/templates/registry.js`, `src/index.css`, `src/pages/Home.jsx`)**: `--token-radius-btn` и `registry.js` за `fresh-market` са променени от `9999px` на `0.75rem`, бутоните в `Home.jsx` използват `rounded-xl`, а правилото за намаляване на радиуса с 1/3 в `src/index.css` е приложено и към `[data-template="fresh-market"]` наравно с `artisan-gold`.
+- **Цена без рамка, нов формат `~{{price}} € / порция` и компактен бутон `→` (`src/pages/Home.jsx`, `src/locales/{bg,en,es,it,fr,de}.json`)**: В картите на рецептите за `fresh-market` в Hero страницата е премахната рамката/фона около ориентировъчната цена, форматът `per_serving` в 6-те езика е обновен на `€ / порция`, а бутонът „Прегледай →“ в картите за Десктоп и Мобилен е заменен с компактен бутон само със стрелка (`size-8 rounded-xl`), за да не прелива извън картата.
+- **Брой гласували до оценката в `Fresh Market` и `Editorial Bistro` (`src/pages/Home.jsx`)**: Добавен е броят на гласувалите `({getVotesCount(...)})` до оценката със звезда в Акцента и картите на рецепти (Десктоп и Мобилен), наравно с `Artisan Gold`.
+
 ## [2026-12-06] - Самостоятелен модул `/shopping-list` (Store Groups, Focus Mode, Smart Pantry & Immutable History)
 ### Добавено / Променено (Added / Changed)
 - **Слой с данни, нормализация и правила (`src/lib/shoppingListUtils.js`, `src/context/AppContext.jsx`, `firestore.rules`)**:

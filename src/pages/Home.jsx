@@ -523,7 +523,7 @@ const Home = () => {
   const containerLayoutClass = isArtisan
     ? 'lg:max-w-[1000px] lg:px-12'
     : 'lg:max-w-[1200px] lg:px-8 xl:px-10';
-  const btnRadiusClass = isEditorial ? 'rounded-sm' : isFresh ? 'rounded-full' : 'rounded-xl';
+  const btnRadiusClass = isEditorial ? 'rounded-sm' : 'rounded-xl';
   const cardRadiusClass = isEditorial ? 'rounded-sm' : isFresh ? 'rounded-3xl' : 'rounded-2xl';
   const gridColsClass = isEditorial
     ? 'grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8'
@@ -708,6 +708,7 @@ const Home = () => {
                       <span className="flex items-center gap-1 text-primary font-bold">
                         <span className="material-symbols-outlined text-sm fill-[1]">star</span>
                         <span className="text-slate-100">{(featuredRecipe.rating || 0).toFixed(1)}</span>
+                        <span className="text-brand-muted font-normal">({getVotesCount(featuredRecipe)})</span>
                       </span>
                       <span className="flex items-center gap-1 text-brand-muted">
                         <span className="material-symbols-outlined text-sm">visibility</span>
@@ -803,7 +804,7 @@ const Home = () => {
                             e.stopPropagation();
                             navigate(`/recipe/${featuredRecipe.id}`);
                           }}
-                          className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-4 rounded-full bg-primary hover:bg-brand-amberHover text-on-primary font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-primary/20 active:scale-95 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-brand-amberHover text-on-primary font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-primary/20 active:scale-95 cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-base">visibility</span>
                           <span>{t('home.view_btn', 'Прегледай')}</span>
@@ -814,7 +815,7 @@ const Home = () => {
                             e.stopPropagation();
                             navigate(`/recipe/${featuredRecipe.id}/cooking`);
                           }}
-                          className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-4 rounded-full bg-brand-charcoal hover:bg-primary/15 text-slate-100 border border-brand-border hover:border-primary font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 flex-1 py-2.5 px-4 rounded-xl bg-brand-charcoal hover:bg-primary/15 text-slate-100 border border-brand-border hover:border-primary font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-base text-primary">play_arrow</span>
                           <span>{t('home.cook_now_btn', 'Сготви сега')}</span>
@@ -906,7 +907,8 @@ const Home = () => {
                       <div className="flex flex-wrap items-center gap-2 mt-2.5">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-surface/85 text-primary text-xs font-bold">
                           <span className="material-symbols-outlined text-sm fill-[1]">star</span>
-                          {(featuredRecipe.rating || 0).toFixed(1)}
+                          <span>{(featuredRecipe.rating || 0).toFixed(1)}</span>
+                          <span className="text-brand-muted font-normal">({getVotesCount(featuredRecipe)})</span>
                         </span>
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-surface/85 text-slate-100 text-xs font-semibold">
                           <span className="material-symbols-outlined text-sm">schedule</span>
@@ -1432,6 +1434,7 @@ const Home = () => {
                             <span className="flex items-center gap-1 text-primary font-bold">
                               <span className="material-symbols-outlined text-[14px] fill-[1]">star</span>
                               <span className="text-slate-100">{(recipe.rating || 0).toFixed(1)}</span>
+                              <span className="text-[10px] text-brand-muted font-normal">({getVotesCount(recipe)})</span>
                             </span>
                             <span className="flex items-center gap-1 text-brand-muted">
                               <span className="material-symbols-outlined text-[14px]">visibility</span>
@@ -1499,7 +1502,8 @@ const Home = () => {
                           </span>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-charcoal text-[10px] font-bold text-primary">
                             <span className="material-symbols-outlined text-[12px] fill-[1]">star</span>
-                            {(recipe.rating || 0).toFixed(1)}
+                            <span>{(recipe.rating || 0).toFixed(1)}</span>
+                            <span className="text-brand-muted font-normal">({getVotesCount(recipe)})</span>
                           </span>
                           {recipe.video_url && (
                             <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[10px] font-bold">
@@ -1510,9 +1514,9 @@ const Home = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 pt-2 mt-2">
+                      <div className="flex items-center justify-between gap-1.5 pt-2 mt-2">
                         {estimatedPrice ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-brand-emeraldBg text-brand-emerald text-[10px] font-bold truncate" title={t('home.estimated_price_title')}>
+                          <span className="inline-flex items-center gap-1 min-w-0 text-brand-emerald text-[11px] font-bold truncate" title={t('home.estimated_price_title')}>
                             {t('home.per_serving', { price: estimatedPrice })}
                           </span>
                         ) : (
@@ -1527,10 +1531,11 @@ const Home = () => {
                             e.stopPropagation();
                             navigate(`/recipe/${recipe.id}`);
                           }}
-                          className="px-3 py-1.5 rounded-full bg-primary hover:bg-brand-amberHover text-on-primary text-[11px] font-bold inline-flex items-center gap-1 shadow-sm shrink-0 cursor-pointer"
+                          className="size-8 shrink-0 rounded-xl bg-primary hover:bg-brand-amberHover text-on-primary inline-flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer"
+                          title={t('home.view_btn', 'Прегледай')}
+                          aria-label={t('home.view_btn', 'Прегледай')}
                         >
-                          <span>{t('home.view_btn', 'Прегледай')}</span>
-                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                          <span className="material-symbols-outlined text-base">arrow_forward</span>
                         </button>
                       </div>
                     </div>
@@ -1577,6 +1582,7 @@ const Home = () => {
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-charcoal text-primary font-bold">
                             <span className="material-symbols-outlined text-[13px] fill-[1]">star</span>
                             <span className="text-slate-100">{(recipe.rating || 0).toFixed(1)}</span>
+                            <span className="text-[10px] text-brand-muted font-normal">({getVotesCount(recipe)})</span>
                           </span>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-charcoal text-brand-muted font-medium">
                             <span className="material-symbols-outlined text-[13px]">visibility</span>
@@ -1586,11 +1592,11 @@ const Home = () => {
                       </div>
                     </div>
 
-                    <div className="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
+                    <div className="px-3.5 pb-3.5 pt-1 flex items-center justify-between gap-1.5">
                       {estimatedPrice ? (
-                        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-emeraldBg border border-brand-emerald/30 text-brand-emerald text-[11px] font-bold whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1 min-w-0 text-brand-emerald text-[11px] font-bold" title={t('home.estimated_price_title')}>
                           <span className="material-symbols-outlined text-[13px] shrink-0">payments</span>
-                          <span>{t('home.per_serving', { price: estimatedPrice })}</span>
+                          <span className="truncate">{t('home.per_serving', { price: estimatedPrice })}</span>
                         </div>
                       ) : (
                         <span className="text-[10px] text-brand-muted font-bold uppercase tracking-wider truncate">Fresh Market</span>
@@ -1602,10 +1608,11 @@ const Home = () => {
                           e.stopPropagation();
                           navigate(`/recipe/${recipe.id}`);
                         }}
-                        className="px-3.5 py-1.5 shrink-0 rounded-full bg-primary hover:bg-brand-amberHover text-on-primary text-xs font-bold inline-flex items-center gap-1 transition-all shadow-sm active:scale-95 cursor-pointer"
+                        className="size-8 shrink-0 rounded-xl bg-primary hover:bg-brand-amberHover text-on-primary inline-flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
+                        title={t('home.view_btn', 'Прегледай')}
+                        aria-label={t('home.view_btn', 'Прегледай')}
                       >
-                        <span>{t('home.view_btn', 'Прегледай')}</span>
-                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        <span className="material-symbols-outlined text-base">arrow_forward</span>
                       </button>
                     </div>
                   </div>

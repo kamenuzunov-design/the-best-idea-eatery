@@ -635,29 +635,29 @@ html.dark .cuisine-glass-scrim {
   }
 }
 
-/* Artisan Gold scoped button/link border-radius reduction */
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-sm {
+/* Artisan Gold & Fresh Market scoped button/link border-radius reduction */
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-sm {
   border-radius: 0.083rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded {
   border-radius: 0.167rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-md {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-md {
   border-radius: 0.25rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-lg {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-lg {
   border-radius: 0.333rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-xl {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-xl {
   border-radius: 0.5rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-2xl {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-2xl {
   border-radius: 0.667rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-3xl {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-3xl {
   border-radius: 1rem !important;
 }
-html[data-template="artisan-gold"] :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-full:is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"], [class*="px-8"], [class*="w-full"]):not([class*="size-"]) {
+html:is([data-template="artisan-gold"], [data-template="fresh-market"]) :is(button, [role="button"], a[class*="px-"][class*="py-"], a[class*="h-"]).rounded-full:is([class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"], [class*="px-8"], [class*="w-full"]):not([class*="size-"]) {
   border-radius: 0.5rem !important;
 }
 

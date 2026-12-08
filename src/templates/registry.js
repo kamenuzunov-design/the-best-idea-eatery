@@ -93,7 +93,7 @@ export const TEMPLATES = [
     },
     radius: {
       card: '1.5rem',
-      btn: '9999px',
+      btn: '0.75rem',
     },
     swatches: {
       dark: {

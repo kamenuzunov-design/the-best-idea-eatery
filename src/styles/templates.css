@@ -116,7 +116,7 @@ html[data-template="fresh-market"].dark {
   --token-font-body: 'Manrope', sans-serif;
   --token-font-heading: 'Manrope', sans-serif;
   --token-radius-card: 1.5rem;
-  --token-radius-btn: 9999px;
+  --token-radius-btn: 0.75rem;
   --token-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -139,7 +139,7 @@ html[data-template="fresh-market"].light {
   --token-font-body: 'Manrope', sans-serif;
   --token-font-heading: 'Manrope', sans-serif;
   --token-radius-card: 1.5rem;
-  --token-radius-btn: 9999px;
+  --token-radius-btn: 0.75rem;
   --token-shadow-card: 0 12px 32px rgba(21, 128, 61, 0.08);
 }
 
